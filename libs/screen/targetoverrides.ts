@@ -20,6 +20,7 @@ const enum FontSize {
 //% shim=@f4
 //% helper=image::ofBuffer
 //% groups=["0.,","1#*"]
+//% blockIdentity="images._spriteImage"
 function img(lits: any, ...args: any[]): Image { 
     return null;
 }
@@ -379,6 +380,7 @@ namespace brick {
     //% inlineInputMode=inline
     //% expandableArgumentMode=toggle
     //% picture.shadow=screen_image
+    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
     //% image.shadow=screen_sprite_image
     //% x.defl=0 y.defl=0
     export function drawImage(picture: Image, image: Image, x: number = 0, y: number = 0) {

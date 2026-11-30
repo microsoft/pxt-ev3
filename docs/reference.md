@@ -5,6 +5,7 @@ music.playSoundEffect(sounds.animalsCatPurr);
 sensors.color(null);
 motors.stopAll();
 brick.showMood(moods.sleeping);
+images.createImage(16, 16);
 ```
 
 ## Advanced
@@ -20,5 +21,6 @@ control.runInParallel(function(){});
 [sensors](/reference/sensors),
 [motors](/reference/motors),
 [music](/reference/music),
+[images](/reference/images),
 [control](/reference/control),
 [console](/reference/console)

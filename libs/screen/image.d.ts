@@ -1,3 +1,4 @@
+//% fixedInstances decompileIndirectFixedInstances
 declare interface Image {
     //% shim=ImageMethods::clone
     //% blockId=image_clone

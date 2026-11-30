@@ -72,6 +72,7 @@ namespace images {
     //% inlineInputMode=inline
     //% expandableArgumentMode=toggle
     //% picture.shadow=screen_image
+    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
     //% x0.defl=0 y0.defl=0 x1.defl=10 y1.defl=10
     //% width.defl=1 width.min=1 width.max=10
     //% help=images/draw-line
@@ -150,6 +151,7 @@ namespace images {
     //% inlineInputMode=inline
     //% expandableArgumentMode=toggle
     //% picture.shadow=screen_image
+    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
     //% x.defl=0 y.defl=0 w.defl=20 h.defl=20
     //% width.defl=1 width.min=1 width.max=10
     //% help=images/draw-rect
@@ -198,6 +200,7 @@ namespace images {
     //% group="Draw"
     //% inlineInputMode=inline
     //% picture.shadow=screen_image
+    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
     //% x.defl=0 y.defl=0 w.defl=20 h.defl=20
     //% help=images/fill-rect
     export function fillRect(picture: Image, x: number, y: number, w: number, h: number): void {
@@ -223,6 +226,7 @@ namespace images {
     //% inlineInputMode=inline
     //% expandableArgumentMode=toggle
     //% picture.shadow=screen_image
+    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
     //% cx.defl=10 cy.defl=10 r.defl=5
     //% width.defl=1 width.min=1 width.max=10
     //% help=images/draw-circle
@@ -347,6 +351,7 @@ namespace images {
     //% group="Draw"
     //% inlineInputMode=inline
     //% picture.shadow=screen_image
+    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
     //% cx.defl=10 cy.defl=10 r.defl=5
     //% help=images/fill-circle
     export function fillCircle(picture: Image, cx: number, cy: number, r: number): void {

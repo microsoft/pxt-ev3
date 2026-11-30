@@ -3,7 +3,7 @@
 Draw an image onto another image or the brick's screen at specified coordinates.
 
 ```sig
-brick.drawImage(screen, null, 0, 0)
+brick.drawImage(images.screenImage(), null, 0, 0)
 ```
 
 You can draw an image directly on the screen (or onto another [Image](/types/image) buffer) at specified X and Y coordinates. The sprite editor lets you draw custom monochrome pixel art, or you can supply an image asset created in the Asset Editor.
@@ -20,7 +20,7 @@ You can draw an image directly on the screen (or onto another [Image](/types/ima
 Draw a custom smiley face image at position `(30, 20)` on the screen.
 
 ```blocks
-brick.drawImage(screen, img`
+brick.drawImage(images.screenImage(), img`
     . . . . . . . . . . . . . . . .
     . . . . 1 1 1 1 1 1 . . . . . .
     . . 1 1 . . . . . . 1 1 . . . .
