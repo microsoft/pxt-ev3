@@ -114,19 +114,6 @@ interface Image {
      */
     //% helper=imageRotated
     rotated(deg: number): Image;
-
-    /**
-     * Scale and copy a row of pixels from a texture.
-     */
-    //% helper=imageBlitRow
-    blitRow(dstX: number, dstY: number, from: Image, fromX: number, fromH: number): void;
-
-    /**
-     * Copy an image from a source rectangle to a destination rectangle, stretching or
-     * compressing to fit the dimensions of the destination rectangle, if necessary.
-     */
-    //% helper=imageBlit
-    blit(xDst: number, yDst: number, wDst: number, hDst: number, src: Image, xSrc: number, ySrc: number, wSrc: number, hSrc: number, transparent: boolean, check: boolean): boolean;
 }
 
 namespace helpers {
@@ -137,20 +124,11 @@ namespace helpers {
     //% shim=ImageMethods::_fillRect
     function _fillRect(img: Image, xy: number, wh: number, c: color): void { }
 
-    //% shim=ImageMethods::_mapRect
-    function _mapRect(img: Image, xy: number, wh: number, m: Buffer): void { }
-
     //% shim=ImageMethods::_drawIcon
     function _drawIcon(img: Image, icon: Buffer, xy: number, c: color): void { }
 
     //% shim=ImageMethods::_fillCircle
     declare function _fillCircle(img: Image, cxy: number, r: number, c: color): void;
-
-    //% shim=ImageMethods::_blitRow
-    declare function _blitRow(img: Image, xy: number, from: Image, xh: number): void;
-
-    //% shim=ImageMethods::_blit
-    declare function _blit(img: Image, src: Image, args: number[]): boolean;
 
     //% shim=ImageMethods::_fillTriangle
     declare function _fillTriangle(img: Image, args: number[]): void;
@@ -164,35 +142,12 @@ namespace helpers {
 
     let _blitArgs: number[];
 
-    export function imageBlit(img: Image, xDst: number, yDst: number, wDst: number, hDst: number, src: Image, xSrc: number, ySrc: number, wSrc: number, hSrc: number, transparent: boolean, check: boolean): boolean {
-        _blitArgs = _blitArgs || [];
-        _blitArgs[0] = xDst | 0;
-        _blitArgs[1] = yDst | 0;
-        _blitArgs[2] = wDst | 0;
-        _blitArgs[3] = hDst | 0;
-        _blitArgs[4] = xSrc | 0;
-        _blitArgs[5] = ySrc | 0;
-        _blitArgs[6] = wSrc | 0;
-        _blitArgs[7] = hSrc | 0;
-        _blitArgs[8] = transparent ? 1 : 0;
-        _blitArgs[9] = check ? 1 : 0;
-        return _blit(img, src, _blitArgs);
-    }
-
-    export function imageBlitRow(img: Image, dstX: number, dstY: number, from: Image, fromX: number, fromH: number): void {
-        _blitRow(img, pack(dstX, dstY), from, pack(fromX, fromH));
-    }
-
     export function imageDrawIcon(img: Image, icon: Buffer, x: number, y: number, c: color): void {
         _drawIcon(img, icon, pack(x, y), c);
     }
 
     export function imageFillRect(img: Image, x: number, y: number, w: number, h: number, c: color): void {
         _fillRect(img, pack(x, y), pack(w, h), c);
-    }
-
-    export function imageMapRect(img: Image, x: number, y: number, w: number, h: number, m: Buffer): void {
-        _mapRect(img, pack(x, y), pack(w, h), m);
     }
 
     export function imageDrawLine(img: Image, x: number, y: number, w: number, h: number, c: color): void {
