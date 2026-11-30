@@ -10,7 +10,8 @@ You can choose one of several moods to show on the display. Use a mood to help s
 ## Parameters
 
 **mood**: A mood to show on the brick. Choose one of these moods:
->* ``sleeping``
+
+* ``sleeping``
 * ``awake``
 * ``tired``
 * ``angry``
