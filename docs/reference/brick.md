@@ -5,7 +5,7 @@
 ```cards
 brick.showMood(moods.sleeping);
 brick.showImage(images.expressionsBigSmile);
-brick.drawImage(null, 0, 0);
+brick.drawImage(screen, null, 0, 0);
 brick.imageDimension(null, image.Dimension.Width);
 brick.showString("Hello world!", 1);
 brick.showNumber(0, 1);

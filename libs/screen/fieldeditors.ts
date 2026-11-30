@@ -66,7 +66,8 @@ namespace images {
     //% block="$picture clear"
     //% weight=50
     //% group="Transform"
-    //% picture.shadow=screen_image
+    //% picture.shadow=variables_get
+    //% picture.defl=picture
     //% help=images/clear
     export function clearImage(picture: Image): void {
         if (prepareImage(picture)) picture.fill(0);
@@ -77,32 +78,12 @@ namespace images {
      */
     //% blockId=screen_image
     //% block="screen"
+    //% blockHidden=true
     //% weight=95
-    //% group="Draw"
+    //% group="Screen"
     //% help=images/screen-image
     export function screenImage(): Image {
         return screen;
-    }
-
-    /**
-     * Draw an image onto another image
-     * @param picture The target image
-     * @param from The image to draw
-     * @param x destination X
-     * @param y destination Y
-     */
-    //% blockId=image_draw_image
-    //% block="$picture draw $from at x $x y $y"
-    //% weight=90
-    //% group="Draw"
-    //% inlineInputMode=inline
-    //% picture.shadow=variables_get
-    //% picture.defl=picture
-    //% from.shadow=screen_sprite_image
-    //% x.defl=0 y.defl=0
-    //% help=images/draw-image
-    export function drawOnImage(picture: Image, from: Image, x: number, y: number): void {
-        if (prepareImage(picture) && from) picture.drawImage(from, x, y);
     }
 
     /**

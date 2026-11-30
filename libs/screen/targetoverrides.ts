@@ -363,13 +363,14 @@ namespace brick {
     }
 
     /**
-     * Draw an image on the screen at given coordinates.
+     * Draw an image onto another image or the screen.
+     * @param picture target image (screen or another Image)
      * @param image image to draw
-     * @param x horizontal position on screen, eg: 0
-     * @param y vertical position on screen, eg: 0
+     * @param x horizontal position, eg: 0
+     * @param y vertical position, eg: 0
      */
     //% blockId=screen_draw_image
-    //% block="draw image %image||at x $x y $y"
+    //% block="$picture draw image $image||at x $x y $y"
     //% weight=99
     //% blockGap=18
     //% group="Draw"
@@ -377,12 +378,15 @@ namespace brick {
     //% help=brick/draw-image
     //% inlineInputMode=inline
     //% expandableArgumentMode=toggle
+    //% picture.shadow=screen_image
     //% image.shadow=screen_sprite_image
     //% x.defl=0 y.defl=0
-    export function drawImage(image: Image, x: number = 0, y: number = 0) {
-        if (!image) return;
-        screenMode = ScreenMode.Custom;
-        screen.drawImage(image, x, y);
+    export function drawImage(picture: Image, image: Image, x: number = 0, y: number = 0) {
+        if (!picture || !image) return;
+        if (picture === screen) {
+            screenMode = ScreenMode.Custom;
+        }
+        picture.drawImage(image, x, y);
     }
 
     export function setCustomScreenMode() {
