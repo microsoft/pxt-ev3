@@ -42,4 +42,4 @@ brick.drawImage(images.screenImage(), img`
 
 ## See also
 
-[show image](/reference/brick/show-image), [image dimension](/reference/brick/image-dimension), [clear screen](/reference/brick/clear-screen)
+[show image](/reference/brick/show-image), [clear screen](/reference/brick/clear-screen)
