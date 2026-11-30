@@ -3,7 +3,7 @@
 Draw a solid filled circle on an image or the screen.
 
 ```sig
-images.fillCircle(images.screenImage(), 10, 10, 5)
+brick.fillCircle(images.screenImage(), 10, 10, 5)
 ```
 
 ## Parameters
@@ -18,7 +18,7 @@ images.fillCircle(images.screenImage(), 10, 10, 5)
 Draw a filled circle of radius `25` at the center of the EV3 screen.
 
 ```blocks
-images.fillCircle(images.screenImage(), 89, 64, 25)
+brick.fillCircle(images.screenImage(), 89, 64, 25)
 ```
 
 ## See also

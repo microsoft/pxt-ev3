@@ -23,8 +23,8 @@ Create a `40` by `40` image buffer, draw a rectangle inside it, and show it on t
 
 ```blocks
 let picture = images.createImage(40, 40)
-images.drawRect(picture, 0, 0, 40, 40)
-images.fillCircle(picture, 20, 20, 10)
+brick.drawRect(picture, 0, 0, 40, 40)
+brick.fillCircle(picture, 20, 20, 10)
 brick.drawImage(images.screenImage(), picture, 60, 40)
 ```
 

@@ -3,7 +3,7 @@
 Draw a rectangle outline on an image or the screen.
 
 ```sig
-images.drawRect(images.screenImage(), 0, 0, 20, 20, 1)
+brick.drawRect(images.screenImage(), 0, 0, 20, 20, 1)
 ```
 
 The border is drawn inward inside the specified `width` and `height` bounds.
@@ -22,7 +22,7 @@ The border is drawn inward inside the specified `width` and `height` bounds.
 Draw a framed box with a `2`-pixel border on the EV3 screen.
 
 ```blocks
-images.drawRect(images.screenImage(), 20, 20, 138, 88, 2)
+brick.drawRect(images.screenImage(), 20, 20, 138, 88, 2)
 ```
 
 ## See also

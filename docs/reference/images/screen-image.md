@@ -17,7 +17,7 @@ Drawing blocks use the screen image by default so shapes and sprites appear dire
 Draw a line directly onto the brick screen.
 
 ```blocks
-images.drawLine(images.screenImage(), 0, 0, 177, 127)
+brick.drawLine(images.screenImage(), 0, 0, 177, 127)
 ```
 
 ## See also

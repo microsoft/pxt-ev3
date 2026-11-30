@@ -3,7 +3,7 @@
 Draw a circle outline on an image or the screen.
 
 ```sig
-images.drawCircle(images.screenImage(), 10, 10, 5, 1)
+brick.drawCircle(images.screenImage(), 10, 10, 5, 1)
 ```
 
 ## Parameters
@@ -19,8 +19,8 @@ images.drawCircle(images.screenImage(), 10, 10, 5, 1)
 Draw concentric circles with `1`-pixel and `3`-pixel outlines at the center of the screen.
 
 ```blocks
-images.drawCircle(images.screenImage(), 89, 64, 40, 3)
-images.drawCircle(images.screenImage(), 89, 64, 20, 1)
+brick.drawCircle(images.screenImage(), 89, 64, 40, 3)
+brick.drawCircle(images.screenImage(), 89, 64, 20, 1)
 ```
 
 ## See also

@@ -14,11 +14,11 @@ images.screenImage().clone()
 
 ```cards
 brick.drawImage(images.screenImage(), img`.`, 0, 0)
-images.drawLine(images.screenImage(), 0, 0, 10, 10, 1)
-images.drawRect(images.screenImage(), 0, 0, 20, 20, 1)
-images.fillRect(images.screenImage(), 0, 0, 20, 20)
-images.drawCircle(images.screenImage(), 10, 10, 5, 1)
-images.fillCircle(images.screenImage(), 10, 10, 5)
+brick.drawLine(images.screenImage(), 0, 0, 10, 10, 1)
+brick.drawRect(images.screenImage(), 0, 0, 20, 20, 1)
+brick.fillRect(images.screenImage(), 0, 0, 20, 20)
+brick.drawCircle(images.screenImage(), 10, 10, 5, 1)
+brick.fillCircle(images.screenImage(), 10, 10, 5)
 ```
 
 ## Transform

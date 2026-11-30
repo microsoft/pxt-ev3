@@ -3,7 +3,7 @@
 Draw a solid filled rectangle on an image or the screen.
 
 ```sig
-images.fillRect(images.screenImage(), 0, 0, 20, 20)
+brick.fillRect(images.screenImage(), 0, 0, 20, 20)
 ```
 
 ## Parameters
@@ -19,7 +19,7 @@ images.fillRect(images.screenImage(), 0, 0, 20, 20)
 Draw a solid `60` by `30` bar on the EV3 screen.
 
 ```blocks
-images.fillRect(images.screenImage(), 50, 45, 60, 30)
+brick.fillRect(images.screenImage(), 50, 45, 60, 30)
 ```
 
 ## See also

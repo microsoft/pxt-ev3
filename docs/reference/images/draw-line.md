@@ -3,7 +3,7 @@
 Draw a straight line between two points on an image or the screen.
 
 ```sig
-images.drawLine(images.screenImage(), 0, 0, 10, 10, 1)
+brick.drawLine(images.screenImage(), 0, 0, 10, 10, 1)
 ```
 
 ## Parameters
@@ -20,7 +20,7 @@ images.drawLine(images.screenImage(), 0, 0, 10, 10, 1)
 Draw a diagonal `3`-pixel thick line across the EV3 screen.
 
 ```blocks
-images.drawLine(images.screenImage(), 10, 10, 167, 117, 3)
+brick.drawLine(images.screenImage(), 10, 10, 167, 117, 3)
 ```
 
 ## See also

@@ -14,9 +14,9 @@ Create an offscreen image, draw a circle, clear it, and draw a rectangle instead
 
 ```blocks
 let picture = images.createImage(40, 40)
-images.drawCircle(picture, 20, 20, 15)
+brick.drawCircle(picture, 20, 20, 15)
 picture.clear()
-images.drawRect(picture, 5, 5, 30, 30)
+brick.drawRect(picture, 5, 5, 30, 30)
 brick.drawImage(images.screenImage(), picture, 60, 40)
 ```
 
