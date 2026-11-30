@@ -21,7 +21,7 @@ namespace images {
     }
 
     /**
-     * Create a new empty image
+     * Create a new empty image.
      * @param width width of the image
      * @param height height of the image
      */
@@ -59,7 +59,37 @@ namespace images {
     }
 
     /**
-     * Clear all pixels in image
+     * Flip an image horizontally.
+     * @param picture The image to flip
+     */
+    //% blockId=image_flip_x
+    //% block="flip $picture horizontally"
+    //% weight=60
+    //% group="Transform"
+    //% picture.shadow=variables_get
+    //% picture.defl=picture
+    //% help=images/flip-x
+    export function flipX(picture: Image): void {
+        if (prepareImage(picture)) picture.flipX();
+    }
+
+    /**
+     * Flip an image vertically.
+     * @param picture The image to flip
+     */
+    //% blockId=image_flip_y
+    //% block="flip $picture vertically"
+    //% weight=55
+    //% group="Transform"
+    //% picture.shadow=variables_get
+    //% picture.defl=picture
+    //% help=images/flip-y
+    export function flipY(picture: Image): void {
+        if (prepareImage(picture)) picture.flipY();
+    }
+
+    /**
+     * Clear all pixels in image.
      * @param picture The image to clear
      */
     //% blockId=image_clear
@@ -74,7 +104,7 @@ namespace images {
     }
 
     /**
-     * The brick screen image
+     * The brick screen image.
      */
     //% blockId=screen_image
     //% block="screen"
@@ -87,7 +117,7 @@ namespace images {
     }
 
     /**
-     * Draw a line on an image
+     * Draw a line on an image.
      * @param picture The image to draw on
      * @param x0 start x
      * @param y0 start y
@@ -165,7 +195,7 @@ namespace images {
     }
 
     /**
-     * Draw a rectangle outline on an image
+     * Draw a rectangle outline on an image.
      * @param picture The image to draw on
      * @param x top-left x
      * @param y top-left y
@@ -215,7 +245,7 @@ namespace images {
     }
 
     /**
-     * Fill a rectangle on an image
+     * Fill a rectangle on an image.
      * @param picture The image to draw on
      * @param x top-left x
      * @param y top-left y
@@ -239,7 +269,7 @@ namespace images {
     }
 
     /**
-     * Draw a circle outline on an image
+     * Draw a circle outline on an image.
      * @param picture The image to draw on
      * @param cx center x
      * @param cy center y
@@ -365,7 +395,7 @@ namespace images {
     }
 
     /**
-     * Fill a circle on an image
+     * Fill a circle on an image.
      * @param picture The image to draw on
      * @param cx center x
      * @param cy center y
