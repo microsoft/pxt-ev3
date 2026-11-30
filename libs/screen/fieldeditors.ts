@@ -22,16 +22,16 @@ namespace images {
 
     /**
      * Create a new empty image.
-     * @param width width of the image
-     * @param height height of the image
+     * @param width width of the image, eg: 178
+     * @param height height of the image, eg: 128
      */
     //% blockId=image_create
     //% block="create image width $width height $height"
     //% weight=95
     //% group="Create"
-    //% width.defl=16 height.defl=16
+    //% width.defl=178 height.defl=128
     //% help=images/create
-    export function createImage(width: number, height: number): Image {
+    export function createImage(width: number = 178, height: number = 128): Image {
         return image.create(width, height);
     }
 

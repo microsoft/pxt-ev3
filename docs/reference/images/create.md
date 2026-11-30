@@ -3,15 +3,15 @@
 Create a new empty image with the specified width and height.
 
 ```sig
-images.createImage(16, 16)
+images.createImage(178, 128)
 ```
 
 You can draw shapes and sprites onto an offscreen image created with `create image`, and then display the finished buffer on the EV3 screen with [draw image](/reference/brick/draw-image).
 
 ## Parameters
 
-* **width**: the width of the new image in pixels (e.g., `16`, or `178` for full screen width).
-* **height**: the height of the new image in pixels (e.g., `16`, or `128` for full screen height).
+* **width**: the width of the new image in pixels (defaults to `178` for full screen width).
+* **height**: the height of the new image in pixels (defaults to `128` for full screen height).
 
 ## Returns
 

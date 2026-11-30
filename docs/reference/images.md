@@ -6,7 +6,7 @@ Create, draw, and transform monochrome images and graphics on the EV3 screen.
 
 ```cards
 images._spriteImage(img`.`)
-images.createImage(16, 16)
+images.createImage(178, 128)
 images.screenImage().clone()
 ```
 
