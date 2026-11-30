@@ -348,6 +348,7 @@ namespace brick {
      */
     //% blockId=screen_show_image
     //% block="show image %image"
+    //% blockHidden=true
     //% weight=100
     //% blockGap=18
     //% group="Screen"
@@ -368,14 +369,16 @@ namespace brick {
      * @param y vertical position on screen, eg: 0
      */
     //% blockId=screen_draw_image
-    //% block="draw image %image at x $x y $y"
+    //% block="draw image %image||at x $x y $y"
     //% weight=99
     //% blockGap=18
     //% group="Draw"
     //% blockNamespace="images"
     //% help=brick/draw-image
     //% inlineInputMode=inline
+    //% expandableArgumentMode=toggle
     //% image.shadow=screen_sprite_image
+    //% x.defl=0 y.defl=0
     export function drawImage(image: Image, x: number = 0, y: number = 0) {
         if (!image) return;
         screenMode = ScreenMode.Custom;
