@@ -605,4 +605,12 @@ namespace helpers {
     export function getImageByName(name: string): Image {
         return _getFactoryInstance("image", name);
     }
+
+    export function imageClear(img: Image): void {
+        if (!img) return;
+        if (img === screen) {
+            brick.setCustomScreenMode();
+        }
+        img.fill(0);
+    }
 }

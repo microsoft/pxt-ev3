@@ -35,72 +35,12 @@ namespace images {
         return image.create(width, height);
     }
 
-    /**
-     * Returns a copy of the image.
-     * @param picture The image to clone
-     */
-    //% blockId=image_clone
-    //% block="clone $picture"
-    //% weight=85
-    //% group="Create"
-    //% picture.shadow=variables_get
-    //% picture.defl=picture
-    //% help=images/clone
-    export function cloneImage(picture: Image): Image {
-        return picture ? picture.clone() : null;
-    }
-
     function prepareImage(picture: Image): boolean {
         if (!picture) return false;
         if (picture === screen) {
             brick.setCustomScreenMode();
         }
         return true;
-    }
-
-    /**
-     * Flip an image horizontally.
-     * @param picture The image to flip
-     */
-    //% blockId=image_flip_x
-    //% block="flip $picture horizontally"
-    //% weight=60
-    //% group="Transform"
-    //% picture.shadow=variables_get
-    //% picture.defl=picture
-    //% help=images/flip-x
-    export function flipX(picture: Image): void {
-        if (prepareImage(picture)) picture.flipX();
-    }
-
-    /**
-     * Flip an image vertically.
-     * @param picture The image to flip
-     */
-    //% blockId=image_flip_y
-    //% block="flip $picture vertically"
-    //% weight=55
-    //% group="Transform"
-    //% picture.shadow=variables_get
-    //% picture.defl=picture
-    //% help=images/flip-y
-    export function flipY(picture: Image): void {
-        if (prepareImage(picture)) picture.flipY();
-    }
-
-    /**
-     * Clear all pixels in image.
-     * @param picture The image to clear
-     */
-    //% blockId=image_clear
-    //% block="$picture clear"
-    //% weight=50
-    //% group="Transform"
-    //% picture.shadow=variables_get
-    //% picture.defl=picture
-    //% help=images/clear
-    export function clearImage(picture: Image): void {
-        if (prepareImage(picture)) picture.fill(0);
     }
 
     /**
