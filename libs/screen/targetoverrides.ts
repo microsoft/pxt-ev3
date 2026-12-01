@@ -19,8 +19,8 @@ const enum FontSize {
  */
 //% shim=@f4
 //% helper=image::ofBuffer
-//% groups=["0.,","1#*"]
 //% blockIdentity="images._spriteImage"
+//% groups=["0.,","1#*"]
 function img(lits: any, ...args: any[]): Image { 
     return null;
 }
@@ -65,7 +65,7 @@ namespace brick {
     export let font32 = image.scaledFont(image.font8, 4);
 
     /**
-     * Gets the text line height
+     * Gets the text line height.
      */
     //%
     export function lineHeight(): number {
@@ -73,7 +73,7 @@ namespace brick {
     }
 
     /**
-     * Number of lines
+     * Number of lines.
      */
     //%
     export function lineCount(): number {
@@ -81,7 +81,7 @@ namespace brick {
     }
 
     /**
-     * Number of columns
+     * Number of columns.
      */
     //%
     export function columnCount(): number {
@@ -191,9 +191,9 @@ namespace brick {
     //% weight=98
     //% blockGap=8
     //% group="Screen"
-    //% help=brick/show-string
     //% inlineInputMode=inline
     //% line.min=1 line.max=12
+    //% help=brick/show-string
     export function showString(text: string, line: number) {
         if (screenMode != ScreenMode.ShowLines) {
             screenMode = ScreenMode.ShowLines;
@@ -211,7 +211,7 @@ namespace brick {
     }
 
     /**
-     * Show a number on the screen
+     * Show a number on the screen.
      * @param value the numeric value
      * @param line the line number to print the text at, eg: 1
      */
@@ -221,15 +221,15 @@ namespace brick {
     //% weight=97
     //% blockGap=8
     //% group="Screen"
-    //% help=brick/show-number
     //% inlineInputMode=inline
     //% line.min=1 line.max=12
+    //% help=brick/show-number
     export function showNumber(value: number, line: number) {
         showString("" + value, line);
     }
 
     /**
-     * Show a name, value pair on the screen
+     * Show a name, value pair on the screen.
      * @param value the numeric value
      * @param line the line number to print the text at, eg: 1
      */
@@ -240,9 +240,9 @@ namespace brick {
     //% weight=96
     //% blockGap=18
     //% group="Screen"
-    //% help=brick/show-value
     //% inlineInputMode=inline
     //% line.min=1 line.max=12
+    //% help=brick/show-value
     export function showValue(name: string, value: number, line: number) {
         value = Math.round(value * 1000) / 1000;
         showString((name ? name + ": " : "") + value, line);
@@ -253,19 +253,19 @@ namespace brick {
      * @param text the text to print on the screen, eg: "Hello world"
      * @param line the line number to print the text at (starting at 1), eg: 1
      * @param column the column number to print the text at (starting at 1), eg: 1
-     * @param fontSize set size of text (2x or 4x font size)
-     * @param printStyle print style black on white or white on black
+     * @param fontSize set size of text (2x or 4x font size), eg: FontSize.Small
+     * @param printStyle print style black on white or white on black, eg: PrintStyle.BlackOnWhite
      */
     //% blockId=screenPrintString
     //% block="show string $text|at line $line||column $column|size $fontSize|style $printStyle"
     //% weight=98
     //% blockGap=8
     //% group="Screen"
-    //% help=brick/show-string
     //% inlineInputMode=inline
     //% expandableArgumentMode=enabled
     //% line.min=1 line.max=12
     //% column.min=1 column.max=29
+    //% help=brick/show-string
     export function printString(text: string, line: number, column: number = 1, fontSize: FontSize = FontSize.Small, printStyle: PrintStyle = PrintStyle.BlackOnWhite) {
         if (screenMode != ScreenMode.ShowLines) {
             screenMode = ScreenMode.ShowLines;
@@ -301,19 +301,19 @@ namespace brick {
      * @param value the numeric value
      * @param line the line number to print the text at, eg: 1
      * @param column the column number to print the text at (starting at 1), eg: 1
-     * @param fontSize set size of text (2x or 4x font size)
-     * @param printStyle print style black on white or white on black
+     * @param fontSize set size of text (2x or 4x font size), eg: FontSize.Small
+     * @param printStyle print style black on white or white on black, eg: PrintStyle.BlackOnWhite
      */
     //% blockId=screenPrintNumber
     //% block="show number $value|at line $line||column $column|size $fontSize|style $printStyle"
     //% weight=97
     //% blockGap=8
     //% group="Screen"
-    //% help=brick/show-number
     //% inlineInputMode=inline
     //% expandableArgumentMode=enabled
     //% line.min=1 line.max=12
     //% column.min=1 column.max=29
+    //% help=brick/show-number
     export function printNumber(value: number, line: number, column: number = 1, fontSize: FontSize = FontSize.Small, printStyle: PrintStyle = PrintStyle.BlackOnWhite) {
         printString("" + value, line, column, fontSize, printStyle);
     }
@@ -324,26 +324,26 @@ namespace brick {
      * @param value the numeric value
      * @param line the line number to print the text at, eg: 1
      * @param column the column number to print the text at (starting at 1), eg: 1
-     * @param fontSize set size of text (2x or 4x font size)
-     * @param printStyle print style black on white or white on black
+     * @param fontSize set size of text (2x or 4x font size), eg: FontSize.Small
+     * @param printStyle print style black on white or white on black, eg: PrintStyle.BlackOnWhite
      */
     //% blockId=screenPrintValue
     //% block="show value $name|= $value|at line $line||column $column|size $fontSize|style $printStyle"
     //% weight=96
     //% blockGap=18
     //% group="Screen"
-    //% help=brick/show-value
     //% inlineInputMode=inline
     //% expandableArgumentMode=enabled
     //% line.min=1 line.max=12
     //% column.min=1 column.max=29
+    //% help=brick/show-value
     export function printValue(name: string, value: number, line: number, column: number = 1, fontSize: FontSize = FontSize.Small, printStyle: PrintStyle = PrintStyle.BlackOnWhite) {
         value = Math.round(value * 1000) / 1000;
         printString((name ? name + ": " : "") + value, line, column, fontSize, printStyle);
     }
 
     /**
-     * Show an image on the screen
+     * Show an image on the screen.
      * @param image image to draw
      * @param duration duration in milliseconds to display the image, eg: 400
      */
@@ -353,8 +353,8 @@ namespace brick {
     //% weight=100
     //% blockGap=18
     //% group="Screen"
-    //% help=brick/show-image
     //% image.shadow=screen_image_picker
+    //% help=brick/show-image
     export function showImage(image: Image, duration: number = 400) {
         if (!image) return;
         screenMode = ScreenMode.Image;
@@ -372,17 +372,17 @@ namespace brick {
      */
     //% blockId=screen_draw_image
     //% block="$picture draw image $image||at x $x y $y"
+    //% blockNamespace=images
     //% weight=99
     //% blockGap=18
     //% group="Draw"
-    //% blockNamespace="images"
-    //% help=brick/draw-image
     //% inlineInputMode=inline
     //% expandableArgumentMode=toggle
     //% picture.shadow=screen_image
-    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
+    //% picture.fieldOptions.decompileIndirectFixedInstances=true
     //% image.shadow=screen_sprite_image
     //% x.defl=0 y.defl=0
+    //% help=brick/draw-image
     export function drawImage(picture: Image, image: Image, x: number = 0, y: number = 0) {
         if (!image || !prepareImage(picture)) return;
         picture.drawImage(image, x, y);
@@ -411,13 +411,13 @@ namespace brick {
      */
     //% blockId=image_draw_line
     //% block="$picture draw line from x $x0 y $y0 to x $x1 y $y1||width $width"
+    //% blockNamespace=images
     //% weight=85
     //% group="Draw"
-    //% blockNamespace="images"
     //% inlineInputMode=inline
     //% expandableArgumentMode=toggle
     //% picture.shadow=screen_image
-    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
+    //% picture.fieldOptions.decompileIndirectFixedInstances=true
     //% x0.defl=0 y0.defl=0 x1.defl=10 y1.defl=10
     //% width.defl=1 width.min=1 width.max=10
     //% help=images/draw-line
@@ -491,13 +491,13 @@ namespace brick {
      */
     //% blockId=image_draw_rect
     //% block="$picture draw rectangle at x $x y $y width $w height $h||width $width"
+    //% blockNamespace=images
     //% weight=80
     //% group="Draw"
-    //% blockNamespace="images"
     //% inlineInputMode=inline
     //% expandableArgumentMode=toggle
     //% picture.shadow=screen_image
-    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
+    //% picture.fieldOptions.decompileIndirectFixedInstances=true
     //% x.defl=0 y.defl=0 w.defl=20 h.defl=20
     //% width.defl=1 width.min=1 width.max=10
     //% help=images/draw-rect
@@ -542,12 +542,12 @@ namespace brick {
      */
     //% blockId=image_fill_rect
     //% block="$picture fill rectangle at x $x y $y width $w height $h"
+    //% blockNamespace=images
     //% weight=75
     //% group="Draw"
-    //% blockNamespace="images"
     //% inlineInputMode=inline
     //% picture.shadow=screen_image
-    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
+    //% picture.fieldOptions.decompileIndirectFixedInstances=true
     //% x.defl=0 y.defl=0 w.defl=20 h.defl=20
     //% help=images/fill-rect
     export function fillRect(picture: Image, x: number, y: number, w: number, h: number): void {
@@ -568,13 +568,13 @@ namespace brick {
      */
     //% blockId=image_draw_circle
     //% block="$picture draw circle at cx $cx cy $cy radius $r||width $width"
+    //% blockNamespace=images
     //% weight=70
     //% group="Draw"
-    //% blockNamespace="images"
     //% inlineInputMode=inline
     //% expandableArgumentMode=toggle
     //% picture.shadow=screen_image
-    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
+    //% picture.fieldOptions.decompileIndirectFixedInstances=true
     //% cx.defl=10 cy.defl=10 r.defl=5
     //% width.defl=1 width.min=1 width.max=10
     //% help=images/draw-circle
@@ -695,12 +695,12 @@ namespace brick {
      */
     //% blockId=image_fill_circle
     //% block="$picture fill circle at cx $cx cy $cy radius $r"
+    //% blockNamespace=images
     //% weight=65
     //% group="Draw"
-    //% blockNamespace="images"
     //% inlineInputMode=inline
     //% picture.shadow=screen_image
-    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
+    //% picture.fieldOptions.decompileIndirectFixedInstances=true
     //% cx.defl=10 cy.defl=10 r.defl=5
     //% help=images/fill-circle
     export function fillCircle(picture: Image, cx: number, cy: number, r: number): void {
@@ -822,7 +822,7 @@ namespace brick {
      * Clear on the screen at a specific line.
      * @param line the line number to clear at (starting at 1), eg: 1
      */
-    //% blockId="clearLine"
+    //% blockId=clearLine
     //% block="clear line $line"
     //% weight=94
     //% blockGap=8
@@ -845,10 +845,10 @@ namespace brick {
     }
 
     /**
-     * Clear on the screen at a specific lines (1..12).
-     * @param lines list of lines to clear (starting at 1 and ends with 12)
+     * Clear on the screen at a specific lines.
+     * @param lines list of lines to clear (starting at 1), eg: [1, 2, 3]
      */
-    //% blockId="clearLines"
+    //% blockId=clearLines
     //% block="clear lines $lines"
     //% weight=93
     //% blockGap=18
@@ -866,7 +866,7 @@ namespace brick {
     }
 
     /**
-     * Clear the screen
+     * Clear the screen.
      */
     //% blockId=screen_clear_screen
     //% block="clear screen"
@@ -891,7 +891,7 @@ namespace brick {
     }
 
     /**
-     * An image
+     * An image.
      * @param image the image
      */
     //% blockId=screen_image_picker
@@ -911,8 +911,8 @@ namespace brick {
 namespace assets {
 
     //% helper=getImageByName
-    //% pyConvertToTaggedTemplate
     //% blockIdentity="images._spriteImage"
+    //% pyConvertToTaggedTemplate
     export function image(lits: any, ...args: any[]): Image {
         return null;
     }
