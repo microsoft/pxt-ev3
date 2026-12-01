@@ -124,6 +124,7 @@
         * [sprite image](/reference/images/sprite-image)
         * [create image](/reference/images/create)
         * [clone](/reference/images/image/clone)
+        * [get dimension](/reference/images/get-dimension)
         * [draw image](/reference/brick/draw-image)
         * [draw line](/reference/images/draw-line)
         * [draw rectangle](/reference/images/draw-rect)

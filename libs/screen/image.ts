@@ -53,11 +53,13 @@ namespace image {
      * @returns
      */
     //% blockId=image_get_dimension
-    //% group="Create"
-    //% blockNamespace="images"
     //% block="$picture $dimension"
+    //% blockNamespace=images
+    //% group="Create"
     //% picture.shadow=variables_get
     //% picture.defl=picture
+    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
+    //% help=images/get-dimension
     export function getDimension(picture: Image, dimension: ImageDimension) {
         if (dimension === ImageDimension.Width) return picture.width;
         else return picture.height;
