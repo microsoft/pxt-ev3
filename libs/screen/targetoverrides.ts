@@ -349,7 +349,6 @@ namespace brick {
      */
     //% blockId=screen_show_image
     //% block="show image %image"
-    //% blockHidden=true
     //% weight=100
     //% blockGap=18
     //% group="Screen"
