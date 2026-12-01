@@ -56,6 +56,8 @@
         * [show value](/reference/brick/show-value)
         * [show mood](/reference/brick/show-mood)
         * [show image](/reference/brick/show-image)
+        * [clear line](/reference/brick/clear-line)
+        * [clear lines](/reference/brick/clear-lines)
         * [clear screen](/reference/brick/clear-screen)
         * [show ports](/reference/brick/show-ports)
         * [on event](/reference/brick/button/on-event)

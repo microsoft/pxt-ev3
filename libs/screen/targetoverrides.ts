@@ -828,6 +828,7 @@ namespace brick {
     //% group="Screen"
     //% inlineInputMode=inline
     //% line.min=1 line.max=12
+    //% help=brick/clear-line
     export function clearLine(line: number) {
         if (screenMode != ScreenMode.ShowLines) {
             screenMode = ScreenMode.ShowLines;
@@ -853,6 +854,7 @@ namespace brick {
     //% blockGap=18
     //% group="Screen"
     //% inlineInputMode=inline
+    //% help=brick/clear-lines
     export function clearLines(lines: number[]) {
         if (screenMode != ScreenMode.ShowLines) {
             screenMode = ScreenMode.ShowLines;
