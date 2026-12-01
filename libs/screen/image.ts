@@ -7,6 +7,15 @@ enum ImageDimension {
     Height
 }
 
+enum ImageRotation {
+    //% block="90°"
+    Deg90 = 90,
+    //% block="180°"
+    Deg180 = 180,
+    //% block="-90°"
+    DegNeg90 = -90
+}
+
 namespace image {
 
     /*
@@ -108,12 +117,6 @@ interface Image {
      */
     //% helper=imageFillPolygon4
     fillPolygon4(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, col: number): void;
-
-    /**
-     * Returns an image rotated by -90, 90, -180, 180, -270, 270 deg clockwise.
-     */
-    //% helper=imageRotated
-    rotated(deg: number): Image;
 
     /**
      * Copy an image from a source rectangle to a destination rectangle, stretching or
@@ -250,23 +253,41 @@ namespace helpers {
         _fillPolygon4(img, _blitArgs);
     }
 
+    function rotateQuarter(img: Image, clockwise: boolean): Image {
+        const w = img.width;
+        const h = img.height;
+        if (w === h) {
+            const r = img.transposed();
+            if (clockwise) r.flipX();
+            else r.flipY();
+            return r;
+        }
+        // Work around pxt-common-packages sim/image.ts transposed() stepping by w instead of h
+        const r = image.create(h, w);
+        for (let x = 0; x < w; ++x) {
+            const dstY = clockwise ? x : w - 1 - x;
+            for (let y = 0; y < h; ++y) {
+                const c = img.getPixel(x, y);
+                if (c) r.setPixel(clockwise ? h - 1 - y : y, dstY, c);
+            }
+        }
+        return r;
+    }
+
     /**
      * Returns an image rotated by 90, 180, 270 deg clockwise.
      */
     export function imageRotated(img: Image, deg: number) {
+        if (!img) return null;
         if (deg == -90 || deg == 270) {
-            let r = img.transposed();
-            r.flipY();
-            return r;
+            return rotateQuarter(img, false);
         } else if (deg == 180 || deg == -180) {
             let r = img.clone();
             r.flipX();
             r.flipY();
             return r;
         } else if (deg == 90 || deg == -270) {
-            let r = img.transposed();
-            r.flipX();
-            return r;
+            return rotateQuarter(img, true);
         } else {
             return null;
         }

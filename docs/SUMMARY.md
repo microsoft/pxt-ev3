@@ -132,6 +132,7 @@
         * [fill circle](/reference/images/fill-circle)
         * [flip horizontally](/reference/images/image/flip-x)
         * [flip vertically](/reference/images/image/flip-y)
+        * [rotated](/reference/images/image/rotated)
         * [clear](/reference/images/clear)
     * [Control](/reference/control)
         * [Timer](/reference/control/timer)

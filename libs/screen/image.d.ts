@@ -31,6 +31,20 @@ declare interface Image {
     flipY(): void;
 
     /**
+     * Returns an image rotated by 90, 180, or -90 degrees.
+     * @param deg rotation angle
+     */
+    //% helper=imageRotated
+    //% blockId=image_rotated
+    //% block="rotate %picture=variables_get by %deg"
+    //% weight=52
+    //% group="Transform"
+    //% blockNamespace="images"
+    //% picture.defl="picture"
+    //% help=images/image/rotated
+    rotated(deg: ImageRotation): Image;
+
+    /**
      * Clear all pixels in image.
      */
     //% helper=imageClear

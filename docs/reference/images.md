@@ -26,6 +26,7 @@ brick.fillCircle(images.screenImage(), 10, 10, 5)
 ```cards
 images.screenImage().flipX()
 images.screenImage().flipY()
+images.screenImage().rotated(ImageRotation.Deg90)
 images.screenImage().clear()
 ```
 
@@ -42,4 +43,5 @@ images.screenImage().clear()
 [fill circle](/reference/images/fill-circle),
 [flip horizontally](/reference/images/image/flip-x),
 [flip vertically](/reference/images/image/flip-y),
+[rotated](/reference/images/image/rotated),
 [clear](/reference/images/clear)
