@@ -5,14 +5,15 @@
 /// <reference path="../node_modules/pxt-core/built/pxtsim.d.ts"/>
 
 import { deployCoreAsync, isDeployTransportSelected, resetDeployTransport } from "./deploy";
-import { 
-    setConfirmAsync, 
-    resetFileTransferDialog, 
-    resetBluetoothPairingDialog, 
+import {
+    setConfirmAsync,
+    resetFileTransferDialog,
+    resetBluetoothPairingDialog,
     resetUsbPairingDialog,
-    showDownloadDialogAsync, 
+    showDownloadDialogAsync,
     showFileTransferDialogAsync
 } from "./dialogs";
+import { initShareUrlOverride } from "./shareUrl";
 
 
 export let projectView: pxt.editor.IProjectView;
@@ -44,7 +45,8 @@ async function getDownloadFileName(): Promise<string> {
 pxt.editor.initExtensionsAsync = function (opts: pxt.editor.ExtensionOptions): Promise<pxt.editor.ExtensionResult> {
     pxt.debug('loading pxt-ev3 target extensions...')
     projectView = opts.projectView;
-    
+    initShareUrlOverride(projectView);
+
     loadProjectPxtJson(projectView).catch(console.error);
 
     const res: pxt.editor.ExtensionResult = {

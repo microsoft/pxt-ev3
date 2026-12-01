@@ -11,8 +11,7 @@
         "github-tutorials.js",
         "docs-translations.js",
         "beta-theme.js",
-        "github-login.js",
-        "share-url.js"
+        "github-login.js"
     ];
 
     for (var i = 0; i < scripts.length; i++) {
