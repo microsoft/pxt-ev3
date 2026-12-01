@@ -223,8 +223,7 @@ function bindDocsXHROpen()
 function bindGitHubTutorialXHROpen()
 {
     const tutorialApi = "https://cdn.makecode.com/api/ghtutorial/";
-    const localTutorialPath =
-        new URL("ghtutorial/", window.location.href).pathname;
+    const localTutorialPath = new URL("ghtutorial/", window.location.href).pathname;
 
     const originalOpen = XMLHttpRequest.prototype.open;
 
@@ -243,16 +242,11 @@ function bindGitHubTutorialXHROpen()
                 requestUrl.origin === window.location.origin &&
                 requestUrl.pathname.startsWith(localTutorialPath))
             {
-                const tutorialPath =
-                    requestUrl.pathname.slice(localTutorialPath.length);
+                const tutorialPath = requestUrl.pathname.slice(localTutorialPath.length);
 
                 if (tutorialPath) {
-                    const newUrl =
-                        tutorialApi + tutorialPath + requestUrl.search;
-
-                    return originalOpen.call(
-                        this, method, newUrl, ...rest
-                    );
+                    const newUrl = tutorialApi + tutorialPath + requestUrl.search;
+                    return originalOpen.call(this, method, newUrl, ...rest);
                 }
             }
         }
