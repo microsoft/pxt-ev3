@@ -1,32 +1,36 @@
 //% fixedInstances decompileIndirectFixedInstances
 declare interface Image {
-    //% shim=ImageMethods::clone
+    
     //% blockId=image_clone
-    //% block="clone %picture=variables_get"
+    //% block="clone $picture"
+    //% shim=ImageMethods::clone
+    //% blockNamespace=images
     //% weight=85
     //% group="Create"
-    //% blockNamespace="images"
-    //% picture.defl="picture"
+    //% picture.shadow=variables_get
+    //% picture.defl=picture
     //% help=images/image/clone
     clone(): Image;
 
-    //% shim=ImageMethods::flipX
     //% blockId=image_flip_x
-    //% block="flip %picture=variables_get horizontally"
+    //% block="flip $picture horizontally"
+    //% shim=ImageMethods::flipX
+    //% blockNamespace=images
     //% weight=60
     //% group="Transform"
-    //% blockNamespace="images"
-    //% picture.defl="picture"
+    //% picture.shadow=variables_get
+    //% picture.defl=picture
     //% help=images/image/flip-x
     flipX(): void;
 
-    //% shim=ImageMethods::flipY
     //% blockId=image_flip_y
-    //% block="flip %picture=variables_get vertically"
+    //% block="flip $picture vertically"
+    //% shim=ImageMethods::flipY
+    //% blockNamespace=images
     //% weight=55
     //% group="Transform"
-    //% blockNamespace="images"
-    //% picture.defl="picture"
+    //% picture.shadow=variables_get
+    //% picture.defl=picture
     //% help=images/image/flip-y
     flipY(): void;
 
@@ -34,26 +38,28 @@ declare interface Image {
      * Returns an image rotated by 90, 180, or -90 degrees.
      * @param deg rotation angle
      */
-    //% helper=imageRotated
     //% blockId=image_rotated
-    //% block="rotate %picture=variables_get by %deg"
+    //% block="rotate $picture by $deg"
+    //% helper=imageRotated
+    //% blockNamespace=images
     //% weight=52
     //% group="Transform"
-    //% blockNamespace="images"
-    //% picture.defl="picture"
+    //% picture.shadow=variables_get
+    //% picture.defl=picture
     //% help=images/image/rotated
     rotated(deg: ImageRotation): Image;
 
     /**
      * Clear all pixels in image.
      */
-    //% helper=imageClear
     //% blockId=image_clear
-    //% block="%picture=variables_get clear"
+    //% block="$picture clear"
+    //% helper=imageClear
+    //% blockNamespace=images
     //% weight=50
     //% group="Transform"
-    //% blockNamespace="images"
-    //% picture.defl="picture"
+    //% picture.shadow=variables_get
+    //% picture.defl=picture
     //% help=images/clear
     clear(): void;
 }
