@@ -47,11 +47,12 @@ then
     done
 fi
 
-# Fix relative favicon paths in docs/*.html
+# Fix relative favicon paths and non-HTML file links (.pdf.html -> .pdf) in docs/*.html
 DOC_FAVICON_PREFIX="${URL:-}/docs/static/"
 find "$OUTDIR/docs" -type f -name '*.html' -print0 2>/dev/null | while IFS= read -r -d '' f
 do
     sed -i "s#href=\"docs/static/#href=\"${DOC_FAVICON_PREFIX}#g" "$f" || true
+    sed -i -E 's#href="([^"]*)\.(pdf|zip|uf2|hex|png|jpg|jpeg|gif|svg|mp4|mp3|wav|json|txt)\.html"#href="\1.\2"#g' "$f" || true
 done
 
 # Fix relative paths in download screen

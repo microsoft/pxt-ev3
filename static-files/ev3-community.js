@@ -7,12 +7,24 @@ function normalizeDocUrl(url) {
     if (typeof url !== "string") return url;
     url = url.replace(/\/docs\/docs\//g, "/docs/");
 
+    // Strip accidental .html appended to non-HTML file links (e.g. .pdf.html -> .pdf)
+    url = url.replace(/\.(pdf|zip|uf2|hex|png|jpg|jpeg|gif|svg|mp4|mp3|wav|json|txt)\.html(\?|#|$)/i, ".$1$2");
+
     var relprefix = (window.pxtConfig && window.pxtConfig.relprefix)
         ? window.pxtConfig.relprefix
         : (window.location.pathname.replace(/\/[^\/]*$/, "/") || "/");
+    var prefix = (relprefix && relprefix !== "/") ? relprefix.replace(/\/+$/, "") : "";
 
-    if (relprefix && relprefix !== "/" && url.startsWith("/docs/")) {
-        var prefix = relprefix.replace(/\/+$/, "");
+    // Prefix root-relative doc file downloads (e.g. /file-manager.pdf) with /docs/
+    if (/^\/[^\/].*\.(pdf|zip|uf2|hex)(\?|#|$)/i.test(url)
+        && !url.startsWith("/docs/")
+        && !(prefix && url.startsWith(prefix + "/docs/"))
+        && !url.startsWith("/static/")
+        && !url.startsWith("/docfiles/")) {
+        url = "/docs" + url;
+    }
+
+    if (prefix && url.startsWith("/docs/")) {
         if (!url.startsWith(prefix + "/")) {
             url = prefix + url;
         }
