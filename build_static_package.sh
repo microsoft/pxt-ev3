@@ -96,7 +96,7 @@ done
 # Add custom .js and .css overrides
 cp -R static-files/* $OUTDIR
 for file in $OUTDIR/*.html
-do sed -i '/<\/head>/e cat static-files/ev3-community.html' $file
+do sed -i '/<\/head>/e cat static-files/static-patches.html' $file
 done
 
 

@@ -262,7 +262,7 @@
             "editor.background": "#f9f9f9"
         },
         "fileNameExclusiveFilter": "[^a-zA-Z0-9_]",
-        "qrCode": true,
+        "qrCode": false,
         "shareFinishedTutorials": true,
         "nameProjectFirst": true,
         "enableTrace": true,
