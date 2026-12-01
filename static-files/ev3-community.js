@@ -223,8 +223,6 @@ function bindDocsXHROpen()
 function bindGitHubTutorialXHROpen()
 {
     const tutorialApi = "https://cdn.makecode.com/api/ghtutorial/";
-    const localTutorialPath = new URL("ghtutorial/", window.location.href).pathname;
-
     const originalOpen = XMLHttpRequest.prototype.open;
 
     XMLHttpRequest.prototype.open = function(method, url, ...rest)
@@ -238,15 +236,23 @@ function bindGitHubTutorialXHROpen()
                 // Let normal XHR handling deal with invalid URLs.
             }
 
-            if (requestUrl &&
-                requestUrl.origin === window.location.origin &&
-                requestUrl.pathname.startsWith(localTutorialPath))
-            {
-                const tutorialPath = requestUrl.pathname.slice(localTutorialPath.length);
+            if (requestUrl && requestUrl.origin === window.location.origin) {
+                const relprefix = (window.pxtConfig && window.pxtConfig.relprefix)
+                    ? window.pxtConfig.relprefix
+                    : new URL("./", window.location.href).pathname;
+                const normalizedPrefix = relprefix.endsWith("/") ? relprefix : relprefix + "/";
+                const localPrefixes = normalizedPrefix === "/"
+                    ? ["/ghtutorial/"]
+                    : [normalizedPrefix + "ghtutorial/", "/ghtutorial/"];
+                const matchedPrefix = localPrefixes.find(p => requestUrl.pathname.startsWith(p));
 
-                if (tutorialPath) {
-                    const newUrl = tutorialApi + tutorialPath + requestUrl.search;
-                    return originalOpen.call(this, method, newUrl, ...rest);
+                if (matchedPrefix) {
+                    const tutorialPath = requestUrl.pathname.slice(matchedPrefix.length);
+
+                    if (tutorialPath) {
+                        const newUrl = tutorialApi + tutorialPath + requestUrl.search;
+                        return originalOpen.call(this, method, newUrl, ...rest);
+                    }
                 }
             }
         }
