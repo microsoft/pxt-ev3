@@ -219,6 +219,50 @@ function bindDocsXHROpen()
     };
 }
 
+/* Redirect external GitHub tutorial requests on static sites. */
+function bindGitHubTutorialXHROpen()
+{
+    const tutorialApi = "https://cdn.makecode.com/api/ghtutorial/";
+    const originalOpen = XMLHttpRequest.prototype.open;
+
+    XMLHttpRequest.prototype.open = function(method, url, ...rest)
+    {
+        if (String(method).toUpperCase() === "GET") {
+            let requestUrl;
+
+            try {
+                requestUrl = new URL(String(url), window.location.href);
+            } catch (e) {
+                // Let normal XHR handling deal with invalid URLs.
+            }
+
+            if (requestUrl && requestUrl.origin === window.location.origin) {
+                const relprefix = (window.pxtConfig && window.pxtConfig.relprefix)
+                    ? window.pxtConfig.relprefix
+                    : new URL("./", window.location.href).pathname;
+                const normalizedPrefix = relprefix.endsWith("/") ? relprefix : relprefix + "/";
+                const localPrefixes = normalizedPrefix === "/"
+                    ? ["/ghtutorial/"]
+                    : [normalizedPrefix + "ghtutorial/", "/ghtutorial/"];
+                const matchedPrefix = localPrefixes.find(p => requestUrl.pathname.startsWith(p));
+
+                if (matchedPrefix) {
+                    const tutorialPath = requestUrl.pathname.slice(matchedPrefix.length);
+
+                    if (tutorialPath) {
+                        const newUrl = tutorialApi + tutorialPath + requestUrl.search;
+                        return originalOpen.call(this, method, newUrl, ...rest);
+                    }
+                }
+            }
+        }
+
+        return originalOpen.call(this, method, url, ...rest);
+    };
+}
+
+bindGitHubTutorialXHROpen();
+
 if (window.location.pathname.split('/').pop() == "docs.html")
 {
     checkDocsBetaUrl();
