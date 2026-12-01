@@ -1,0 +1,270 @@
+type color = number;
+
+enum ImageDimension {
+    //% block="width"
+    Width,
+    //% block="height"
+    Height
+}
+
+enum ImageRotation {
+    //% block="90°"
+    Deg90 = 90,
+    //% block="180°"
+    Deg180 = 180,
+    //% block="-90°"
+    DegNeg90 = -90
+}
+
+namespace image {
+
+    /**
+     * Returns the width or height of a picture.
+     *
+     * @param picture The picture to get the width or height of
+     * @param dimension The dimension to get
+     * @returns
+     */
+    //% blockId=image_get_dimension
+    //% block="$picture $dimension"
+    //% blockNamespace=images
+    //% group="Create"
+    //% picture.shadow=variables_get
+    //% picture.defl=picture
+    //% picture.fieldOptions.decompileIndirectFixedInstances="true"
+    //% help=images/get-dimension
+    export function getDimension(picture: Image, dimension: ImageDimension) {
+        if (dimension === ImageDimension.Width) return picture.width;
+        else return picture.height;
+    }
+}
+
+
+//% snippet='img` `'
+//% pySnippet='img(""" """)'
+//% fixedInstances
+interface Image {
+
+    /**
+     * Draw an icon (monochromatic image) using given color.
+     */
+    //% helper=imageDrawIcon
+    drawIcon(icon: Buffer, x: number, y: number, c: color): void;
+
+    /**
+     * Fill a rectangle.
+     */
+    //% helper=imageFillRect
+    fillRect(x: number, y: number, w: number, h: number, c: color): void;
+
+    /**
+     * Draw a line.
+     */
+    //% helper=imageDrawLine
+    drawLine(x0: number, y0: number, x1: number, y1: number, c: color): void;
+
+    /**
+     * Draw an empty rectangle.
+     */
+    //% helper=imageDrawRect
+    drawRect(x: number, y: number, w: number, h: number, c: color): void;
+
+    /**
+     * Draw a circle.
+     */
+    //% helper=imageDrawCircle
+    drawCircle(cx: number, cy: number, r: number, c: color): void;
+
+    /**
+     * Fills a circle.
+     */
+    //% helper=imageFillCircle
+    fillCircle(cx: number, cy: number, r: number, c: color): void;
+
+    /**
+     * Fills a triangle.
+     */
+    //% helper=imageFillTriangle
+    fillTriangle(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, col: number): void;
+
+    /**
+     * Fills a 4-side-polygon.
+     */
+    //% helper=imageFillPolygon4
+    fillPolygon4(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, col: number): void;
+
+    /**
+     * Copy an image from a source rectangle to a destination rectangle, stretching or
+     * compressing to fit the dimensions of the destination rectangle, if necessary.
+     */
+    //% helper=imageBlit
+    blit(xDst: number, yDst: number, wDst: number, hDst: number, src: Image, xSrc: number, ySrc: number, wSrc: number, hSrc: number, transparent: boolean, check: boolean): boolean;
+}
+
+namespace helpers {
+
+    //% shim=ImageMethods::_drawLine
+    function _drawLine(img: Image, xy: number, wh: number, c: color): void { }
+
+    //% shim=ImageMethods::_fillRect
+    function _fillRect(img: Image, xy: number, wh: number, c: color): void { }
+
+    //% shim=ImageMethods::_drawIcon
+    function _drawIcon(img: Image, icon: Buffer, xy: number, c: color): void { }
+
+    //% shim=ImageMethods::_fillCircle
+    declare function _fillCircle(img: Image, cxy: number, r: number, c: color): void;
+
+    //% shim=ImageMethods::_blit
+    declare function _blit(img: Image, src: Image, args: number[]): boolean;
+
+    //% shim=ImageMethods::_fillTriangle
+    declare function _fillTriangle(img: Image, args: number[]): void;
+
+    //% shim=ImageMethods::_fillPolygon4
+    declare function _fillPolygon4(img: Image, args: number[]): void;
+
+    function pack(x: number, y: number) {
+        return (Math.clamp(-30000, 30000, x | 0) & 0xffff) | (Math.clamp(-30000, 30000, y | 0) << 16);
+    }
+
+    let _blitArgs: number[];
+
+    export function imageBlit(img: Image, xDst: number, yDst: number, wDst: number, hDst: number, src: Image, xSrc: number, ySrc: number, wSrc: number, hSrc: number, transparent: boolean, check: boolean): boolean {
+        _blitArgs = _blitArgs || [];
+        _blitArgs[0] = xDst | 0;
+        _blitArgs[1] = yDst | 0;
+        _blitArgs[2] = wDst | 0;
+        _blitArgs[3] = hDst | 0;
+        _blitArgs[4] = xSrc | 0;
+        _blitArgs[5] = ySrc | 0;
+        _blitArgs[6] = wSrc | 0;
+        _blitArgs[7] = hSrc | 0;
+        _blitArgs[8] = transparent ? 1 : 0;
+        _blitArgs[9] = check ? 1 : 0;
+        return _blit(img, src, _blitArgs);
+    }
+
+    export function imageDrawIcon(img: Image, icon: Buffer, x: number, y: number, c: color): void {
+        _drawIcon(img, icon, pack(x, y), c);
+    }
+
+    export function imageFillRect(img: Image, x: number, y: number, w: number, h: number, c: color): void {
+        _fillRect(img, pack(x, y), pack(w, h), c);
+    }
+
+    export function imageDrawLine(img: Image, x: number, y: number, w: number, h: number, c: color): void {
+        _drawLine(img, pack(x, y), pack(w, h), c);
+    }
+
+    export function imageDrawRect(img: Image, x: number, y: number, w: number, h: number, c: color): void {
+        if (w == 0 || h == 0) return;
+        w--;
+        h--;
+        imageDrawLine(img, x, y, x + w, y, c);
+        imageDrawLine(img, x, y, x, y + h, c);
+        imageDrawLine(img, x + w, y + h, x + w, y, c);
+        imageDrawLine(img, x + w, y + h, x, y + h, c);
+    }
+
+    export function imageDrawCircle(img: Image, cx: number, cy: number, r: number, col: number) {
+        cx = cx | 0;
+        cy = cy | 0;
+        r = r | 0;
+        // short cuts
+        if (r < 0) return;
+
+        // Bresenham's algorithm
+        let x = 0;
+        let y = r;
+        let d = 3 - 2 * r;
+
+        while (y >= x) {
+            img.setPixel(cx + x, cy + y, col);
+            img.setPixel(cx - x, cy + y, col);
+            img.setPixel(cx + x, cy - y, col);
+            img.setPixel(cx - x, cy - y, col);
+            img.setPixel(cx + y, cy + x, col);
+            img.setPixel(cx - y, cy + x, col);
+            img.setPixel(cx + y, cy - x, col);
+            img.setPixel(cx - y, cy - x, col);
+            x++;
+            if (d > 0) {
+                y--;
+                d += 4 * (x - y) + 10;
+            } else {
+                d += 4 * x + 6;
+            }
+        }
+    }
+
+    export function imageFillCircle(img: Image, cx: number, cy: number, r: number, col: number) {
+        _fillCircle(img, pack(cx, cy), r, col);
+    }
+
+    export function imageFillTriangle(img: Image, x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, col: number) {
+        _blitArgs = _blitArgs || [];
+        _blitArgs[0] = x0;
+        _blitArgs[1] = y0;
+        _blitArgs[2] = x1;
+        _blitArgs[3] = y1;
+        _blitArgs[4] = x2;
+        _blitArgs[5] = y2;
+        _blitArgs[6] = col;
+        _fillTriangle(img, _blitArgs);
+    }
+
+    export function imageFillPolygon4(img: Image, x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, col: number) {
+        _blitArgs = _blitArgs || [];
+        _blitArgs[0] = x0;
+        _blitArgs[1] = y0;
+        _blitArgs[2] = x1;
+        _blitArgs[3] = y1;
+        _blitArgs[4] = x2;
+        _blitArgs[5] = y2;
+        _blitArgs[6] = x3;
+        _blitArgs[7] = y3;
+        _blitArgs[8] = col;
+        _fillPolygon4(img, _blitArgs);
+    }
+
+    function rotateQuarter(img: Image, clockwise: boolean): Image {
+        const w = img.width;
+        const h = img.height;
+        if (w === h) {
+            const r = img.transposed();
+            if (clockwise) r.flipX();
+            else r.flipY();
+            return r;
+        }
+        // Work around pxt-common-packages sim/image.ts transposed() stepping by w instead of h
+        const r = image.create(h, w);
+        for (let x = 0; x < w; ++x) {
+            const dstY = clockwise ? x : w - 1 - x;
+            for (let y = 0; y < h; ++y) {
+                const c = img.getPixel(x, y);
+                if (c) r.setPixel(clockwise ? h - 1 - y : y, dstY, c);
+            }
+        }
+        return r;
+    }
+
+    /**
+     * Returns an image rotated by 90, 180, 270 deg clockwise.
+     */
+    export function imageRotated(img: Image, deg: number) {
+        if (!img) return null;
+        if (deg == -90 || deg == 270) {
+            return rotateQuarter(img, false);
+        } else if (deg == 180 || deg == -180) {
+            let r = img.clone();
+            r.flipX();
+            r.flipY();
+            return r;
+        } else if (deg == 90 || deg == -270) {
+            return rotateQuarter(img, true);
+        } else {
+            return null;
+        }
+    }
+}

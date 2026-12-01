@@ -58,7 +58,13 @@
         "floatingPoint": true,
         "taggedInts": true,
         "stackAlign": 2,
-        "gc": true
+        "gc": true,
+        "hidSelectors": [
+            {
+                "vid": "0x0694",
+                "pid": "0x0005"
+            }
+        ]
     },
     "serial": {
         "vendorId": "0x0694",
@@ -75,15 +81,54 @@
         "textBlocks": true,
         "listsBlocks": true,
         "functionBlocks": true,
-        "onStartNamespace": "loops",
+        "functionsOptions": {
+            "extraFunctionEditorTypes": [
+                {
+                    "typeName": "Image",
+                    "icon": "image outline",
+                    "defaultName": "myImage"
+                }
+            ]
+        },
+        "onStartNamespace": "basic",
         "onStartWeight": 100,
-        "onStartColor": "#58AB41",
+        "onStartColor": "#009FE3",
+        "foreverNamespace": "basic",
+        "foreverWeight": 90,
+        "pauseNamespace": "basic",
+        "pauseWeight": 80,
         "pauseUntilBlock": {
             "category": "loops"
         },
         "breakBlock": true,
         "continueBlock": true,
-        "bannedCategories": ["images"]
+        "bannedCategories": [],
+        "palette": [
+            "#ffffff",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000"
+        ],
+        "paletteNames": [
+            "transparent",
+            "black"
+        ],
+        "screenSize": {
+            "width": 178,
+            "height": 128
+        }
     },
     "compileService": {
         "buildEngine": "dockermake",
@@ -128,16 +173,16 @@
         "disableLiveTranslations": false,
         "lightToc": true,
         "docMenu": [{
-                "name": "BrickCode discussions",
+                "name": "BrickCode Discussions",
                 "path": "https://github.com/orgs/pxt-ev3-community/discussions"
             },
             {
-                "name": "MakeCode forum",
+                "name": "MakeCode Forum",
                 "path": "https://forum.makecode.com/"
             },
             {
                 "name": "Troubleshoot",
-                "path": "https://makecode.mindstorms.com/troubleshoot"
+                "path": "/troubleshoot"
             },
             {
                 "name": "Reference",
@@ -166,6 +211,12 @@
         "importExtensionFiles": true,
         "allowPackageExtensions": true,
         "addNewTypeScriptFile": true,
+        "assetEditor": {
+            "image": true
+        },
+        "monacoFieldEditors": [
+            "image-editor"
+        ],
         "enabledFeatures": {
             "blocksErrorList": {}
         },
@@ -181,6 +232,8 @@
             }
         },
         "blockColors": {
+            "basic": "#009FE3",
+            "images": "#A5A9B4",
             "loops": "#58AB41",
             "logic": "#1E5AA8",
             "math": "#7396C8",
@@ -192,6 +245,7 @@
             "arrays": "#901F76"
         },
         "blockIcons": {
+            "images": "\uf03e",
             "loops": "\uf10b",
             "logic": "\uf10a",
             "math": "\uf10c",
@@ -223,7 +277,7 @@
         "pxtJsonOptions": [
             {   
                 "property": "uploadProjectFolder",
-                "label": "Custom folder for Bluetooth upload",
+                "label": "Project Folder (USB WebHID & Bluetooth Web Serial)",
                 "type": "input"
             }
         ]

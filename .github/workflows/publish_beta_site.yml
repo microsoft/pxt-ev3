@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - master
+    paths-ignore:
+      - '.github/workflows/**'
+      - 'README.md'
   workflow_dispatch:
 
 permissions:
@@ -25,11 +28,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Update version in package.json
-        run: |
-          CLEAN_VERSION=$(git describe --tags | sed 's/^v//')
-          sed -i "s/\"version\": \".*\"/\"version\": \"$CLEAN_VERSION\"/" package.json
-
       - name: Checkout translations
         uses: actions/checkout@v4
         with:
@@ -44,6 +42,43 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      
+      - name: Resolve and validate target version
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SEMVER_REGEX="^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+
+          # Base version always comes from package.json
+          BASE_VERSION=$(node -p "require('./package.json').version")
+
+          # Count commits since the release tag or the last commit that modified the "version": field in package.json
+          if git rev-parse "v${BASE_VERSION}" >/dev/null 2>&1; then
+            COMMITS_COUNT=$(git rev-list --count "v${BASE_VERSION}..HEAD")
+          else
+            LAST_BUMP_COMMIT=$(git log -n 1 --format="%H" --first-parent -m -G '"version":' -- package.json 2>/dev/null || true)
+            COMMITS_COUNT=$(git rev-list --count "${LAST_BUMP_COMMIT}..HEAD" 2>/dev/null || echo 0)
+          fi
+
+          if [ "$COMMITS_COUNT" -eq 0 ]; then
+            VERSION="$BASE_VERSION"
+            echo "Bump or release commit detected; using clean version: $VERSION"
+          else
+            VERSION="${BASE_VERSION}-${COMMITS_COUNT}"
+            echo "No bump in current commit; using version: $VERSION"
+          fi
+
+          if [[ ! "$VERSION" =~ $SEMVER_REGEX ]]; then
+            echo "::error::Generated version '$VERSION' does not match SemVer format!"
+            exit 1
+          fi
+
+          # Update the package for the PXT build
+          npm pkg set "version=$VERSION"
+
+          echo "Target version: $(node -p "require('./package.json').version")"
+          echo "Source commit: $(git rev-parse HEAD)"
 
       - name: Install PXT globally
         run: npm install -g pxt

@@ -22,13 +22,22 @@
     fill-opacity: .9 !important;
 } */
 
-/* Positive button */
+/* Positive button (remove border to match standard button height of 41.11px with .lightgrey and .bluetooth) */
 .ui.button.positive {
     background-color: var(--pxt-primary-background) !important;
     color: var(--pxt-primary-foreground) !important;
-    border: 1px solid var(--pxt-primary-background) !important;
+    border: none !important;
 }
 .ui.button.positive:not(.disabled):hover {
+    filter: grayscale(.15) brightness(.85) contrast(1.3) !important;
+}
+
+/* USB button in download dialog */
+.ui.button.usb {
+    background-color: var(--pxt-colors-green-background) !important;
+    color: var(--pxt-colors-green-foreground) !important;
+}
+.ui.button.usb:not(.disabled):hover {
     filter: grayscale(.15) brightness(.85) contrast(1.3) !important;
 }
 
@@ -36,6 +45,86 @@
 .ui.button.bluetooth {
     background-color: var(--pxt-colors-blue-background) !important;
     color: var(--pxt-colors-blue-foreground) !important;
+}
+
+/* Download dialog options rows spacing */
+/* Compact vertical spacing between download instruction rows, preserving outer padding at top and bottom */
+.ui.downloaddialog.modal .download-options.ui.grid > .row,
+.modal.downloaddialog .download-options.ui.grid > .row {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+}
+.ui.downloaddialog.modal .download-options.ui.grid > .row:first-child,
+.modal.downloaddialog .download-options.ui.grid > .row:first-child {
+    padding-top: 1rem;
+}
+.ui.downloaddialog.modal .download-options.ui.grid > .row:last-child,
+.modal.downloaddialog .download-options.ui.grid > .row:last-child {
+    padding-bottom: 1rem;
+}
+
+/* Paragraph styling for option descriptions: 15px font size, 1.25rem line height, reset trailing margin */
+.ui.downloaddialog.modal .download-options.ui.grid > .row p,
+.modal.downloaddialog .download-options.ui.grid > .row p {
+    font-size: 15px;
+    line-height: 1.25rem;
+    margin-bottom: 0.4rem;
+}
+.ui.downloaddialog.modal .download-options.ui.grid > .row p:last-child,
+.modal.downloaddialog .download-options.ui.grid > .row p:last-child {
+    margin-bottom: 0;
+}
+
+/* Bulleted list in Note: aligned with Note heading, 14px font size with compact spacing */
+.ui.downloaddialog.modal .download-options.ui.grid > .row ul.ui.list,
+.modal.downloaddialog .download-options.ui.grid > .row ul.ui.list {
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+    margin-left: 1.25rem;
+    font-size: 14px;
+}
+.ui.downloaddialog.modal .download-options.ui.grid > .row ul.ui.list li,
+.modal.downloaddialog .download-options.ui.grid > .row ul.ui.list li {
+    font-size: 14px;
+    line-height: 1rem;
+    padding: 0.15em 0;
+}
+
+/* Two-column flex layout for each step: badge on the left, title and description on the right */
+.ui.downloaddialog.modal .download-options .download-step,
+.modal.downloaddialog .download-options .download-step {
+    display: flex;
+    align-items: flex-start;
+}
+/* Circular step badge alignment and spacing across download dialogs */
+.ui.downloaddialog.modal .circular.label,
+.modal.downloaddialog .circular.label {
+    margin-right: 0.75em;
+}
+/* Circular step badge alignment and spacing */
+.ui.downloaddialog.modal .download-options .download-step .circular.label,
+.modal.downloaddialog .download-options .download-step .circular.label {
+    margin-right: 0.75em;
+    flex-shrink: 0;
+    margin-top: 0.1em;
+}
+/* Note badge color: #faa02a (LEGO Flame Yellowish Orange / Bright Light Orange) */
+.ui.downloaddialog.modal .download-options .ui.orange.circular.label,
+.modal.downloaddialog .download-options .ui.orange.circular.label {
+    background-color: #faa02a !important;
+    border-color: #faa02a !important;
+    color: #ffffff !important;
+}
+/* Right column content: ensures description text wraps strictly beneath the title, not under the badge */
+.ui.downloaddialog.modal .download-options .download-step .download-step-content,
+.modal.downloaddialog .download-options .download-step .download-step-content {
+    flex: 1;
+}
+.ui.downloaddialog.modal .download-options .download-step .download-step-content p,
+.modal.downloaddialog .download-options .download-step .download-step-content p {
+    font-size: 15px;
+    line-height: 1.25rem;
+    margin-top: 0.2rem;
 }
 
 /* Common card pxt-core fix beta label */
