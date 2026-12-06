@@ -583,9 +583,13 @@ body.pxt-theme-root .common-button.primary,
     &:extend(.ui.blue.button all);
 }
 
-/* What is this? */
+/* Keep sandbox footer links legible on light and high-contrast backgrounds */
 .sandboxfooter a:not(.thin) {
-    color: var(--pxt-neutral-background1) !important;
+    color: var(--pxt-neutral-foreground2) !important;
+}
+
+.sandboxfooter a:not(.thin):hover {
+    color: var(--pxt-neutral-foreground1-hover) !important;
 }
 
 /* Lowercase menu items */
@@ -719,9 +723,8 @@ body.pxt-theme-root .modal>.closeIcon {
 
 /* Mobile, Tablet AND thin screen */
 @media only screen and (max-width: @largestTabletScreen) and (max-height: @thinEditorBreakpoint) {
-    /* What is this? */
     .sandboxfooter a:not(.thin) {
-        color: @black !important;
+        color: var(--pxt-neutral-foreground2) !important;
     }
 }
 
