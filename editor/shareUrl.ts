@@ -46,31 +46,55 @@ function getEditorBaseUrl(): string {
 }
 
 /**
- * Rewrites a standard makecode.com share URL into `<editorBase>#pub:<id>`.
+ * Builds the static share preview page URL (`<editorBase>share/#<pubId>`).
+ */
+function buildSharePageUrl(pubId: string): string {
+    return `${getEditorBaseUrl()}share/#${pubId}`;
+}
+
+/**
+ * Rewrites a standard makecode.com share URL into `<editorBase>share/#<id>`.
  */
 function rewriteShareUrl(url: string): string {
     if (typeof url !== "string") return url;
     const match = url.match(/^https?:\/\/(?:www\.)?makecode\.com\/([a-zA-Z0-9_-]+)\/?$/);
     if (!match) return url;
-    return `${getEditorBaseUrl()}#pub:${match[1]}`;
+    return buildSharePageUrl(match[1]);
 }
 
 /**
- * Overrides projectView.getShareUrl (with fallback to publishAsync) so
- * shareable links point to the current BrickCode editor (#pub:<id>) across
- * static, local, and cloud builds.
+ * Overrides projectView.getShareUrl (with fallback to publishAsync) and
+ * pxt.Cloud.parseScriptId so shareable links point to the static share preview
+ * page (`share/#<id>`) and can also be imported back via URL.
  */
 export function initShareUrlOverride(projectView: pxt.editor.IProjectView): void {
     const view = projectView as any;
     if (!view || view.__shareUrlPatched) return;
     view.__shareUrlPatched = true;
 
+    const cloud = pxt.Cloud as any;
+    if (cloud && typeof cloud.parseScriptId === "function" && !cloud.__shareUrlPatched) {
+        cloud.__shareUrlPatched = true;
+        const origParseScriptId = cloud.parseScriptId.bind(cloud);
+        cloud.parseScriptId = (uri: string): string => {
+            const parsed = origParseScriptId(uri);
+            if (parsed) return parsed;
+            if (typeof uri === "string") {
+                const match = uri.trim().match(
+                    /^https?:\/\/[^/]+(?:\/[^#?]*)?\/(?:share\/)?(?:#(?:pub:|sandbox:)?|\?(?:id|pub)=)(_[a-zA-Z0-9_-]{6,}|S?\d{5}-\d{5}-\d{5}-\d{5})$/i
+                );
+                if (match) return match[1];
+            }
+            return undefined;
+        };
+    }
+
     if (typeof view.getShareUrl === "function") {
         const origGetShareUrl = view.getShareUrl.bind(view);
         view.getShareUrl = async (pubId: string, persistent?: boolean) => {
             const shareData: pxt.editor.ShareData = await origGetShareUrl(pubId, persistent);
             if (shareData && pubId) {
-                shareData.url = `${getEditorBaseUrl()}#pub:${pubId}`;
+                shareData.url = buildSharePageUrl(pubId);
             }
             return shareData;
         };
