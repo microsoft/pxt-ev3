@@ -11,6 +11,7 @@
         html,
         body#root {
             height: 100%;
+            height: 100dvh;
             margin: 0;
             padding: 0;
             background: #ffffff;
@@ -40,6 +41,8 @@
         #page-header-wrapper {
             display: flex;
             flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
             height: 4rem;
             min-height: 4rem !important;
         }
@@ -65,15 +68,17 @@
         }
 
         .page-header-content {
-            max-width: 55%;
-            flex-shrink: 1;
+            min-width: 0;
+            flex: 0 1 auto;
         }
 
         .page-header-content .ui.header {
+            min-width: 0;
+            flex: 0 1 auto;
             text-overflow: ellipsis;
             white-space: nowrap;
             overflow: hidden;
-            margin: 0 1rem !important;
+            margin: 0 1rem 0 0 !important;
         }
 
         .page-header-content .ui.button {
@@ -96,8 +101,8 @@
         }
 
         .page-header-spacer {
-            flex-grow: 1;
-            padding-left: 1rem;
+            flex: 1 1 0;
+            min-width: 0;
         }
 
         .no-grow {
@@ -154,6 +159,13 @@
             padding: 0.25rem 0 0.5rem;
         }
 
+        .share-footer-links .ui.horizontal.link.list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.2rem 0.5rem;
+        }
+
         .share-error {
             display: none;
             flex-direction: column;
@@ -178,18 +190,51 @@
             }
         }
 
-        @media only screen and (max-width: 768px) {
+        @media only screen and (max-width: 767px) {
+            #page-header-wrapper {
+                height: 3.25rem;
+                min-height: 3.25rem !important;
+                gap: 0.5rem;
+            }
+
             .page-header-product {
                 display: none;
             }
 
-            .ui.container.mainbody,
+            .page-header-item .logo.organization {
+                margin-right: 0;
+            }
+
+            .page-header-content .ui.header {
+                font-size: 1rem;
+                margin-right: 0.5rem !important;
+            }
+
+            .page-header-content .ui.tiny.button {
+                padding: 0.55em 0.85em;
+            }
+
+            .ui.container.mainbody {
+                margin: 0 !important;
+            }
+
             .page-header .ui.container {
                 margin: 0 !important;
+                padding: 0 0.75rem !important;
+            }
+
+            .script-embed {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .abuse.content {
+                font-size: 0.85em;
+                padding: 0.4rem 0.5rem !important;
             }
         }
 
-        @media only screen and (min-width: 769px) {
+        @media only screen and (min-width: 768px) {
             .ui.container.mainbody,
             .page-header .ui.container {
                 padding: 0 0.5rem;
