@@ -69,6 +69,7 @@ namespace sensors.internal {
     let devcon: Buffer;
     let devPoller: Poller;
     let sensorInfos: SensorInfo[];
+    const fastI2cClaimed: boolean[] = [false, false, false, false];
 
     let batteryInfo: {
         CinCnt: number;
@@ -245,6 +246,7 @@ namespace sensors.internal {
         const inConn = analogMM.slice(AnalogOff.InConn, DAL.NUM_INPUTS);
 
         for (const sensorInfo of sensorInfos) {
+            if (fastI2cClaimed[sensorInfo.port]) continue;
             const newConn = inConn[sensorInfo.port];
             if (newConn == sensorInfo.connType && sensorInfo.sensor && sensorInfo.sensor.isActive()) {
                 continue;
@@ -286,7 +288,7 @@ namespace sensors.internal {
         }
 
         control.dmesg(`UPDATE SENSOR STATUS`);
-        for (const sensorInfo of sensorInfos.filter(si => !si.sensor)) {
+        for (const sensorInfo of sensorInfos.filter(si => !si.sensor && !fastI2cClaimed[si.port])) {
             if (sensorInfo.devType == DAL.DEVICE_TYPE_IIC_UNKNOWN) {
                 sensorInfo.sensor = (<I2cSensor[]>sensorInfo.sensors).filter(s => s._i2cId() == sensorInfo.i2cId)[0];
                 if (!sensorInfo.sensor) {
@@ -659,6 +661,30 @@ namespace sensors.internal {
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + port, DAL.CONN_NXT_IIC);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + port, type);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + port, mode);
+        i2cMM.ioctl(IO.IIC_SET_CONN, devcon);
+    }
+
+    /**
+     * Claims an input port for userspace /dev/mem fast I2C and tells kernel d_iic to idle on that port.
+     */
+    export function claimFastI2cPort(port: number) {
+        init();
+        if (port < 0 || port >= DAL.NUM_INPUTS) return;
+        fastI2cClaimed[port] = true;
+        const si = sensorInfos[port];
+        si.sensor = null;
+        si.connType = DAL.CONN_NONE;
+        si.devType = DAL.DEVICE_TYPE_NONE;
+        const inConn = analogMM.slice(AnalogOff.InConn, DAL.NUM_INPUTS);
+        for (let p = 0; p < DAL.NUM_INPUTS; p++) {
+            if (fastI2cClaimed[p]) {
+                devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + p, DAL.CONN_NONE);
+                devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + p, 0);
+                devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + p, 0);
+            } else {
+                devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + p, inConn[p]);
+            }
+        }
         i2cMM.ioctl(IO.IIC_SET_CONN, devcon);
     }
 

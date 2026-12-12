@@ -5,6 +5,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <fcntl.h>
+#include <string.h>
 #include <sys/ioctl.h>
 
 /**
@@ -46,8 +47,14 @@ namespace control {
 /** Create new file mapping in memory */
 //%
 MMap *mmap(String filename, int size, int offset) {
-    DMESG("mmap %s len=%d off=%d", filename->getUTF8Data(), size, offset);
-    int fd = open(filename->getUTF8Data(), O_RDWR, 0);
+    const char *fname = filename->getUTF8Data();
+    DMESG("mmap %s len=%d off=%d", fname, size, offset);
+    int flags = O_RDWR;
+    // Map /dev/mem uncached (O_SYNC) so MMIO reads/writes bypass ARM L1 D-cache
+    if (strcmp(fname, "/dev/mem") == 0) {
+        flags |= O_SYNC;
+    }
+    int fd = open(fname, flags, 0);
     if (fd < 0)
         return 0;
     
