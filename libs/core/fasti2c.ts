@@ -32,9 +32,14 @@ namespace sensors {
 
     // Register offsets within a bank-pair block
     const REG_DIR = 0x00;
+    const REG_OUT_DATA = 0x04;
     const REG_SET_DATA = 0x08;
     const REG_CLR_DATA = 0x0C;
     const REG_IN_DATA = 0x10;
+
+    // FINALB/FINAL hardware revisions route Port 4 Pin 5 (DIGID0) to GP1_13 (EP2 uses GP0_1)
+    const GP1_13_BANK_OFF = 0x10;
+    const GP1_13_MASK = (1 << 29);
 
     interface PinSpec {
         bankOff: number;
@@ -105,6 +110,7 @@ namespace sensors {
     // Calibrated timing metrics
     let usPerDelayRead = 0.4;
     let baseBitUs = 2.5;
+    let sclHighOverheadUs = 1.5;
     let maxStretchIters = 4000;
 
     function initHardware(): boolean {
@@ -153,6 +159,15 @@ namespace sensors {
         const baseUs = Math.max(1, control.micros() - t1);
         baseBitUs = baseUs / bitCount;
 
+        // Measure SCL HIGH + LOW register pulse overhead (sclSet + pin5InRead + sclClr)
+        const t2 = control.micros();
+        for (let i = 0; i < bitCount; i++) {
+            gpioMM.setNumber(NumberFormat.Int32LE, setOff, 0);
+            gpioMM.getNumber(NumberFormat.Int32LE, inOff);
+            gpioMM.setNumber(NumberFormat.Int32LE, clrOff, 0);
+        }
+        sclHighOverheadUs = Math.max(0.2, control.micros() - t2) / bitCount;
+
         // Allow up to ~2 ms for slave clock stretching
         maxStretchIters = Math.max(100, Math.round(2000 / Math.max(0.05, usPerDelayRead)));
     }
@@ -184,17 +199,19 @@ namespace sensors {
         private readonly pins: FastI2cPortPins;
 
         private readonly bufDirOff: number;
+        private readonly bufOutOff: number;
         private readonly bufClrOff: number;
         private readonly bufMask: number;
 
         private readonly sclDirOff: number;
         private readonly sclSetOff: number;
         private readonly sclClrOff: number;
+        private readonly sclInOff: number;
         private readonly sclMask: number;
 
         private readonly pin5DirOff: number;
-        private readonly pin5InOff: number;
-        private readonly pin5Mask: number;
+        private pin5InOff: number;
+        private pin5Mask: number;
 
         private readonly sdaDirOff: number;
         private readonly sdaClrOff: number;
@@ -204,6 +221,8 @@ namespace sensors {
         private initialized = false;
         private freqKhz = 100;
         private halfDelayReads = 4;
+        private highDelayReads = 3;
+        private lowDelayReads = 1;
 
         private okCount = 0;
         private nackCount = 0;
@@ -221,12 +240,14 @@ namespace sensors {
             this.pins = PORT_PINS[this.port];
 
             this.bufDirOff = this.pins.buf.bankOff + REG_DIR;
+            this.bufOutOff = this.pins.buf.bankOff + REG_OUT_DATA;
             this.bufClrOff = this.pins.buf.bankOff + REG_CLR_DATA;
             this.bufMask = this.pins.buf.mask;
 
             this.sclDirOff = this.pins.scl.bankOff + REG_DIR;
             this.sclSetOff = this.pins.scl.bankOff + REG_SET_DATA;
             this.sclClrOff = this.pins.scl.bankOff + REG_CLR_DATA;
+            this.sclInOff = this.pins.scl.bankOff + REG_IN_DATA;
             this.sclMask = this.pins.scl.mask;
 
             this.pin5DirOff = this.pins.pin5.bankOff + REG_DIR;
@@ -264,8 +285,10 @@ namespace sensors {
 
         private needsReconfig(): boolean {
             const bufIsInput = (gpioMM.getNumber(NumberFormat.Int32LE, this.bufDirOff) & this.bufMask) !== 0;
+            // Kernel d_analog InputPortFloat() disables the buffer via SET_DATA (OUT_DATA=1) without changing DIR
+            const bufIsDisabled = (gpioMM.getNumber(NumberFormat.Int32LE, this.bufOutOff) & this.bufMask) !== 0;
             const sclIsInput = (gpioMM.getNumber(NumberFormat.Int32LE, this.sclDirOff) & this.sclMask) !== 0;
-            return bufIsInput || sclIsInput;
+            return bufIsInput || bufIsDisabled || sclIsInput;
         }
 
         private configureHardware() {
@@ -290,6 +313,22 @@ namespace sensors {
             // BUF_ENA: active-low output (0 = buffer enabled)
             gpioMM.setNumber(NumberFormat.Int32LE, this.bufClrOff, this.bufMask);
             gpioMM.setNumber(NumberFormat.Int32LE, this.bufDirOff, gpioMM.getNumber(NumberFormat.Int32LE, this.bufDirOff) & ~this.bufMask);
+
+            // On Port 4, detect FINALB/FINAL hardware where DIGID0 sense is GP1_13 instead of EP2's GP0_1
+            if (this.port === 3) {
+                gpioMM.setNumber(NumberFormat.Int32LE, this.sclClrOff, this.sclMask);
+                control.waitMicros(20);
+                const ep2Low = (gpioMM.getNumber(NumberFormat.Int32LE, this.pins.pin5.bankOff + REG_IN_DATA) & this.pins.pin5.mask) === 0;
+                const finalbLow = (gpioMM.getNumber(NumberFormat.Int32LE, GP1_13_BANK_OFF + REG_IN_DATA) & GP1_13_MASK) === 0;
+                gpioMM.setNumber(NumberFormat.Int32LE, this.sclSetOff, this.sclMask);
+                control.waitMicros(50);
+                const ep2High = (gpioMM.getNumber(NumberFormat.Int32LE, this.pins.pin5.bankOff + REG_IN_DATA) & this.pins.pin5.mask) !== 0;
+                const finalbHigh = (gpioMM.getNumber(NumberFormat.Int32LE, GP1_13_BANK_OFF + REG_IN_DATA) & GP1_13_MASK) !== 0;
+                if (!(ep2Low && ep2High) && finalbLow && finalbHigh) {
+                    this.pin5InOff = GP1_13_BANK_OFF + REG_IN_DATA;
+                    this.pin5Mask = GP1_13_MASK;
+                }
+            }
         }
 
         /**
@@ -298,9 +337,12 @@ namespace sensors {
         setFrequency(freqKhz: number) {
             this.freqKhz = Math.clamp(10, 200, freqKhz | 0);
             if (!initHardware()) return;
-            const targetBitUs = 1000 / this.freqKhz;
-            const extraUs = Math.max(0, targetBitUs - baseBitUs);
-            this.halfDelayReads = Math.max(0, Math.round(extraUs / (2 * usPerDelayRead)));
+            const halfTargetUs = 500 / this.freqKhz;
+            const sdaOverheadUs = Math.max(0.2, baseBitUs - sclHighOverheadUs);
+            const rUs = Math.max(0.05, usPerDelayRead);
+            this.highDelayReads = Math.max(1, Math.round(Math.max(0, halfTargetUs - sclHighOverheadUs) / rUs));
+            this.lowDelayReads = Math.max(0, Math.round(Math.max(0, halfTargetUs - sdaOverheadUs) / rUs));
+            this.halfDelayReads = this.highDelayReads;
         }
 
         private delayReads(count: number) {
@@ -345,22 +387,22 @@ namespace sensors {
 
         private sendStart(): boolean {
             this.sdaHigh();
-            this.delayReads(this.halfDelayReads);
+            this.delayReads(this.lowDelayReads);
             if (!this.sclHigh()) return false;
-            this.delayReads(this.halfDelayReads);
+            this.delayReads(this.highDelayReads);
             this.sdaLow();
-            this.delayReads(this.halfDelayReads);
+            this.delayReads(this.highDelayReads);
             this.sclLow();
             return true;
         }
 
         private sendStop() {
             this.sdaLow();
-            this.delayReads(this.halfDelayReads);
+            this.delayReads(this.lowDelayReads);
             this.sclHigh();
-            this.delayReads(this.halfDelayReads);
+            this.delayReads(this.highDelayReads);
             this.sdaHigh();
-            this.delayReads(this.halfDelayReads);
+            this.delayReads(this.highDelayReads);
         }
 
         private recoverBus() {
@@ -368,13 +410,13 @@ namespace sensors {
             if (!this.sdaRead()) {
                 for (let i = 0; i < 9; i++) {
                     this.sclLow();
-                    this.delayReads(this.halfDelayReads);
+                    this.delayReads(this.lowDelayReads);
                     if (!this.sclHigh()) break;
-                    this.delayReads(this.halfDelayReads);
+                    this.delayReads(this.highDelayReads);
                     if (this.sdaRead()) break;
                 }
                 this.sclLow();
-                this.delayReads(this.halfDelayReads);
+                this.delayReads(this.lowDelayReads);
                 this.sendStop();
             } else {
                 this.sclHigh();
@@ -389,17 +431,17 @@ namespace sensors {
                 } else {
                     this.sdaLow();
                 }
-                this.delayReads(this.halfDelayReads);
+                this.delayReads(this.lowDelayReads);
                 if (!this.sclHigh()) return false;
-                this.delayReads(this.halfDelayReads);
+                this.delayReads(this.highDelayReads);
                 this.sclLow();
                 mask >>= 1;
             }
             // Read ACK (9th clock)
             this.sdaHigh();
-            this.delayReads(this.halfDelayReads);
+            this.delayReads(this.lowDelayReads);
             if (!this.sclHigh()) return false;
-            this.delayReads(this.halfDelayReads);
+            this.delayReads(this.highDelayReads);
             const ack = !this.sdaRead();
             this.sclLow();
             return ack;
@@ -409,9 +451,9 @@ namespace sensors {
             this.sdaHigh();
             let val = 0;
             for (let bit = 0; bit < 8; bit++) {
-                this.delayReads(this.halfDelayReads);
+                this.delayReads(this.lowDelayReads);
                 if (!this.sclHigh()) return -1;
-                this.delayReads(this.halfDelayReads);
+                this.delayReads(this.highDelayReads);
                 val = (val << 1) | (this.sdaRead() ? 1 : 0);
                 this.sclLow();
             }
@@ -421,12 +463,12 @@ namespace sensors {
             } else {
                 this.sdaHigh();
             }
-            this.delayReads(this.halfDelayReads);
+            this.delayReads(this.lowDelayReads);
             if (!this.sclHigh()) {
                 this.sdaHigh();
                 return -1;
             }
-            this.delayReads(this.halfDelayReads);
+            this.delayReads(this.highDelayReads);
             this.sclLow();
             this.sdaHigh();
             return val;
@@ -447,6 +489,11 @@ namespace sensors {
 
             if (!this.sdaRead()) {
                 this.recoverBus();
+                if (!this.sdaRead()) {
+                    this.lastDurationUs = control.micros() - tStart;
+                    this.nackCount++;
+                    return false;
+                }
             }
 
             let ok = this.sendStart();
@@ -528,6 +575,10 @@ namespace sensors {
         scan(): number[] {
             const found: number[] = [];
             if (!this.init()) return found;
+            if (!this.sdaRead()) {
+                this.recoverBus();
+                if (!this.sdaRead()) return found;
+            }
             for (let addr = 0x01; addr <= 0x77; addr++) {
                 if (!this.sendStart()) {
                     this.sendStop();
@@ -559,6 +610,30 @@ namespace sensors {
             this.nackCount = 0;
             this.stretchTimeouts = 0;
             this.lastDurationUs = 0;
+        }
+
+        /**
+         * Returns compact live GPIO / electrical loopback diagnostic string for this port.
+         * Safely tests SCL and SDA drive LOW -> sense without generating a START condition.
+         */
+        debugPins(): string {
+            if (!hwAvailable || !gpioMM) return "NO_HW";
+            if (!this.initialized) return "NO_INIT";
+            const bo = (gpioMM.getNumber(NumberFormat.Int32LE, this.bufOutOff) & this.bufMask) !== 0 ? 1 : 0;
+            const bd = (gpioMM.getNumber(NumberFormat.Int32LE, this.bufDirOff) & this.bufMask) !== 0 ? 1 : 0;
+            const pH = (gpioMM.getNumber(NumberFormat.Int32LE, this.pin5InOff) & this.pin5Mask) !== 0 ? 1 : 0;
+            const dH = this.sdaRead() ? 1 : 0;
+            // Safe wire toggle check: drive SCL LOW before pulling SDA LOW so no START is sent
+            this.sclLow();
+            control.waitMicros(20);
+            const pL = (gpioMM.getNumber(NumberFormat.Int32LE, this.pin5InOff) & this.pin5Mask) !== 0 ? 1 : 0;
+            this.sdaLow();
+            control.waitMicros(20);
+            const dL = this.sdaRead() ? 1 : 0;
+            this.sdaHigh();
+            control.waitMicros(20);
+            this.sclHigh();
+            return `b${bd}${bo} p${pH}${pL} d${dH}${dL} h${this.highDelayReads} s${this.stretchTimeouts}`;
         }
     }
 
