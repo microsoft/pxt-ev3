@@ -14,6 +14,7 @@ import {
     showFileTransferDialogAsync
 } from "./dialogs";
 import { initShareUrlOverride } from "./shareUrl";
+import * as patch from "./patch";
 
 
 export let projectView: pxt.editor.IProjectView;
@@ -50,6 +51,7 @@ pxt.editor.initExtensionsAsync = function (opts: pxt.editor.ExtensionOptions): P
     loadProjectPxtJson(projectView).catch(console.error);
 
     const res: pxt.editor.ExtensionResult = {
+        blocklyPatch: patch.patchBlocks,
         deployAsync: deployCoreAsync,
         initAsync: async ({ confirmAsync }) => {
             setConfirmAsync(confirmAsync);

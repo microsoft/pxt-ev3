@@ -55,6 +55,97 @@ do
     sed -i -E 's#href="([^"]*)\.(pdf|zip|uf2|hex|png|jpg|jpeg|gif|svg|mp4|mp3|wav|json|txt)\.html"#href="\1.\2"#g' "$f" || true
 done
 
+# Rewrite root-relative codecard URLs in static docs/*.html to /docs/...html
+node -e '
+const fs = require("fs");
+const path = require("path");
+const basePrefix = (process.argv[1] || "").replace(/\/+$/, "");
+const docsDir = path.join(process.argv[2], "docs");
+
+function normalizeCardUrl(url) {
+    if (!url || url[0] !== "/" || url.startsWith("//") || url.startsWith("/pkg/")) {
+        return url;
+    }
+    const match = /^([^?#]+)([?#].*)?$/.exec(url);
+    if (!match) return url;
+    let p = match[1];
+    const suffix = match[2] || "";
+    if (basePrefix && (p === basePrefix || p.startsWith(basePrefix + "/"))) {
+        p = p.slice(basePrefix.length) || "/";
+    }
+    if (p.startsWith("/static/") || p.startsWith("/docfiles/") || p.startsWith("/docs/static/") || p === "/") {
+        return basePrefix + p + suffix;
+    }
+    if (p.startsWith("/docs/")) {
+        p = p.slice(5);
+    }
+    p = p.replace(/\/+$/, "");
+    if (!p) return url;
+    if (!/\/[^\/]+\.[a-z0-9]+$/i.test(p)) {
+        p += ".html";
+    }
+    return basePrefix + "/docs" + p + suffix;
+}
+
+function rewriteCodecardJson(body, onlyLinkCards) {
+    if (!onlyLinkCards) {
+        return body.replace(
+            /("url"\s*:\s*")([^"]*)(")/g,
+            (m, pre, url, post) => pre + normalizeCardUrl(url) + post
+        );
+    }
+    try {
+        const parsed = JSON.parse(body);
+        const cards = Array.isArray(parsed) ? parsed : [parsed];
+        let changed = false;
+        for (const card of cards) {
+            if (card && typeof card.url === "string" && (!card.cardType || card.cardType === "link")) {
+                const nextUrl = normalizeCardUrl(card.url);
+                if (nextUrl !== card.url) {
+                    card.url = nextUrl;
+                    changed = true;
+                }
+            }
+        }
+        return changed ? JSON.stringify(Array.isArray(parsed) ? cards : cards[0], null, 4) + "\n" : body;
+    } catch (e) {
+        return body;
+    }
+}
+
+const galleryIndexMd = new Set(["projects.md", "tutorials.md", "SUMMARY.md"]);
+
+function walk(dir) {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const fullPath = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+            walk(fullPath);
+        } else if (entry.name.endsWith(".html")) {
+            const content = fs.readFileSync(fullPath, "utf8");
+            const updated = content.replace(
+                /(<code\s+class="lang-codecard">)([\s\S]*?)(<\/code>)/g,
+                (full, open, body, close) => open + rewriteCodecardJson(body, false) + close
+            );
+            if (updated !== content) {
+                fs.writeFileSync(fullPath, updated, "utf8");
+            }
+        } else if (entry.name.endsWith(".md") && !galleryIndexMd.has(entry.name)) {
+            const content = fs.readFileSync(fullPath, "utf8");
+            const updated = content.replace(
+                /(```codecard\r?\n)([\s\S]*?)(```)/g,
+                (full, open, body, close) => open + rewriteCodecardJson(body, true) + close
+            );
+            if (updated !== content) {
+                fs.writeFileSync(fullPath, updated, "utf8");
+            }
+        }
+    }
+}
+
+walk(docsDir);
+' "$URL" "$OUTDIR"
+
 # Fix relative paths in download screen
 sed -i "s#\"/static/#\"$URL/docs/static/#g" "$OUTDIR/editor.js" || true
 

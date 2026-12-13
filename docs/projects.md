@@ -61,11 +61,6 @@
         "name": "Maker",
         "url": "/maker",
         "imageUrl": "/static/lessons/make-a-sound-machine.png"
-    },
-    {
-        "name": "FLL / City Shaper",
-        "url": "/tutorials/city-shaper",
-        "imageUrl": "/static/tutorials/city-shaper/robot1.jpg"
     }
 ]
 ```
@@ -83,6 +78,5 @@
 [Infrared Sensor Tutorials](/tutorials/infrared-sensor),
 [Design Engineering](/design-engineering),
 [Coding](/coding),
-[Maker](/maker),
-[FLL / City Shaper](/tutorials/city-shaper)
+[Maker](/maker)
 

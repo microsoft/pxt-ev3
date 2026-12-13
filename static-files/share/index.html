@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, height=device-height, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <title>BrickCode for EV3</title>
+    <link rel="icon" type="image/png" href="../docs/static/icons/android-chrome-192x192.png">
+    <link rel="stylesheet" href="../semantic.css" type="text/css">
+    <style>
+        html,
+        body#root {
+            height: 100%;
+            height: 100dvh;
+            margin: 0;
+            padding: 0;
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        body#root {
+            font-size: 12pt;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body#root.share-page {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif;
+        }
+
+        .page-header {
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+        .mainbody {
+            margin-top: 0 !important;
+            padding-bottom: 0 !important;
+        }
+
+        #page-header-wrapper {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
+            height: 4rem;
+            min-height: 4rem !important;
+        }
+
+        .page-header-item {
+            display: flex;
+            height: 100%;
+            align-items: center;
+        }
+
+        .page-header-item .logo.organization {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            text-decoration: none;
+            margin-right: 0.9rem;
+        }
+
+        .page-header-item .logo.organization img.ui.logo {
+            height: 2rem;
+            width: auto;
+            display: block;
+        }
+
+        .page-header-content {
+            min-width: 0;
+            flex: 0 1 auto;
+        }
+
+        .page-header-content .ui.header {
+            min-width: 0;
+            flex: 0 1 auto;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            margin: 0 1rem 0 0 !important;
+        }
+
+        .page-header-content .ui.button {
+            flex-shrink: 0;
+        }
+
+        .page-header-product {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #000000;
+        }
+
+        .page-header-product::before {
+            position: relative;
+            height: 1.5rem;
+            border-left: 2px solid #000000;
+            content: " ";
+            margin-right: 0.9rem;
+        }
+
+        .page-header-spacer {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+
+        .no-grow {
+            flex-grow: 0;
+        }
+
+        .ui.container.script-content {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            min-height: 0;
+        }
+
+        .script-embed {
+            width: 100%;
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+            flex-grow: 1;
+            min-height: 0;
+            border: 0;
+            display: block;
+        }
+
+        .script-bookend {
+            flex-grow: 0;
+            flex-shrink: 0;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        #abuse-message {
+            padding: 0 !important;
+            margin-top: 0.35rem;
+            margin-bottom: 0.2em;
+        }
+
+        .ui.header:first-child {
+            margin-top: 0.2rem !important;
+        }
+
+        .abuse.content {
+            color: #333333;
+            padding: 0.5rem !important;
+            width: 100%;
+            text-align: center;
+        }
+
+        .abuse.content p {
+            margin: 0;
+        }
+
+        .share-footer-links {
+            text-align: center;
+            padding: 0.25rem 0 0.5rem;
+        }
+
+        .share-footer-links .ui.horizontal.link.list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.2rem 0.5rem;
+        }
+
+        .share-error {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-grow: 1;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .share-error.visible {
+            display: flex;
+        }
+
+        @media only screen and (max-width: 1144px) {
+            .ui.container.mainbody {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+        }
+
+        @media only screen and (max-width: 767px) {
+            #page-header-wrapper {
+                height: 3.25rem;
+                min-height: 3.25rem !important;
+                gap: 0.5rem;
+            }
+
+            .page-header-product {
+                display: none;
+            }
+
+            .page-header-item .logo.organization {
+                margin-right: 0;
+            }
+
+            .page-header-content .ui.header {
+                font-size: 1rem;
+                margin-right: 0.5rem !important;
+            }
+
+            .page-header-content .ui.tiny.button {
+                padding: 0.55em 0.85em;
+            }
+
+            .ui.container.mainbody {
+                margin: 0 !important;
+            }
+
+            .page-header .ui.container {
+                margin: 0 !important;
+                padding: 0 0.75rem !important;
+            }
+
+            .script-embed {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .abuse.content {
+                font-size: 0.85em;
+                padding: 0.4rem 0.5rem !important;
+            }
+        }
+
+        @media only screen and (min-width: 768px) {
+            .ui.container.mainbody,
+            .page-header .ui.container {
+                padding: 0 0.5rem;
+            }
+
+            .mainbody {
+                margin-top: 0 !important;
+                margin-bottom: 0 !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body id="root" class="root expandIt share-page">
+
+    <div class="showDesktop page-header">
+        <div class="ui container">
+            <div id="page-header-wrapper">
+                <div class="page-header-item no-grow">
+                    <a href="../" title="BrickCode" aria-label="BrickCode" class="ui item logo organization">
+                        <img class="ui logo" src="../docs/static/icons/android-chrome-192x192.png" alt="BrickCode">
+                    </a>
+                    <div class="page-header-product">BrickCode</div>
+                </div>
+                <div class="page-header-item page-header-spacer"></div>
+                <div class="page-header-item page-header-content no-grow">
+                    <h2 id="project-title" class="ui item header"></h2>
+                    <a id="edit-button" href="../" class="ui tiny button">Edit Code</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ui main container mainbody script-content">
+        <iframe
+            id="embed-frame"
+            class="script-embed"
+            title="BrickCode Project Preview"
+            sandbox="allow-popups allow-forms allow-scripts allow-same-origin allow-downloads allow-modals"
+            frameborder="0"
+            allowfullscreen></iframe>
+
+        <div id="share-error" class="share-error" role="alert">
+            <h2 id="error-heading" class="ui header"></h2>
+            <p id="error-message"></p>
+            <a id="home-button" class="ui tiny primary button" href="../"></a>
+        </div>
+
+        <div class="script-bookend">
+            <div id="abuse-message" class="ui tiny blue message">
+                <div class="ui grid padded">
+                    <div class="abuse content">
+                        <p id="notice-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="script-bookend">
+            <div class="share-footer-links">
+                <div class="ui container horizontal mini link list">
+                    <a class="ui item" href="https://github.com/pxt-ev3-community/pxt-ev3" target="_blank" rel="noopener">GitHub</a>
+                    <a class="ui item" href="https://makecode.com/" target="_blank" rel="noopener">Based on Microsoft MakeCode</a>
+                    <div class="ui item">© 2026 pxt-ev3-community</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var isRu = (navigator.language || "").toLowerCase().indexOf("ru") === 0;
+            var strings = isRu ? {
+                editCode: "Редактировать код",
+                loading: "Загрузка...",
+                untitled: "Проект BrickCode",
+                notice: "Приведённый выше контент предоставлен пользователем и не одобрен Microsoft, LEGO или BrickCode.",
+                notFoundTitle: "Проект не найден",
+                notFoundMsg: "Не удалось загрузить проект. Проверьте ссылку или откройте редактор BrickCode.",
+                invalidTitle: "Некорректная ссылка",
+                invalidMsg: "В ссылке не указан идентификатор проекта.",
+                openEditor: "Открыть редактор"
+            } : {
+                editCode: "Edit Code",
+                loading: "Loading...",
+                untitled: "BrickCode Project",
+                notice: "The content above is provided by a user, and is not endorsed by Microsoft, LEGO, or BrickCode.",
+                notFoundTitle: "Project not found",
+                notFoundMsg: "Could not load this shared project. Please check the link or open the BrickCode editor.",
+                invalidTitle: "Invalid share link",
+                invalidMsg: "No project ID was provided in the URL.",
+                openEditor: "Open Editor"
+            };
+
+            var titleEl = document.getElementById("project-title");
+            var editBtn = document.getElementById("edit-button");
+            var frameEl = document.getElementById("embed-frame");
+            var errorBox = document.getElementById("share-error");
+            var errorHeading = document.getElementById("error-heading");
+            var errorMessage = document.getElementById("error-message");
+            var homeBtn = document.getElementById("home-button");
+            var noticeEl = document.getElementById("notice-text");
+
+            editBtn.textContent = strings.editCode;
+            homeBtn.textContent = strings.openEditor;
+            noticeEl.textContent = strings.notice;
+
+            function parseShareId() {
+                var raw = (window.location.hash || "").replace(/^#/, "").trim();
+                if (/^(pub|sandbox):/i.test(raw)) {
+                    raw = raw.replace(/^(pub|sandbox):/i, "");
+                }
+                if (!raw && window.location.search) {
+                    var params = new URLSearchParams(window.location.search);
+                    raw = (params.get("id") || params.get("pub") || "").trim();
+                }
+                return /^[a-zA-Z0-9_-]+$/.test(raw) ? raw : "";
+            }
+
+            function showError(heading, message) {
+                frameEl.removeAttribute("src");
+                frameEl.style.display = "none";
+                errorHeading.textContent = heading;
+                errorMessage.textContent = message;
+                errorBox.classList.add("visible");
+                titleEl.textContent = heading;
+                editBtn.setAttribute("href", "../");
+                editBtn.classList.add("disabled");
+            }
+
+            function loadProject() {
+                var id = parseShareId();
+                if (!id) {
+                    showError(strings.invalidTitle, strings.invalidMsg);
+                    return;
+                }
+
+                errorBox.classList.remove("visible");
+                frameEl.style.display = "block";
+                titleEl.textContent = strings.loading;
+                editBtn.setAttribute("href", "../#pub:" + id);
+                editBtn.classList.remove("disabled");
+                frameEl.src = "../#sandbox:" + id;
+
+                fetch("https://www.makecode.com/api/" + encodeURIComponent(id))
+                    .then(function(res) {
+                        if (!res.ok) throw new Error("HTTP " + res.status);
+                        return res.json();
+                    })
+                    .then(function(data) {
+                        if (parseShareId() !== id) return;
+                        var name = (data && data.name) ? String(data.name) : strings.untitled;
+                        titleEl.textContent = name;
+                        document.title = name + " - BrickCode for EV3";
+                    })
+                    .catch(function(err) {
+                        if (parseShareId() !== id) return;
+                        if (err && err.message === "HTTP 404") {
+                            showError(strings.notFoundTitle, strings.notFoundMsg);
+                        } else {
+                            titleEl.textContent = strings.untitled;
+                        }
+                    });
+            }
+
+            window.addEventListener("hashchange", loadProject);
+            loadProject();
+        })();
+    </script>
+</body>
+
+</html>

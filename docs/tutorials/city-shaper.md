@@ -21,10 +21,6 @@
     "description": "A video of the Robot 1 tutorial",
     "youTubeId": "IqL0Pyeu5Ng"
 }, {
-    "name": "Bluetooth download (beta)",
-    "description": "EXPERIMENTAL! Learn how to download code via Bluetooth.",
-    "youTubeId": "VIq8-6Egtqs"
-}, {
     "name": "Turn with Gyro",
     "description": "Use the gyro for precise turns.",
     "youTubeId": "I7ncuXAfBwk"

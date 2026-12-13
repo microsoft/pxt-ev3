@@ -15,6 +15,11 @@
         // Strip accidental .html appended to non-HTML file links (e.g. .pdf.html -> .pdf)
         url = url.replace(/\.(pdf|zip|uf2|hex|png|jpg|jpeg|gif|svg|mp4|mp3|wav|json|txt)\.html(\?|#|$)/i, ".$1$2");
 
+        // Rewrite root-relative doc page links (e.g. /fll or /fll.html) to /docs/fll.html
+        if (/^\/fll(?:\.html)?(\?|#|$)/i.test(url)) {
+            url = url.replace(/^\/fll(?:\.html)?/i, "/docs/fll.html");
+        }
+
         var prefix = getPrefix();
 
         // Prefix root-relative doc file downloads (e.g. /file-manager.pdf) with /docs/
@@ -91,6 +96,10 @@
                     var src = m.target.getAttribute("src");
                     var fixed = normalizeAssetSrc(src);
                     if (fixed !== src) m.target.setAttribute("src", fixed);
+                } else if (m.attributeName === "href" && m.target.tagName === "A") {
+                    var href = m.target.getAttribute("href");
+                    var fixedHref = normalizeDocUrl(href);
+                    if (fixedHref !== href) m.target.setAttribute("href", fixedHref);
                 }
             }
         }
