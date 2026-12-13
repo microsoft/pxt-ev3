@@ -81,10 +81,6 @@ namespace pxsim.MMapMethods {
     export function lseek(m: MMap, offset: number, whence: number): number {
         return m.impl.lseek(offset, whence);
     }
-
-    export function fastI2cTransfer(m: MMap, cfg: Buffer, writeBuf: Buffer, readBuf: Buffer): number {
-        return -1;
-    }
 }
 
 namespace pxsim.control {

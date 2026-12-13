@@ -45,17 +45,6 @@ declare interface MMap {
     /** Set pointer on the underlaying file. */
     //% shim=MMapMethods::lseek
     lseek(offset: int32, whence: SeekWhence): int32;
-
-    /**
-     * Perform a native GPIO bit-banged I2C transfer directly over mmap'd AM1808 registers.
-     * Uses 4 parameters (gpio, cfg, writeBuf, readBuf) to fit PXT ARM Thumb 4-register ABI.
-     * cfg layout (11 x uint32_t = 44 bytes):
-     *   [0] sclBankOff, [1] sclMask, [2] pin5BankOff, [3] pin5Mask,
-     *   [4] sdaBankOff, [5] sdaMask, [6] halfTenthUs, [7] flags,
-     *   [8] maxStretchUs, [9] addr7, [10] out: calibrated readsPerUs*16
-     */
-    //% shim=MMapMethods::fastI2cTransfer
-    fastI2cTransfer(cfg: Buffer, writeBuf: Buffer, readBuf: Buffer): int32;
 }
 declare namespace control {
 
@@ -123,6 +112,17 @@ declare namespace sensors {
      */
     //% shim=sensors::__sensorUsed
     function __sensorUsed(port: int32, type: int32): void;
+
+    /**
+     * Perform a native GPIO bit-banged I2C transfer directly over mmap'd AM1808 registers.
+     * Uses 4 parameters (gpio, cfg, writeBuf, readBuf) to fit PXT ARM Thumb 4-register ABI.
+     * cfg layout (11 x uint32_t = 44 bytes):
+     *   [0] sclBankOff, [1] sclMask, [2] pin5BankOff, [3] pin5Mask,
+     *   [4] sdaBankOff, [5] sdaMask, [6] halfTenthUs, [7] flags,
+     *   [8] maxStretchUs, [9] addr7, [10] out: calibrated readsPerUs*16
+     */
+    //% shim=sensors::__fastI2cTransfer
+    function __fastI2cTransfer(gpio: MMap , cfg: Buffer, writeBuf: Buffer, readBuf: Buffer): int32;
 }
 
 // Auto-generated. Do not edit. Really.
