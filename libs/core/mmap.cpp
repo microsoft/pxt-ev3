@@ -315,14 +315,20 @@ static inline int i2cReadByte(const FastI2cCtx *c, bool sendAck) {
 
 /**
  * Perform a native GPIO bit-banged I2C transfer directly over mmap'd AM1808 registers.
+ * Uses 4 parameters (gpio, cfg, writeBuf, readBuf) to fit PXT ARM Thumb 4-register ABI.
+ * cfg layout (11 x uint32_t = 44 bytes):
+ *   [0] sclBankOff, [1] sclMask, [2] pin5BankOff, [3] pin5Mask,
+ *   [4] sdaBankOff, [5] sdaMask, [6] halfTenthUs, [7] flags,
+ *   [8] maxStretchUs, [9] addr7, [10] out: calibrated readsPerUs*16
  */
 //%
-int fastI2cTransfer(MMap *gpio, Buffer cfg, int addr7, Buffer writeBuf, Buffer readBuf) {
-    if (!gpio || !gpio->data || gpio->length < 0x100 || !cfg || cfg->length < 40)
+int fastI2cTransfer(MMap *gpio, Buffer cfg, Buffer writeBuf, Buffer readBuf) {
+    if (!gpio || !gpio->data || gpio->length < 0x100 || !cfg || cfg->length < 44)
         return -1;
 
-    uint32_t w[10];
-    memcpy(w, cfg->data, 40);
+    uint32_t w[11];
+    memcpy(w, cfg->data, 44);
+    int addr7 = (int)(w[9] & 0x7Fu);
 
     uint32_t sclBankOff = w[0];
     uint32_t pin5BankOff = w[2];
@@ -343,7 +349,7 @@ int fastI2cTransfer(MMap *gpio, Buffer cfg, int addr7, Buffer writeBuf, Buffer r
 
     volatile uint32_t *revReg = (volatile uint32_t *)gpio->data;
     uint32_t rpuX16 = i2cCalibrateReadsPerUsX16(revReg);
-    memcpy(cfg->data + 36, &rpuX16, 4);
+    memcpy(cfg->data + 40, &rpuX16, 4);
 
     uint32_t halfReads = (halfTenthUs * rpuX16) / 160u;
     if (halfReads < 2u)

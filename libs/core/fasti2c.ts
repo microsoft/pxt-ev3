@@ -274,7 +274,7 @@ namespace sensors {
 
             this.oneByteBuf = control.createBuffer(1);
             this.twoByteBuf = control.createBuffer(2);
-            this.cfgBuf = control.createBuffer(40);
+            this.cfgBuf = control.createBuffer(44);
             this.emptyBuf = control.createBuffer(0);
             this.syncNativeCfg();
         }
@@ -603,9 +603,9 @@ namespace sensors {
 
             const tStart = control.micros();
             this.cfgBuf.setNumber(NumberFormat.UInt32LE, 28, flags);
+            this.cfgBuf.setNumber(NumberFormat.UInt32LE, 36, addr7 & 0x7F);
             const rc = gpioMM.fastI2cTransfer(
                 this.cfgBuf,
-                addr7 & 0x7F,
                 writeBuf ? writeBuf : this.emptyBuf,
                 readBuf ? readBuf : this.emptyBuf
             );
@@ -644,7 +644,7 @@ namespace sensors {
          * Returns calibrated native C++ GPIO reads per microsecond.
          */
         nativeReadsPerUs(): number {
-            return this.cfgBuf.getNumber(NumberFormat.UInt32LE, 36) / 16;
+            return this.cfgBuf.getNumber(NumberFormat.UInt32LE, 40) / 16;
         }
 
         writeBuffer(addr7: number, buf: Buffer): boolean {

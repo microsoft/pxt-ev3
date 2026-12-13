@@ -48,9 +48,14 @@ declare interface MMap {
 
     /**
      * Perform a native GPIO bit-banged I2C transfer directly over mmap'd AM1808 registers.
+     * Uses 4 parameters (gpio, cfg, writeBuf, readBuf) to fit PXT ARM Thumb 4-register ABI.
+     * cfg layout (11 x uint32_t = 44 bytes):
+     *   [0] sclBankOff, [1] sclMask, [2] pin5BankOff, [3] pin5Mask,
+     *   [4] sdaBankOff, [5] sdaMask, [6] halfTenthUs, [7] flags,
+     *   [8] maxStretchUs, [9] addr7, [10] out: calibrated readsPerUs*16
      */
     //% shim=MMapMethods::fastI2cTransfer
-    fastI2cTransfer(cfg: Buffer, addr7: int32, writeBuf: Buffer, readBuf: Buffer): int32;
+    fastI2cTransfer(cfg: Buffer, writeBuf: Buffer, readBuf: Buffer): int32;
 }
 declare namespace control {
 

@@ -82,7 +82,7 @@ namespace pxsim.MMapMethods {
         return m.impl.lseek(offset, whence);
     }
 
-    export function fastI2cTransfer(m: MMap, cfg: Buffer, addr7: number, writeBuf: Buffer, readBuf: Buffer): number {
+    export function fastI2cTransfer(m: MMap, cfg: Buffer, writeBuf: Buffer, readBuf: Buffer): number {
         return -1;
     }
 }
