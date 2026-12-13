@@ -111,6 +111,7 @@ namespace sensors {
     let usPerDelayRead = 0.4;
     let baseBitUs = 2.5;
     let sclHighOverheadUs = 1.5;
+    let sdaSetOverheadUs = 1.5;
     let maxStretchIters = 4000;
 
     function initHardware(): boolean {
@@ -167,6 +168,14 @@ namespace sensors {
             gpioMM.setNumber(NumberFormat.Int32LE, clrOff, 0);
         }
         sclHighOverheadUs = Math.max(0.2, control.micros() - t2) / bitCount;
+
+        // Measure actual SDA open-drain setup overhead (getNumber(dir) + setNumber(setOff, 0))
+        const t3 = control.micros();
+        for (let i = 0; i < bitCount; i++) {
+            gpioMM.getNumber(NumberFormat.Int32LE, dirOff);
+            gpioMM.setNumber(NumberFormat.Int32LE, setOff, 0);
+        }
+        sdaSetOverheadUs = Math.max(0.2, control.micros() - t3) / bitCount;
 
         // Allow up to ~2 ms for slave clock stretching
         maxStretchIters = Math.max(100, Math.round(2000 / Math.max(0.05, usPerDelayRead)));
@@ -338,10 +347,13 @@ namespace sensors {
             this.freqKhz = Math.clamp(10, 200, freqKhz | 0);
             if (!initHardware()) return;
             const halfTargetUs = 500 / this.freqKhz;
-            const sdaOverheadUs = Math.max(0.2, baseBitUs - sclHighOverheadUs);
             const rUs = Math.max(0.05, usPerDelayRead);
+            // Guarantee at least ~2 us SDA setup/pull-up rise before SCL rises, even at 100 kHz
+            const minSdaRiseUs = Math.min(halfTargetUs, Math.max(2.0, halfTargetUs * 0.4));
+            const fixedAfterSdaUs = Math.min(1.5, usPerDelayRead);
+            const targetLowDelayUs = Math.max(minSdaRiseUs, halfTargetUs - sdaSetOverheadUs) - fixedAfterSdaUs;
             this.highDelayReads = Math.max(1, Math.round(Math.max(0, halfTargetUs - sclHighOverheadUs) / rUs));
-            this.lowDelayReads = Math.max(0, Math.round(Math.max(0, halfTargetUs - sdaOverheadUs) / rUs));
+            this.lowDelayReads = Math.max(1, Math.round(Math.max(0, targetLowDelayUs) / rUs));
             this.halfDelayReads = this.highDelayReads;
         }
 
@@ -424,53 +436,143 @@ namespace sensors {
         }
 
         private writeByte(byteVal: number): boolean {
+            const mm = gpioMM;
+            const sdaDir = this.sdaDirOff;
+            const sdaClr = this.sdaClrOff;
+            const sdaIn = this.sdaInOff;
+            const sdaM = this.sdaMask;
+            const sclSet = this.sclSetOff;
+            const sclClr = this.sclClrOff;
+            const sclM = this.sclMask;
+            const pin5In = this.pin5InOff;
+            const pin5M = this.pin5Mask;
+            const loN = this.lowDelayReads;
+            const hiN = this.highDelayReads;
+
             let mask = 0x80;
             while (mask > 0) {
                 if ((byteVal & mask) !== 0) {
-                    this.sdaHigh();
+                    mm.setNumber(NumberFormat.Int32LE, sdaDir, mm.getNumber(NumberFormat.Int32LE, sdaDir) | sdaM);
                 } else {
-                    this.sdaLow();
+                    mm.setNumber(NumberFormat.Int32LE, sdaClr, sdaM);
+                    mm.setNumber(NumberFormat.Int32LE, sdaDir, mm.getNumber(NumberFormat.Int32LE, sdaDir) & ~sdaM);
                 }
-                this.delayReads(this.lowDelayReads);
-                if (!this.sclHigh()) return false;
-                this.delayReads(this.highDelayReads);
-                this.sclLow();
+                let n = loN;
+                while (n-- > 0) {
+                    mm.getNumber(NumberFormat.Int32LE, 0);
+                }
+                mm.setNumber(NumberFormat.Int32LE, sclSet, sclM);
+                if ((mm.getNumber(NumberFormat.Int32LE, pin5In) & pin5M) === 0) {
+                    let guard = maxStretchIters;
+                    while (guard-- > 0) {
+                        if ((mm.getNumber(NumberFormat.Int32LE, pin5In) & pin5M) !== 0) break;
+                    }
+                    if (guard < 0) {
+                        this.stretchTimeouts++;
+                        return false;
+                    }
+                }
+                n = hiN;
+                while (n-- > 0) {
+                    mm.getNumber(NumberFormat.Int32LE, 0);
+                }
+                mm.setNumber(NumberFormat.Int32LE, sclClr, sclM);
                 mask >>= 1;
             }
             // Read ACK (9th clock)
-            this.sdaHigh();
-            this.delayReads(this.lowDelayReads);
-            if (!this.sclHigh()) return false;
-            this.delayReads(this.highDelayReads);
-            const ack = !this.sdaRead();
-            this.sclLow();
+            mm.setNumber(NumberFormat.Int32LE, sdaDir, mm.getNumber(NumberFormat.Int32LE, sdaDir) | sdaM);
+            let n = loN;
+            while (n-- > 0) {
+                mm.getNumber(NumberFormat.Int32LE, 0);
+            }
+            mm.setNumber(NumberFormat.Int32LE, sclSet, sclM);
+            if ((mm.getNumber(NumberFormat.Int32LE, pin5In) & pin5M) === 0) {
+                let guard = maxStretchIters;
+                while (guard-- > 0) {
+                    if ((mm.getNumber(NumberFormat.Int32LE, pin5In) & pin5M) !== 0) break;
+                }
+                if (guard < 0) {
+                    this.stretchTimeouts++;
+                    return false;
+                }
+            }
+            n = hiN;
+            while (n-- > 0) {
+                mm.getNumber(NumberFormat.Int32LE, 0);
+            }
+            const ack = (mm.getNumber(NumberFormat.Int32LE, sdaIn) & sdaM) === 0;
+            mm.setNumber(NumberFormat.Int32LE, sclClr, sclM);
             return ack;
         }
 
         private readByte(sendAck: boolean): number {
-            this.sdaHigh();
+            const mm = gpioMM;
+            const sdaDir = this.sdaDirOff;
+            const sdaClr = this.sdaClrOff;
+            const sdaIn = this.sdaInOff;
+            const sdaM = this.sdaMask;
+            const sclSet = this.sclSetOff;
+            const sclClr = this.sclClrOff;
+            const sclM = this.sclMask;
+            const pin5In = this.pin5InOff;
+            const pin5M = this.pin5Mask;
+            const loN = this.lowDelayReads;
+            const hiN = this.highDelayReads;
+
+            mm.setNumber(NumberFormat.Int32LE, sdaDir, mm.getNumber(NumberFormat.Int32LE, sdaDir) | sdaM);
             let val = 0;
             for (let bit = 0; bit < 8; bit++) {
-                this.delayReads(this.lowDelayReads);
-                if (!this.sclHigh()) return -1;
-                this.delayReads(this.highDelayReads);
-                val = (val << 1) | (this.sdaRead() ? 1 : 0);
-                this.sclLow();
+                let n = loN;
+                while (n-- > 0) {
+                    mm.getNumber(NumberFormat.Int32LE, 0);
+                }
+                mm.setNumber(NumberFormat.Int32LE, sclSet, sclM);
+                if ((mm.getNumber(NumberFormat.Int32LE, pin5In) & pin5M) === 0) {
+                    let guard = maxStretchIters;
+                    while (guard-- > 0) {
+                        if ((mm.getNumber(NumberFormat.Int32LE, pin5In) & pin5M) !== 0) break;
+                    }
+                    if (guard < 0) {
+                        this.stretchTimeouts++;
+                        return -1;
+                    }
+                }
+                n = hiN;
+                while (n-- > 0) {
+                    mm.getNumber(NumberFormat.Int32LE, 0);
+                }
+                val = (val << 1) | ((mm.getNumber(NumberFormat.Int32LE, sdaIn) & sdaM) !== 0 ? 1 : 0);
+                mm.setNumber(NumberFormat.Int32LE, sclClr, sclM);
             }
             // Send master ACK (0) or NACK (1)
             if (sendAck) {
-                this.sdaLow();
+                mm.setNumber(NumberFormat.Int32LE, sdaClr, sdaM);
+                mm.setNumber(NumberFormat.Int32LE, sdaDir, mm.getNumber(NumberFormat.Int32LE, sdaDir) & ~sdaM);
             } else {
-                this.sdaHigh();
+                mm.setNumber(NumberFormat.Int32LE, sdaDir, mm.getNumber(NumberFormat.Int32LE, sdaDir) | sdaM);
             }
-            this.delayReads(this.lowDelayReads);
-            if (!this.sclHigh()) {
-                this.sdaHigh();
-                return -1;
+            let n = loN;
+            while (n-- > 0) {
+                mm.getNumber(NumberFormat.Int32LE, 0);
             }
-            this.delayReads(this.highDelayReads);
-            this.sclLow();
-            this.sdaHigh();
+            mm.setNumber(NumberFormat.Int32LE, sclSet, sclM);
+            if ((mm.getNumber(NumberFormat.Int32LE, pin5In) & pin5M) === 0) {
+                let guard = maxStretchIters;
+                while (guard-- > 0) {
+                    if ((mm.getNumber(NumberFormat.Int32LE, pin5In) & pin5M) !== 0) break;
+                }
+                if (guard < 0) {
+                    this.stretchTimeouts++;
+                    mm.setNumber(NumberFormat.Int32LE, sdaDir, mm.getNumber(NumberFormat.Int32LE, sdaDir) | sdaM);
+                    return -1;
+                }
+            }
+            n = hiN;
+            while (n-- > 0) {
+                mm.getNumber(NumberFormat.Int32LE, 0);
+            }
+            mm.setNumber(NumberFormat.Int32LE, sclClr, sclM);
+            mm.setNumber(NumberFormat.Int32LE, sdaDir, mm.getNumber(NumberFormat.Int32LE, sdaDir) | sdaM);
             return val;
         }
 
