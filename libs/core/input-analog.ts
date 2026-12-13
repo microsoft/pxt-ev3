@@ -48,7 +48,7 @@ namespace sensors.internal {
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + port, DAL.CONN_NXT_DUMB);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + port, type);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + port, mode);
-        analogMM.ioctl(0, devcon);
+        getAnalogMM().ioctl(0, devcon);
     }
 
     function writeDcm(port: number, value: number) {
@@ -61,7 +61,7 @@ namespace sensors.internal {
         // '0'..'7' select predefined DCM output configurations
         // 'f' releases (floats) all DCM-controlled output pins
         buf[port] = value;
-        dcmMM.write(buf);
+        getDcmMM().write(buf);
     }
 
     export class AnalogSensor extends Sensor {
@@ -94,12 +94,12 @@ namespace sensors.internal {
 
         protected _readPin1() {
             if (!this.undetectable && !this.isActive()) return 0;
-            return analogMM.getNumber(NumberFormat.Int16LE, AnalogOff.InPin1 + 2 * this._port);
+            return getAnalogMM().getNumber(NumberFormat.Int16LE, AnalogOff.InPin1 + 2 * this._port);
         }
 
         protected _readPin6() {
             if (!this.isActive()) return 0;
-            return analogMM.getNumber(NumberFormat.Int16LE, AnalogOff.InPin6 + 2 * this._port);
+            return getAnalogMM().getNumber(NumberFormat.Int16LE, AnalogOff.InPin6 + 2 * this._port);
         }
 
         protected _writeDcm(value: DcmMode) {

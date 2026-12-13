@@ -26,7 +26,7 @@ namespace sensors.internal {
         let buf = output.createBuffer(UartCtlOff.Size);
         buf[UartCtlOff.Port] = port;
         buf[UartCtlOff.Mode] = mode;
-        uartMM.ioctl(IO.UART_READ_MODE_INFO, buf);
+        getUartMM().ioctl(IO.UART_READ_MODE_INFO, buf);
         //control.dmesg(`UART_READ_MODE p:${port} t:${buf[TypesOff.Type]} c:${buf[TypesOff.Connection]} m:${buf[TypesOff.Mode]} n:${buf.slice(0, 12).toHex()}`);
         return buf;
     }
@@ -37,12 +37,12 @@ namespace sensors.internal {
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + port, DAL.CONN_NONE);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + port, 0);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + port, 0);
-        uartMM.ioctl(IO.UART_SET_CONN, devcon);
+        getUartMM().ioctl(IO.UART_SET_CONN, devcon);
     }
 
     export function getUartStatus(port: number) {
         if (port < 0) return 0;
-        return uartMM.getNumber(NumberFormat.Int8LE, UartOff.Status + port);
+        return getUartMM().getNumber(NumberFormat.Int8LE, UartOff.Status + port);
     }
 
     function waitNonZeroUartStatus(port: number) {
@@ -68,6 +68,7 @@ namespace sensors.internal {
             devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + port, 0);
             devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + port, 0);
             control.dmesg(`UART_CLEAR_CHANGED status ${status} ${devcon.toHex()}`);
+            const uartMM = getUartMM();
             uartMM.ioctl(IO.UART_CLEAR_CHANGED, devcon);
 
             uartMM.setNumber(NumberFormat.Int8LE, UartOff.Status + port, getUartStatus(port) & 0xfffe);
@@ -77,7 +78,7 @@ namespace sensors.internal {
 
     export function setUartModes() {
         control.dmesg(`UART_SET_CONN ${devcon.toHex()}`);
-        uartMM.ioctl(IO.UART_SET_CONN, devcon);
+        getUartMM().ioctl(IO.UART_SET_CONN, devcon);
         const ports: number[] = [];
         for (let port = 0; port < DAL.NUM_INPUTS; ++port) {
             if (devcon.getNumber(NumberFormat.Int8LE, DevConOff.Connection + port) == DAL.CONN_INPUT_UART) {
@@ -107,7 +108,7 @@ namespace sensors.internal {
             if (port < 0) return;
             updateUartMode(port, mode);
             control.dmesg(`UART_SET_CONN ${devcon.toHex()}`);
-            uartMM.ioctl(IO.UART_SET_CONN, devcon);
+            getUartMM().ioctl(IO.UART_SET_CONN, devcon);
             let status = waitNonZeroUartStatus(port);
             if (status & UART_PORT_CHANGED) {
                 control.dmesg(`UART clear changed at port ${port}`);
@@ -122,6 +123,7 @@ namespace sensors.internal {
 
     function getUartBytes(port: number): Buffer {
         if (port < 0) return output.createBuffer(DAL.MAX_DEVICE_DATALENGTH);
+        const uartMM = getUartMM();
         let index = uartMM.getNumber(NumberFormat.UInt16LE, UartOff.Actual + port * 2);
         return uartMM.slice(
             UartOff.Raw + DAL.MAX_DEVICE_DATALENGTH * 300 * port + DAL.MAX_DEVICE_DATALENGTH * index,
@@ -130,6 +132,7 @@ namespace sensors.internal {
 
     function getUartNumber(fmt: NumberFormat, off: number, port: number): number {
         if (port < 0) return 0;
+        const uartMM = getUartMM();
         const index = uartMM.getNumber(NumberFormat.UInt16LE, UartOff.Actual + port * 2);
         return uartMM.getNumber(fmt,
             UartOff.Raw + DAL.MAX_DEVICE_DATALENGTH * 300 * port + DAL.MAX_DEVICE_DATALENGTH * index + off);

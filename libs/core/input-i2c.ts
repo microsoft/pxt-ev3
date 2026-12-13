@@ -50,7 +50,7 @@ namespace sensors.internal {
     export function readI2cId(port: number) {
         const buf = output.createBuffer(IICStr.Size);
         buf[IICStr.Port] = port;
-        i2cMM.ioctl(IO.IIC_READ_TYPE_INFO, buf);
+        getI2cMM().ioctl(IO.IIC_READ_TYPE_INFO, buf);
         const manufacturer = bufferToString(buf.slice(IICStr.Manufacturer, 8));
         const sensorType = bufferToString(buf.slice(IICStr.SensorType, 8));
         return manufacturer + sensorType;
@@ -62,7 +62,7 @@ namespace sensors.internal {
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + port, DAL.CONN_NXT_IIC);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + port, type);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + port, mode);
-        i2cMM.ioctl(IO.IIC_SET_CONN, devcon);
+        getI2cMM().ioctl(IO.IIC_SET_CONN, devcon);
     }
 
     function transactionI2c(port: number, deviceAddress: number, writeBuf: number[], readLen: number) {
@@ -77,11 +77,12 @@ namespace sensors.internal {
         }
         i2cData.setNumber(NumberFormat.Int8LE, IICDat.WrData, deviceAddress);
         i2cData.setNumber(NumberFormat.Int8LE, IICDat.RdLng, readLen);
-        i2cMM.ioctl(IO.IIC_SETUP, i2cData);
+        getI2cMM().ioctl(IO.IIC_SETUP, i2cData);
     }
 
     function getI2cBytes(port: number, length: number) {
         if (port < 0) return output.createBuffer(length);
+        const i2cMM = getI2cMM();
         let index = i2cMM.getNumber(NumberFormat.UInt16LE, IICOff.Actual + port * 2);
         let buf = i2cMM.slice(
             IICOff.Raw + DAL.MAX_DEVICE_DATALENGTH * 300 * port + DAL.MAX_DEVICE_DATALENGTH * index,
@@ -157,7 +158,10 @@ namespace sensors.internal {
     export const i2cSensor3 = new I2cSensor(3);
     export const i2cSensor4 = new I2cSensor(4);
 
-    // --- Fast userspace /dev/mem GPIO I2C (TI AM1808, native C++ transfer via sensors::__fastI2cTransfer) ---
+    
+    /**
+     * Fast userspace /dev/mem GPIO I2C (TI AM1808, native C++ transfer via sensors::__fastI2cTransfer)
+    */
     const FAST_I2C_SYSCFG0_PHYS = 0x01C14000;
     const FAST_I2C_GPIO_PHYS = 0x01E26000;
     const FAST_I2C_PAGE_SIZE = 4096;
@@ -270,7 +274,7 @@ namespace sensors.internal {
         si.sensor = null;
         si.connType = DAL.CONN_NONE;
         si.devType = DAL.DEVICE_TYPE_NONE;
-        const inConn = analogMM.slice(AnalogOff.InConn, DAL.NUM_INPUTS);
+        const inConn = getAnalogMM().slice(AnalogOff.InConn, DAL.NUM_INPUTS);
         for (let p = 0; p < DAL.NUM_INPUTS; p++) {
             if (fastI2cClaimed[p]) {
                 devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + p, DAL.CONN_NONE);
@@ -280,7 +284,7 @@ namespace sensors.internal {
                 devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + p, inConn[p]);
             }
         }
-        i2cMM.ioctl(IO.IIC_SET_CONN, devcon);
+        getI2cMM().ioctl(IO.IIC_SET_CONN, devcon);
     }
 
     function initFastI2cHardware(): boolean {
