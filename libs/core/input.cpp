@@ -32,8 +32,9 @@ struct FastI2cCtx {
 static uint32_t s_i2cReadsPerUsX16 = 0;
 
 static uint32_t i2cCalibrateReadsPerUsX16(volatile uint32_t *revReg) {
-    if (s_i2cReadsPerUsX16 != 0)
+    if (s_i2cReadsPerUsX16 != 0) {
         return s_i2cReadsPerUsX16;
+    }
     uint32_t bestUs = 0xFFFFFFFFu;
     const uint32_t kIters = 2048u;
     for (int trial = 0; trial < 5; trial++) {
@@ -46,13 +47,16 @@ static uint32_t i2cCalibrateReadsPerUsX16(volatile uint32_t *revReg) {
             bestUs = (uint32_t)dt;
         }
     }
-    if (bestUs == 0xFFFFFFFFu || bestUs == 0u)
+    if (bestUs == 0xFFFFFFFFu || bestUs == 0u) {
         bestUs = 200u;
+    }
     uint32_t rpuX16 = (kIters * 16u) / bestUs;
-    if (rpuX16 < 16u)
+    if (rpuX16 < 16u) {
         rpuX16 = 16u;
-    if (rpuX16 > 16000u)
+    }
+    if (rpuX16 > 16000u) {
         rpuX16 = 16000u;
+    }
     s_i2cReadsPerUsX16 = rpuX16;
     return rpuX16;
 }
@@ -65,12 +69,14 @@ static inline void i2cDelayReads(volatile uint32_t *revReg, uint32_t count) {
 
 static inline bool i2cSclHigh(const FastI2cCtx *c) {
     *c->sclSet = c->sclMask;
-    if ((*c->pin5In & c->pin5Mask) != 0u)
+    if ((*c->pin5In & c->pin5Mask) != 0u) {
         return true;
+    }
     uint32_t guard = c->stretchReads;
     while (guard--) {
-        if ((*c->pin5In & c->pin5Mask) != 0u)
+        if ((*c->pin5In & c->pin5Mask) != 0u) {
             return true;
+        }
     }
     return false;
 }
@@ -87,8 +93,9 @@ static inline void i2cSdaHigh(const FastI2cCtx *c) {
 static inline bool i2cStart(const FastI2cCtx *c) {
     i2cSdaHigh(c);
     i2cDelayReads(c->revReg, c->setupReads);
-    if (!i2cSclHigh(c))
+    if (!i2cSclHigh(c)) {
         return false;
+    }
     i2cDelayReads(c->revReg, c->halfReads);
     i2cSdaLow(c);
     i2cDelayReads(c->revReg, c->halfReads);
@@ -115,11 +122,13 @@ static inline void i2cRecover(const FastI2cCtx *c) {
     for (int i = 0; i < 9; i++) {
         *c->sclClr = c->sclMask;
         i2cDelayReads(c->revReg, c->halfReads);
-        if (!i2cSclHigh(c))
+        if (!i2cSclHigh(c)) {
             break;
+        }
         i2cDelayReads(c->revReg, c->halfReads);
-        if ((*c->sdaIn & c->sdaMask) != 0u)
+        if ((*c->sdaIn & c->sdaMask) != 0u) {
             break;
+        }
     }
     *c->sclClr = c->sclMask;
     i2cStop(c);
@@ -135,8 +144,9 @@ static inline int i2cWriteByte(const FastI2cCtx *c, uint8_t byteVal) {
             i2cSdaLow(c);
         }
         i2cDelayReads(c->revReg, c->setupReads);
-        if (!i2cSclHigh(c))
+        if (!i2cSclHigh(c)) {
             return -3;
+        }
         i2cDelayReads(c->revReg, c->halfReads);
         *c->sclClr = c->sclMask;
     }
@@ -144,8 +154,9 @@ static inline int i2cWriteByte(const FastI2cCtx *c, uint8_t byteVal) {
     i2cDelayReads(c->revReg, c->holdReads);
     i2cSdaHigh(c);
     i2cDelayReads(c->revReg, c->setupReads);
-    if (!i2cSclHigh(c))
+    if (!i2cSclHigh(c)) {
         return -3;
+    }
     i2cDelayReads(c->revReg, c->halfReads);
     int ack = ((*c->sdaIn & c->sdaMask) == 0u) ? 1 : 0;
     *c->sclClr = c->sclMask;
@@ -159,8 +170,9 @@ static inline int i2cReadByte(const FastI2cCtx *c, bool sendAck) {
     uint8_t val = 0u;
     for (int bit = 0; bit < 8; bit++) {
         i2cDelayReads(c->revReg, (bit == 0) ? c->setupReads : c->halfReads);
-        if (!i2cSclHigh(c))
+        if (!i2cSclHigh(c)) {
             return -3;
+        }
         i2cDelayReads(c->revReg, c->halfReads);
         val = (uint8_t)((val << 1) | (((*c->sdaIn & c->sdaMask) != 0u) ? 1u : 0u));
         *c->sclClr = c->sclMask;
@@ -194,8 +206,9 @@ static inline int i2cReadByte(const FastI2cCtx *c, bool sendAck) {
  */
 //%
 int __fastI2cTransfer(MMap *gpio, Buffer cfg, Buffer writeBuf, Buffer readBuf) {
-    if (!gpio || !gpio->data || gpio->length < 0x100 || !cfg || cfg->length < 44)
+    if (!gpio || !gpio->data || gpio->length < 0x100 || !cfg || cfg->length < 44) {
         return -1;
+    }
 
     uint32_t w[11];
     memcpy(w, cfg->data, 44);
@@ -211,31 +224,38 @@ int __fastI2cTransfer(MMap *gpio, Buffer cfg, Buffer writeBuf, Buffer readBuf) {
     }
 
     uint32_t halfTenthUs = w[6];
-    if (halfTenthUs < 10u)
+    if (halfTenthUs < 10u) {
         halfTenthUs = 10u;
+    }
     uint32_t flags = w[7];
     uint32_t maxStretchUs = w[8];
-    if (maxStretchUs < 50u)
+    if (maxStretchUs < 50u) {
         maxStretchUs = 2000u;
+    }
 
     volatile uint32_t *revReg = (volatile uint32_t *)gpio->data;
     uint32_t rpuX16 = i2cCalibrateReadsPerUsX16(revReg);
     memcpy(cfg->data + 40, &rpuX16, 4);
 
     uint32_t halfReads = (halfTenthUs * rpuX16) / 160u;
-    if (halfReads < 2u)
+    if (halfReads < 2u) {
         halfReads = 2u;
+    }
     uint32_t holdReads = halfReads >> 2;
-    if (holdReads < 2u)
+    if (holdReads < 2u) {
         holdReads = 2u;
-    if (holdReads >= halfReads)
+    }
+    if (holdReads >= halfReads) {
         holdReads = halfReads >> 1;
+    }
     uint32_t setupReads = halfReads - holdReads;
-    if (setupReads < 2u)
+    if (setupReads < 2u) {
         setupReads = 2u;
+    }
     uint32_t stretchReads = (maxStretchUs * rpuX16) >> 4;
-    if (stretchReads < 200u)
+    if (stretchReads < 200u) {
         stretchReads = 200u;
+    }
 
     FastI2cCtx c;
     c.revReg = revReg;
@@ -273,8 +293,9 @@ int __fastI2cTransfer(MMap *gpio, Buffer cfg, Buffer writeBuf, Buffer readBuf) {
         }
         int ack = i2cWriteByte(&c, addrW);
         i2cStop(&c);
-        if (ack < 0)
+        if (ack < 0) {
             return -3;
+        }
         return (ack > 0) ? 0 : -4;
     }
 

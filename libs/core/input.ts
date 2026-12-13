@@ -4,6 +4,7 @@ namespace sensors.internal {
     const UART_DATA_READY = 8;
 
     export class Poller {
+
         private query: () => number;
         private update: (previous: number, current: number) => void;
         public interval: number;
@@ -80,6 +81,7 @@ namespace sensors.internal {
     let batteryVMax: number;
 
     class SensorInfo {
+
         port: number;
         sensor: Sensor;
         sensors: Sensor[];
@@ -312,6 +314,7 @@ namespace sensors.internal {
     }
 
     export class Sensor extends control.Component {
+
         protected _port: number; // this is 0-based
 
         constructor(port_: number) {
@@ -357,6 +360,7 @@ namespace sensors.internal {
         }
 
         _update(prev: number, curr: number) {
+            // Pass
         }
 
         _deviceType() {
@@ -365,6 +369,7 @@ namespace sensors.internal {
     }
 
     export class AnalogSensor extends Sensor {
+
         protected mode: number; // the mode user asked for
         protected realMode: number;
         protected undetectable: boolean; // not all NXT analog sensors can be detected
@@ -411,6 +416,7 @@ namespace sensors.internal {
     }
 
     export class UartSensor extends Sensor {
+
         protected mode: number; // the mode user asked for
         protected realMode: number; // the mode the hardware is in
 
@@ -456,6 +462,7 @@ namespace sensors.internal {
     }
 
     export class I2cSensor extends Sensor {
+
         protected mode: number; // the mode user asked for
         protected realMode: number; // the mode the hardware is in
         private readLength: number;
@@ -636,12 +643,11 @@ namespace sensors.internal {
     }
 
     /**
-     * High-speed /dev/mem GPIO bit-banged I2C bus for a single EV3 input port.
+     * High-speed /dev/mem GPIO bit-banged I2C sensor base class for a single EV3 input port.
      */
-    //% fixedInstances
-    export class FastI2cBus {
-        readonly port: number; // 0-based (0..3)
-        private readonly pins: FastI2cPortPins;
+    export class FastI2cSensor extends Sensor {
+
+        private readonly fastI2cPins: FastI2cPortPins;
 
         private readonly bufDirOff: number;
         private readonly bufOutOff: number;
@@ -663,11 +669,11 @@ namespace sensors.internal {
         private readonly sdaInOff: number;
         private readonly sdaMask: number;
 
-        private initialized = false;
+        private fastI2cInitialized = false;
         private freqKhz = 100;
 
-        private okCount = 0;
-        private nackCount = 0;
+        private fastI2cOkCount = 0;
+        private fastI2cNackCount = 0;
         private stretchTimeouts = 0;
         private lastDurationUs = 0;
 
@@ -676,46 +682,60 @@ namespace sensors.internal {
         private readonly cfgBuf: Buffer;
         private readonly emptyBuf: Buffer;
 
-        constructor(port1Based: number) {
-            if (port1Based < 1 || port1Based > DAL.NUM_INPUTS) {
-                control.panic(120);
-            }
-            this.port = port1Based - 1;
-            this.pins = FAST_I2C_PORT_PINS[this.port];
+        constructor(port: number) {
+            super(port);
+            this.fastI2cPins = FAST_I2C_PORT_PINS[this._port];
 
-            this.bufDirOff = this.pins.buf.bankOff + FAST_I2C_REG_DIR;
-            this.bufOutOff = this.pins.buf.bankOff + FAST_I2C_REG_OUT_DATA;
-            this.bufClrOff = this.pins.buf.bankOff + FAST_I2C_REG_CLR_DATA;
-            this.bufMask = this.pins.buf.mask;
+            this.bufDirOff = this.fastI2cPins.buf.bankOff + FAST_I2C_REG_DIR;
+            this.bufOutOff = this.fastI2cPins.buf.bankOff + FAST_I2C_REG_OUT_DATA;
+            this.bufClrOff = this.fastI2cPins.buf.bankOff + FAST_I2C_REG_CLR_DATA;
+            this.bufMask = this.fastI2cPins.buf.mask;
 
-            this.sclDirOff = this.pins.scl.bankOff + FAST_I2C_REG_DIR;
-            this.sclSetOff = this.pins.scl.bankOff + FAST_I2C_REG_SET_DATA;
-            this.sclClrOff = this.pins.scl.bankOff + FAST_I2C_REG_CLR_DATA;
-            this.sclMask = this.pins.scl.mask;
+            this.sclDirOff = this.fastI2cPins.scl.bankOff + FAST_I2C_REG_DIR;
+            this.sclSetOff = this.fastI2cPins.scl.bankOff + FAST_I2C_REG_SET_DATA;
+            this.sclClrOff = this.fastI2cPins.scl.bankOff + FAST_I2C_REG_CLR_DATA;
+            this.sclMask = this.fastI2cPins.scl.mask;
 
-            this.pin5DirOff = this.pins.pin5.bankOff + FAST_I2C_REG_DIR;
-            this.pin5BankOff = this.pins.pin5.bankOff;
-            this.pin5InOff = this.pins.pin5.bankOff + FAST_I2C_REG_IN_DATA;
-            this.pin5Mask = this.pins.pin5.mask;
+            this.pin5DirOff = this.fastI2cPins.pin5.bankOff + FAST_I2C_REG_DIR;
+            this.pin5BankOff = this.fastI2cPins.pin5.bankOff;
+            this.pin5InOff = this.fastI2cPins.pin5.bankOff + FAST_I2C_REG_IN_DATA;
+            this.pin5Mask = this.fastI2cPins.pin5.mask;
 
-            this.sdaDirOff = this.pins.sda.bankOff + FAST_I2C_REG_DIR;
-            this.sdaClrOff = this.pins.sda.bankOff + FAST_I2C_REG_CLR_DATA;
-            this.sdaInOff = this.pins.sda.bankOff + FAST_I2C_REG_IN_DATA;
-            this.sdaMask = this.pins.sda.mask;
+            this.sdaDirOff = this.fastI2cPins.sda.bankOff + FAST_I2C_REG_DIR;
+            this.sdaClrOff = this.fastI2cPins.sda.bankOff + FAST_I2C_REG_CLR_DATA;
+            this.sdaInOff = this.fastI2cPins.sda.bankOff + FAST_I2C_REG_IN_DATA;
+            this.sdaMask = this.fastI2cPins.sda.mask;
 
             this.oneByteBuf = control.createBuffer(1);
             this.twoByteBuf = control.createBuffer(2);
             this.cfgBuf = control.createBuffer(44);
             this.emptyBuf = control.createBuffer(0);
-            this.syncNativeCfg();
+            this.syncFastI2cCfg();
         }
 
-        private syncNativeCfg() {
-            this.cfgBuf.setNumber(NumberFormat.UInt32LE, 0, this.pins.scl.bankOff);
+        _deviceType() {
+            return DAL.DEVICE_TYPE_IIC_UNKNOWN;
+        }
+
+        _activated() {
+            // FastI2cSensor drives the port via /dev/mem; keep kernel d_iic inactive
+        }
+
+        _i2cId(): string {
+            // Never match kernel d_iic device IDs so detectDevices() leaves this sensor alone
+            return "__fast_i2c__";
+        }
+
+        isActive(): boolean {
+            return this.fastI2cInitialized || fastI2cClaimed[this._port];
+        }
+
+        private syncFastI2cCfg() {
+            this.cfgBuf.setNumber(NumberFormat.UInt32LE, 0, this.fastI2cPins.scl.bankOff);
             this.cfgBuf.setNumber(NumberFormat.Int32LE, 4, this.sclMask);
             this.cfgBuf.setNumber(NumberFormat.UInt32LE, 8, this.pin5BankOff);
             this.cfgBuf.setNumber(NumberFormat.Int32LE, 12, this.pin5Mask);
-            this.cfgBuf.setNumber(NumberFormat.UInt32LE, 16, this.pins.sda.bankOff);
+            this.cfgBuf.setNumber(NumberFormat.UInt32LE, 16, this.fastI2cPins.sda.bankOff);
             this.cfgBuf.setNumber(NumberFormat.Int32LE, 20, this.sdaMask);
             // Half-period in 0.1 us units (100 kHz -> 50 = 5.0 us, 50 kHz -> 100 = 10.0 us)
             this.cfgBuf.setNumber(NumberFormat.UInt32LE, 24, Math.max(10, Math.round(5000 / this.freqKhz)));
@@ -726,21 +746,21 @@ namespace sensors.internal {
         /**
          * Claims the port from kernel d_iic and configures AM1808 PINMUX and GPIO direction.
          */
-        init(): boolean {
+        fastI2cInit(): boolean {
             if (!initFastI2cHardware()) return false;
-            if (!this.initialized) {
-                this.initialized = true;
+            if (!this.fastI2cInitialized) {
+                this.fastI2cInitialized = true;
                 // Stop kernel d_iic state machine on this port so it cannot interfere on its 2ms/10s loops.
-                claimFastI2cPort(this.port);
+                claimFastI2cPort(this._port);
                 pause(5); // Wait > 2ms for d_iic Device1TimerInterrupt1 to execute IIC_EXIT -> IIC_IDLE.
-                this.configureHardware();
-            } else if (this.needsReconfig()) {
-                this.configureHardware();
+                this.configureFastI2cHardware();
+            } else if (this.needsFastI2cReconfig()) {
+                this.configureFastI2cHardware();
             }
             return true;
         }
 
-        private needsReconfig(): boolean {
+        private needsFastI2cReconfig(): boolean {
             const bufIsInput = (fastI2cGpioMM.getNumber(NumberFormat.Int32LE, this.bufDirOff) & this.bufMask) !== 0;
             // Kernel d_analog InputPortFloat() disables the buffer via SET_DATA (OUT_DATA=1) without changing DIR
             const bufIsDisabled = (fastI2cGpioMM.getNumber(NumberFormat.Int32LE, this.bufOutOff) & this.bufMask) !== 0;
@@ -748,13 +768,13 @@ namespace sensors.internal {
             return bufIsInput || bufIsDisabled || sclIsInput;
         }
 
-        private configureHardware() {
+        private configureFastI2cHardware() {
             fastI2cSyscfg0MM.setNumber(NumberFormat.UInt32LE, FAST_I2C_KICK0R_OFF, FAST_I2C_KICK0R_UNLOCK);
             fastI2cSyscfg0MM.setNumber(NumberFormat.UInt32LE, FAST_I2C_KICK1R_OFF, FAST_I2C_KICK1R_UNLOCK);
-            applyFastI2cPinmux(this.pins.buf);
-            applyFastI2cPinmux(this.pins.scl);
-            applyFastI2cPinmux(this.pins.pin5);
-            applyFastI2cPinmux(this.pins.sda);
+            applyFastI2cPinmux(this.fastI2cPins.buf);
+            applyFastI2cPinmux(this.fastI2cPins.scl);
+            applyFastI2cPinmux(this.fastI2cPins.pin5);
+            applyFastI2cPinmux(this.fastI2cPins.sda);
 
             // Pin 5 direct sense: input (never drives, only reads Pin 5 state for clock stretching)
             fastI2cGpioMM.setNumber(NumberFormat.Int32LE, this.pin5DirOff, fastI2cGpioMM.getNumber(NumberFormat.Int32LE, this.pin5DirOff) | this.pin5Mask);
@@ -772,14 +792,14 @@ namespace sensors.internal {
             fastI2cGpioMM.setNumber(NumberFormat.Int32LE, this.bufDirOff, fastI2cGpioMM.getNumber(NumberFormat.Int32LE, this.bufDirOff) & ~this.bufMask);
 
             // On Port 4, detect FINALB/FINAL hardware where DIGID0 sense is GP1_13 instead of EP2's GP0_1
-            if (this.port === 3) {
+            if (this._port === 3) {
                 fastI2cGpioMM.setNumber(NumberFormat.Int32LE, this.sclClrOff, this.sclMask);
                 control.waitMicros(20);
-                const ep2Low = (fastI2cGpioMM.getNumber(NumberFormat.Int32LE, this.pins.pin5.bankOff + FAST_I2C_REG_IN_DATA) & this.pins.pin5.mask) === 0;
+                const ep2Low = (fastI2cGpioMM.getNumber(NumberFormat.Int32LE, this.fastI2cPins.pin5.bankOff + FAST_I2C_REG_IN_DATA) & this.fastI2cPins.pin5.mask) === 0;
                 const finalbLow = (fastI2cGpioMM.getNumber(NumberFormat.Int32LE, FAST_I2C_GP1_13_BANK_OFF + FAST_I2C_REG_IN_DATA) & FAST_I2C_GP1_13_MASK) === 0;
                 fastI2cGpioMM.setNumber(NumberFormat.Int32LE, this.sclSetOff, this.sclMask);
                 control.waitMicros(50);
-                const ep2High = (fastI2cGpioMM.getNumber(NumberFormat.Int32LE, this.pins.pin5.bankOff + FAST_I2C_REG_IN_DATA) & this.pins.pin5.mask) !== 0;
+                const ep2High = (fastI2cGpioMM.getNumber(NumberFormat.Int32LE, this.fastI2cPins.pin5.bankOff + FAST_I2C_REG_IN_DATA) & this.fastI2cPins.pin5.mask) !== 0;
                 const finalbHigh = (fastI2cGpioMM.getNumber(NumberFormat.Int32LE, FAST_I2C_GP1_13_BANK_OFF + FAST_I2C_REG_IN_DATA) & FAST_I2C_GP1_13_MASK) !== 0;
                 if (!(ep2Low && ep2High) && finalbLow && finalbHigh) {
                     this.pin5BankOff = FAST_I2C_GP1_13_BANK_OFF;
@@ -787,7 +807,7 @@ namespace sensors.internal {
                     this.pin5Mask = FAST_I2C_GP1_13_MASK;
                 }
             }
-            this.syncNativeCfg();
+            this.syncFastI2cCfg();
         }
 
         /**
@@ -795,11 +815,11 @@ namespace sensors.internal {
          */
         setFrequency(freqKhz: number) {
             this.freqKhz = Math.clamp(10, 400, freqKhz | 0);
-            this.syncNativeCfg();
+            this.syncFastI2cCfg();
         }
 
-        private transferRaw(addr7: number, writeBuf: Buffer, readBuf: Buffer, flags: number): number {
-            if (!this.init()) return -1;
+        private fastI2cTransferRaw(addr7: number, writeBuf: Buffer, readBuf: Buffer, flags: number): number {
+            if (!this.fastI2cInit()) return -1;
 
             const tStart = control.micros();
             this.cfgBuf.setNumber(NumberFormat.UInt32LE, 28, flags);
@@ -812,9 +832,9 @@ namespace sensors.internal {
             );
             this.lastDurationUs = control.micros() - tStart;
             if (rc === 0) {
-                this.okCount++;
+                this.fastI2cOkCount++;
             } else {
-                this.nackCount++;
+                this.fastI2cNackCount++;
                 if (rc === -3) {
                     this.stretchTimeouts++;
                 }
@@ -829,7 +849,7 @@ namespace sensors.internal {
          * @param readBuf destination buffer for bytes to read (can be null/empty for write-only)
          */
         transaction(addr7: number, writeBuf: Buffer, readBuf: Buffer): boolean {
-            return this.transferRaw(addr7, writeBuf, readBuf, 0) === 0;
+            return this.fastI2cTransferRaw(addr7, writeBuf, readBuf, 0) === 0;
         }
 
         /**
@@ -838,7 +858,7 @@ namespace sensors.internal {
          */
         transferStopRead(addr7: number, writeBuf: Buffer, readBuf: Buffer, stopGapUs: number = 60): number {
             const gap = Math.clamp(0, 5000, stopGapUs | 0);
-            return this.transferRaw(addr7, writeBuf, readBuf, 1 | (gap << 8));
+            return this.fastI2cTransferRaw(addr7, writeBuf, readBuf, 1 | (gap << 8));
         }
 
         /**
@@ -882,9 +902,9 @@ namespace sensors.internal {
          */
         scan(): number[] {
             const found: number[] = [];
-            if (!this.init()) return found;
+            if (!this.fastI2cInit()) return found;
             for (let addr = 0x01; addr <= 0x77; addr++) {
-                const rc = this.transferRaw(addr, null, null, 2);
+                const rc = this.fastI2cTransferRaw(addr, null, null, 2);
                 if (rc === 0) {
                     found.push(addr);
                 } else if (rc === -2 || rc === -3) {
@@ -898,8 +918,8 @@ namespace sensors.internal {
             return {
                 hwAvailable: fastI2cHwAvailable,
                 freqKhz: this.freqKhz,
-                okCount: this.okCount,
-                nackCount: this.nackCount,
+                okCount: this.fastI2cOkCount,
+                nackCount: this.fastI2cNackCount,
                 stretchTimeouts: this.stretchTimeouts,
                 lastDurationUs: this.lastDurationUs,
                 nativeReadsPerUs: this.nativeReadsPerUs()
@@ -907,8 +927,8 @@ namespace sensors.internal {
         }
 
         resetStats() {
-            this.okCount = 0;
-            this.nackCount = 0;
+            this.fastI2cOkCount = 0;
+            this.fastI2cNackCount = 0;
             this.stretchTimeouts = 0;
             this.lastDurationUs = 0;
         }
@@ -919,7 +939,7 @@ namespace sensors.internal {
          */
         debugPins(): string {
             if (!fastI2cHwAvailable || !fastI2cGpioMM) return "NO_HW";
-            if (!this.initialized) return "NO_INIT";
+            if (!this.fastI2cInitialized) return "NO_INIT";
             const bo = (fastI2cGpioMM.getNumber(NumberFormat.Int32LE, this.bufOutOff) & this.bufMask) !== 0 ? 1 : 0;
             const bd = (fastI2cGpioMM.getNumber(NumberFormat.Int32LE, this.bufDirOff) & this.bufMask) !== 0 ? 1 : 0;
             const pH = (fastI2cGpioMM.getNumber(NumberFormat.Int32LE, this.pin5InOff) & this.pin5Mask) !== 0 ? 1 : 0;
@@ -939,23 +959,10 @@ namespace sensors.internal {
         }
     }
 
-    export const fastI2c1 = new FastI2cBus(1);
-    export const fastI2c2 = new FastI2cBus(2);
-    export const fastI2c3 = new FastI2cBus(3);
-    export const fastI2c4 = new FastI2cBus(4);
-
-    const FAST_I2C_BUSES = [fastI2c1, fastI2c2, fastI2c3, fastI2c4];
-
-    /**
-     * Gets the FastI2cBus instance for port 1..4 (1-based).
-     */
-    export function fastI2c(port: number): FastI2cBus {
-        if (port >= 1 && port <= DAL.NUM_INPUTS) {
-            return FAST_I2C_BUSES[port - 1];
-        }
-        control.panic(120);
-        return null;
-    }
+    export const fastI2cSensor1 = new FastI2cSensor(1);
+    export const fastI2cSensor2 = new FastI2cSensor(2);
+    export const fastI2cSensor3 = new FastI2cSensor(3);
+    export const fastI2cSensor4 = new FastI2cSensor(4);
 
 
     function readUartInfo(port: number, mode: number) {
@@ -1332,6 +1339,7 @@ namespace sensors.internal {
 }
 
 namespace sensors {
+
     export enum ThresholdState {
         Normal = 1,
         High = 2,
@@ -1363,15 +1371,14 @@ namespace sensors {
 
             if (this.level >= this.highThreshold) {
                 this.setState(ThresholdState.High);
-            }
-            else if (this.level <= this.lowThreshold) {
+            } else if (this.level <= this.lowThreshold) {
                 this.setState(ThresholdState.Low);
-            }
-            else {
+            } else {
                 const interval = (this.highThreshold - this.lowThreshold) / 6;
                 if ((this.state == ThresholdState.High && this.level < this.highThreshold - interval) ||
-                    (this.state == ThresholdState.Low && this.level > this.lowThreshold + interval))
+                    (this.state == ThresholdState.Low && this.level > this.lowThreshold + interval)) {
                     this.setState(ThresholdState.Normal);
+                }
             }
         }
 
