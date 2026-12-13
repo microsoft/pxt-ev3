@@ -45,6 +45,12 @@ declare interface MMap {
     /** Set pointer on the underlaying file. */
     //% shim=MMapMethods::lseek
     lseek(offset: int32, whence: SeekWhence): int32;
+
+    /**
+     * Perform a native GPIO bit-banged I2C transfer directly over mmap'd AM1808 registers.
+     */
+    //% shim=MMapMethods::fastI2cTransfer
+    fastI2cTransfer(cfg: Buffer, addr7: int32, writeBuf: Buffer, readBuf: Buffer): int32;
 }
 declare namespace control {
 

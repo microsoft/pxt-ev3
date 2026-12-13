@@ -219,6 +219,7 @@ namespace sensors {
         private readonly sclMask: number;
 
         private readonly pin5DirOff: number;
+        private pin5BankOff: number;
         private pin5InOff: number;
         private pin5Mask: number;
 
@@ -240,6 +241,8 @@ namespace sensors {
 
         private readonly oneByteBuf: Buffer;
         private readonly twoByteBuf: Buffer;
+        private readonly cfgBuf: Buffer;
+        private readonly emptyBuf: Buffer;
 
         constructor(port1Based: number) {
             if (port1Based < 1 || port1Based > DAL.NUM_INPUTS) {
@@ -260,6 +263,7 @@ namespace sensors {
             this.sclMask = this.pins.scl.mask;
 
             this.pin5DirOff = this.pins.pin5.bankOff + REG_DIR;
+            this.pin5BankOff = this.pins.pin5.bankOff;
             this.pin5InOff = this.pins.pin5.bankOff + REG_IN_DATA;
             this.pin5Mask = this.pins.pin5.mask;
 
@@ -270,6 +274,22 @@ namespace sensors {
 
             this.oneByteBuf = control.createBuffer(1);
             this.twoByteBuf = control.createBuffer(2);
+            this.cfgBuf = control.createBuffer(40);
+            this.emptyBuf = control.createBuffer(0);
+            this.syncNativeCfg();
+        }
+
+        private syncNativeCfg() {
+            this.cfgBuf.setNumber(NumberFormat.UInt32LE, 0, this.pins.scl.bankOff);
+            this.cfgBuf.setNumber(NumberFormat.Int32LE, 4, this.sclMask);
+            this.cfgBuf.setNumber(NumberFormat.UInt32LE, 8, this.pin5BankOff);
+            this.cfgBuf.setNumber(NumberFormat.Int32LE, 12, this.pin5Mask);
+            this.cfgBuf.setNumber(NumberFormat.UInt32LE, 16, this.pins.sda.bankOff);
+            this.cfgBuf.setNumber(NumberFormat.Int32LE, 20, this.sdaMask);
+            // Half-period in 0.1 us units (100 kHz -> 50 = 5.0 us, 50 kHz -> 100 = 10.0 us)
+            this.cfgBuf.setNumber(NumberFormat.UInt32LE, 24, Math.max(10, Math.round(5000 / this.freqKhz)));
+            this.cfgBuf.setNumber(NumberFormat.UInt32LE, 28, 0);
+            this.cfgBuf.setNumber(NumberFormat.UInt32LE, 32, 2000);
         }
 
         /**
@@ -334,21 +354,23 @@ namespace sensors {
                 const ep2High = (gpioMM.getNumber(NumberFormat.Int32LE, this.pins.pin5.bankOff + REG_IN_DATA) & this.pins.pin5.mask) !== 0;
                 const finalbHigh = (gpioMM.getNumber(NumberFormat.Int32LE, GP1_13_BANK_OFF + REG_IN_DATA) & GP1_13_MASK) !== 0;
                 if (!(ep2Low && ep2High) && finalbLow && finalbHigh) {
+                    this.pin5BankOff = GP1_13_BANK_OFF;
                     this.pin5InOff = GP1_13_BANK_OFF + REG_IN_DATA;
                     this.pin5Mask = GP1_13_MASK;
                 }
             }
+            this.syncNativeCfg();
         }
 
         /**
-         * Sets target I2C clock frequency in kHz (10..200, default 100 kHz).
+         * Sets target I2C clock frequency in kHz (10..400, default 100 kHz).
          */
         setFrequency(freqKhz: number) {
-            this.freqKhz = Math.clamp(10, 200, freqKhz | 0);
+            this.freqKhz = Math.clamp(10, 400, freqKhz | 0);
+            this.syncNativeCfg();
             if (!initHardware()) return;
             const halfTargetUs = 500 / this.freqKhz;
             const rUs = Math.max(0.05, usPerDelayRead);
-            // Guarantee at least ~2 us SDA setup/pull-up rise before SCL rises, even at 100 kHz
             const minSdaRiseUs = Math.min(halfTargetUs, Math.max(2.0, halfTargetUs * 0.4));
             const fixedAfterSdaUs = Math.min(1.5, usPerDelayRead);
             const targetLowDelayUs = Math.max(minSdaRiseUs, halfTargetUs - sdaSetOverheadUs) - fixedAfterSdaUs;
@@ -576,70 +598,53 @@ namespace sensors {
             return val;
         }
 
+        private transferRaw(addr7: number, writeBuf: Buffer, readBuf: Buffer, flags: number): number {
+            if (!this.init()) return -1;
+
+            const tStart = control.micros();
+            this.cfgBuf.setNumber(NumberFormat.UInt32LE, 28, flags);
+            const rc = gpioMM.fastI2cTransfer(
+                this.cfgBuf,
+                addr7 & 0x7F,
+                writeBuf ? writeBuf : this.emptyBuf,
+                readBuf ? readBuf : this.emptyBuf
+            );
+            this.lastDurationUs = control.micros() - tStart;
+            if (rc === 0) {
+                this.okCount++;
+            } else {
+                this.nackCount++;
+                if (rc === -3) {
+                    this.stretchTimeouts++;
+                }
+            }
+            return rc;
+        }
+
         /**
-         * Performs an I2C write-then-read (Repeated START) transaction with zero heap allocations.
+         * Performs an I2C write-then-read (Repeated START) transaction natively in C++ with zero heap allocations.
          * @param addr7 7-bit I2C slave address
          * @param writeBuf bytes to write (can be null/empty for read-only)
          * @param readBuf destination buffer for bytes to read (can be null/empty for write-only)
          */
         transaction(addr7: number, writeBuf: Buffer, readBuf: Buffer): boolean {
-            if (!this.init()) return false;
+            return this.transferRaw(addr7, writeBuf, readBuf, 0) === 0;
+        }
 
-            const tStart = control.micros();
-            const writeLen = writeBuf ? writeBuf.length : 0;
-            const readLen = readBuf ? readBuf.length : 0;
+        /**
+         * Performs an I2C write ending in STOP, waits stopGapUs microseconds natively, then performs a separate read.
+         * Returns 0 on success, -2 bus stuck low, -3 SCL timeout, -4 write NACK, -5 read NACK.
+         */
+        transferStopRead(addr7: number, writeBuf: Buffer, readBuf: Buffer, stopGapUs: number = 60): number {
+            const gap = Math.clamp(0, 5000, stopGapUs | 0);
+            return this.transferRaw(addr7, writeBuf, readBuf, 1 | (gap << 8));
+        }
 
-            if (!this.sdaRead()) {
-                this.recoverBus();
-                if (!this.sdaRead()) {
-                    this.lastDurationUs = control.micros() - tStart;
-                    this.nackCount++;
-                    return false;
-                }
-            }
-
-            let ok = this.sendStart();
-
-            if (ok && writeLen > 0) {
-                if (!this.writeByte((addr7 << 1) & 0xFE)) {
-                    ok = false;
-                } else {
-                    for (let i = 0; i < writeLen; i++) {
-                        if (!this.writeByte(writeBuf[i])) {
-                            ok = false;
-                            break;
-                        }
-                    }
-                }
-            }
-
-            if (ok && readLen > 0) {
-                if (writeLen > 0) {
-                    // Repeated START
-                    ok = this.sendStart();
-                }
-                if (ok && !this.writeByte(((addr7 << 1) & 0xFE) | 0x01)) {
-                    ok = false;
-                } else if (ok) {
-                    for (let i = 0; i < readLen; i++) {
-                        const b = this.readByte(i < readLen - 1);
-                        if (b < 0) {
-                            ok = false;
-                            break;
-                        }
-                        readBuf[i] = b;
-                    }
-                }
-            }
-
-            this.sendStop();
-            this.lastDurationUs = control.micros() - tStart;
-            if (ok) {
-                this.okCount++;
-            } else {
-                this.nackCount++;
-            }
-            return ok;
+        /**
+         * Returns calibrated native C++ GPIO reads per microsecond.
+         */
+        nativeReadsPerUs(): number {
+            return this.cfgBuf.getNumber(NumberFormat.UInt32LE, 36) / 16;
         }
 
         writeBuffer(addr7: number, buf: Buffer): boolean {
@@ -672,23 +677,18 @@ namespace sensors {
         }
 
         /**
-         * Scans 7-bit I2C addresses 0x01..0x77 and returns responding addresses.
+         * Scans 7-bit I2C addresses 0x01..0x77 natively and returns responding addresses.
          */
         scan(): number[] {
             const found: number[] = [];
             if (!this.init()) return found;
-            if (!this.sdaRead()) {
-                this.recoverBus();
-                if (!this.sdaRead()) return found;
-            }
             for (let addr = 0x01; addr <= 0x77; addr++) {
-                if (!this.sendStart()) {
-                    this.sendStop();
+                const rc = this.transferRaw(addr, null, null, 2);
+                if (rc === 0) {
+                    found.push(addr);
+                } else if (rc === -2 || rc === -3) {
                     break;
                 }
-                const ack = this.writeByte((addr << 1) & 0xFE);
-                this.sendStop();
-                if (ack) found.push(addr);
             }
             return found;
         }
