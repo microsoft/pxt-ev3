@@ -126,7 +126,7 @@ namespace sensors.internal {
 
     export function getActiveSensors(): Sensor[] {
         init();
-        return sensorInfos.filter(si => si.sensor && si.sensor.isActive()).map(si => si.sensor);
+        return sensorInfos.filter(si => si.sensor && si.sensor.isActive()).map(si => <Sensor>si.sensor);
     }
 
     function hashDevices(): number {
@@ -224,6 +224,10 @@ namespace sensors.internal {
             this.interval = interval | 0;
             this.query = query;
             this.update = update;
+            this.previousValue = 0;
+            this.currentValue = 0;
+            this.lastQuery = 0;
+            this.lastPause = 0;
 
             this.poll();
         }
@@ -263,7 +267,7 @@ namespace sensors.internal {
     export class SensorInfo {
 
         port: number;
-        sensor: Sensor;
+        sensor?: Sensor;
         sensors: Sensor[];
         connType: number;
         devType: number;

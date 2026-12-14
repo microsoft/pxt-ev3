@@ -271,7 +271,7 @@ namespace sensors.internal {
         if (port < 0 || port >= DAL.NUM_INPUTS) return;
         fastI2cClaimed[port] = true;
         const si = sensorInfos[port];
-        si.sensor = null;
+        si.sensor = undefined;
         si.connType = DAL.CONN_NONE;
         si.devType = DAL.DEVICE_TYPE_NONE;
         const inConn = getAnalogMM().slice(AnalogOff.InConn, DAL.NUM_INPUTS);
