@@ -57,7 +57,7 @@ namespace sensors.internal {
     let uartMM: MMap;
     let i2cMM: MMap;
 
-    export let devcon: Buffer;
+    let devcon: Buffer;
     let devPoller: Poller;
     export let sensorInfos: SensorInfo[];
     export const fastI2cClaimed: boolean[] = [false, false, false, false];
@@ -102,6 +102,13 @@ namespace sensors.internal {
         return i2cMM;
     }
 
+    export function getDevcon(): Buffer {
+        if (!devcon) {
+            devcon = output.createBuffer(DevConOff.Size);
+        }
+        return devcon;
+    }
+
     export function init() {
         if (sensorInfos) return;
 
@@ -109,9 +116,8 @@ namespace sensors.internal {
         for (let i = 0; i < DAL.NUM_INPUTS; ++i) {
             sensorInfos.push(new SensorInfo(i));
         }
-        
-        devcon = output.createBuffer(DevConOff.Size);
 
+        getDevcon();
         getAnalogMM();
         getDcmMM();
         getUartMM();

@@ -34,6 +34,7 @@ namespace sensors.internal {
     function uartReset(port: number) {
         if (port < 0) return;
         control.dmesg(`UART reset at ${port}`);
+        const devcon = getDevcon();
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + port, DAL.CONN_NONE);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + port, 0);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + port, 0);
@@ -58,6 +59,8 @@ namespace sensors.internal {
 
     function uartClearChange(port: number) {
         control.dmesg(`UART clear change at port ${port}`);
+        const devcon = getDevcon();
+        const uartMM = getUartMM();
         while (true) {
             let status = getUartStatus(port);
             if (port < 0) break;
@@ -68,7 +71,6 @@ namespace sensors.internal {
             devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + port, 0);
             devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + port, 0);
             control.dmesg(`UART_CLEAR_CHANGED status ${status} ${devcon.toHex()}`);
-            const uartMM = getUartMM();
             uartMM.ioctl(IO.UART_CLEAR_CHANGED, devcon);
 
             uartMM.setNumber(NumberFormat.Int8LE, UartOff.Status + port, getUartStatus(port) & 0xfffe);
@@ -77,6 +79,7 @@ namespace sensors.internal {
     }
 
     export function setUartModes() {
+        const devcon = getDevcon();
         control.dmesg(`UART_SET_CONN ${devcon.toHex()}`);
         getUartMM().ioctl(IO.UART_SET_CONN, devcon);
         const ports: number[] = [];
@@ -98,12 +101,14 @@ namespace sensors.internal {
 
     export function updateUartMode(port: number, mode: number) {
         control.dmesg(`UART update mode to ${mode} at port ${port}`);
+        const devcon = getDevcon();
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + port, DAL.CONN_INPUT_UART);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + port, 33);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + port, mode);
     }
 
     function setUartMode(port: number, mode: number) {
+        const devcon = getDevcon();
         while (true) {
             if (port < 0) return;
             updateUartMode(port, mode);

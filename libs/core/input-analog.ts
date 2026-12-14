@@ -45,6 +45,7 @@ namespace sensors.internal {
     export function setAnalogMode(port: number, type: number, mode: number) {
         if (port < 0) return;
         control.dmesg(`analog set type ${type} mode ${mode} at port ${port}`);
+        const devcon = getDevcon();
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + port, DAL.CONN_NXT_DUMB);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + port, type);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + port, mode);

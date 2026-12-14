@@ -59,6 +59,7 @@ namespace sensors.internal {
     function setI2cMode(port: number, type: number, mode: number) {
         if (port < 0) return;
         control.dmesg(`i2c set type ${type} mode ${mode} at port ${port}`);
+        const devcon = getDevcon();
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + port, DAL.CONN_NXT_IIC);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + port, type);
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + port, mode);
@@ -274,6 +275,7 @@ namespace sensors.internal {
         si.sensor = undefined;
         si.connType = DAL.CONN_NONE;
         si.devType = DAL.DEVICE_TYPE_NONE;
+        const devcon = getDevcon();
         const inConn = getAnalogMM().slice(AnalogOff.InConn, DAL.NUM_INPUTS);
         for (let p = 0; p < DAL.NUM_INPUTS; p++) {
             if (fastI2cClaimed[p]) {
