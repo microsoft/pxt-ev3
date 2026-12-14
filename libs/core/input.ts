@@ -1,5 +1,9 @@
 namespace sensors.internal {
 
+    /**
+     * Byte offsets in the 12-byte DEVCON structure shared across all 4 EV3 input ports
+     * for kernel ioctl configuration calls.
+     */
     export const enum DevConOff {
         Connection = 0, // int8[4]
         Type = 4, // int8[4]
@@ -7,6 +11,9 @@ namespace sensors.internal {
         Size = 12
     }
 
+    /**
+     * Byte offsets in the lms2012 TYPES structure returned by UART/I2C mode queries.
+     */
     export const enum TypesOff {
         Name = 0, // int8[12]
         Type = 12, // int8
@@ -31,6 +38,9 @@ namespace sensors.internal {
         Size = 56
     }
 
+    /**
+     * Linux ioctl command numbers for EV3 UART, I2C, and test-mode kernel drivers.
+     */
     export const enum IO {
         UART_SET_CONN = 0xc00c7500,
         UART_READ_MODE_INFO = 0xc03c7501,
@@ -61,6 +71,9 @@ namespace sensors.internal {
     let devPoller: Poller;
     let sensorInfos: SensorInfo[];
 
+    /**
+     * Returns the lazily allocated 12-byte DEVCON buffer used for input port ioctl calls.
+     */
     export function getDevcon(): Buffer {
         if (!devcon) {
             devcon = output.createBuffer(DevConOff.Size);
@@ -68,6 +81,9 @@ namespace sensors.internal {
         return devcon;
     }
 
+    /**
+     * Converts a Buffer of ASCII byte codes into a string.
+     */
     export function bufferToString(buf: Buffer): string {
         let s = '';
         for (let i = 0; i < buf.length; i++) {
@@ -76,6 +92,9 @@ namespace sensors.internal {
         return s;
     }
 
+    /**
+     * Returns the lazily mapped /dev/lms_analog device memory (port connections, analog pins, and battery ADC).
+     */
     export function getAnalogMM(): MMap {
         if (!analogMM) {
             analogMM = control.mmap("/dev/lms_analog", AnalogOff.Size, 0);
@@ -84,6 +103,9 @@ namespace sensors.internal {
         return analogMM;
     }
 
+    /**
+     * Returns the lazily mapped /dev/lms_dcm device used to control NXT analog port pin outputs.
+     */
     export function getDcmMM(): MMap {
         if (!dcmMM) {
             dcmMM = control.mmap("/dev/lms_dcm", 0, 0);
@@ -92,6 +114,9 @@ namespace sensors.internal {
         return dcmMM;
     }
 
+    /**
+     * Returns the lazily mapped /dev/lms_uart device memory for EV3 UART sensors.
+     */
     export function getUartMM(): MMap {
         if (!uartMM) {
             uartMM = control.mmap("/dev/lms_uart", UartOff.Size, 0);
@@ -100,6 +125,9 @@ namespace sensors.internal {
         return uartMM;
     }
 
+    /**
+     * Returns the lazily mapped /dev/lms_iic device memory for kernel-managed NXT/EV3 I2C sensors.
+     */
     export function getI2cMM(): MMap {
         if (!i2cMM) {
             i2cMM = control.mmap("/dev/lms_iic", IICOff.Size, 0);
@@ -108,6 +136,9 @@ namespace sensors.internal {
         return i2cMM;
     }
 
+    /**
+     * Initializes input port metadata, memory-mapped kernel devices, and the background device-detection poller.
+     */
     export function init() {
         if (sensorInfos) return;
 
@@ -129,15 +160,24 @@ namespace sensors.internal {
         );
     }
 
+    /**
+     * Returns all currently connected and active sensors across input ports 1..4.
+     */
     export function getActiveSensors(): Sensor[] {
         init();
         return sensorInfos.filter(si => si.sensor && si.sensor.isActive()).map(si => <Sensor>si.sensor);
     }
 
+    /**
+     * Returns true if the given 0-based input port (0..3) is claimed by userspace fast I2C.
+     */
     export function isFastI2cPortClaimed(port: number): boolean {
         return !!sensorInfos && port >= 0 && port < DAL.NUM_INPUTS && sensorInfos[port].fastI2cClaimed;
     }
 
+    /**
+     * Marks a 0-based input port (0..3) as claimed by userspace fast I2C and detaches any kernel sensor state on it.
+     */
     export function detachFastI2cPort(port: number) {
         init();
         if (port < 0 || port >= DAL.NUM_INPUTS) return;
@@ -148,6 +188,9 @@ namespace sensors.internal {
         si.devType = DAL.DEVICE_TYPE_NONE;
     }
 
+    /**
+     * Computes a hash of the current connection types across all 4 input ports to detect plug/unplug events.
+     */
     function hashDevices(): number {
         const conns = analogMM.slice(AnalogOff.InConn, DAL.NUM_INPUTS);
         let r = 0;
@@ -157,6 +200,9 @@ namespace sensors.internal {
         return r;
     }
 
+    /**
+     * Scans all 4 input ports for newly connected or disconnected sensors and activates matching Sensor instances.
+     */
     function detectDevices() {
         control.dmesg(`DETECT DEVICES (hash ${hashDevices()})`);
         const inDcm = analogMM.slice(AnalogOff.InDcm, DAL.NUM_INPUTS);
@@ -228,6 +274,9 @@ namespace sensors.internal {
         control.dmesg(`DETECT DEVICES DONE`);
     }
 
+    /**
+     * Periodically polls a numeric value in the background and invokes a callback whenever the value changes.
+     */
     export class Poller {
 
         private query: () => number;
@@ -239,6 +288,12 @@ namespace sensors.internal {
         private lastQuery: number; // track down the last time we did a query/update cycle
         private lastPause: number; // track down the last time we pause in the sensor polling loop
 
+        /**
+         * Creates and starts a background poller.
+         * @param interval polling period in milliseconds
+         * @param query function that samples the current numeric value
+         * @param update callback invoked when the sampled value changes
+         */
         constructor(interval: number, query: () => number, update: (previous: number, current: number) => void) {
             this.interval = interval | 0;
             this.query = query;
@@ -251,6 +306,9 @@ namespace sensors.internal {
             this.poll();
         }
 
+        /**
+         * Forces an immediate poll if the background loop is behind schedule, then yields to let events run.
+         */
         poke(): void {
             const now = control.millis();
             if (now - this.lastQuery >= this.interval * 2) {
@@ -283,6 +341,9 @@ namespace sensors.internal {
         }
     }
 
+    /**
+     * Tracks connection state, registered sensor instances, and background polling for a single EV3 input port.
+     */
     class SensorInfo {
 
         port: number;
@@ -318,10 +379,16 @@ namespace sensors.internal {
         }
     }
 
+    /**
+     * Base class for all EV3 input-port sensors (ports 1..4).
+     */
     export class Sensor extends control.Component {
 
         protected _port: number; // this is 0-based
 
+        /**
+         * Registers a sensor on the given 1-based EV3 input port (1..4).
+         */
         constructor(port_: number) {
             super();
             if (!(1 <= port_ && port_ <= DAL.NUM_INPUTS)) {
@@ -333,41 +400,67 @@ namespace sensors.internal {
             this.markUsed();
         }
 
+        /**
+         * Triggers a cooperative sensor poll on this port if the sensor is active.
+         */
         poke() {
             if (this.isActive()) {
                 sensorInfos[this._port].poke();
             }
         }
 
+        /**
+         * Notifies the runtime/simulator that this sensor is referenced on its port.
+         */
         markUsed() {
             sensors.__sensorUsed(this._port, this._deviceType());
         }
 
+        /**
+         * Called by device detection when a matching physical sensor is connected on this port.
+         */
         _activated() {
             // Pass
         }
 
-        // 1-based
+        /**
+         * Returns the 1-based input port number (1..4).
+         */
         port() {
             return this._port + 1;
         }
 
+        /**
+         * Returns true if this sensor instance is currently active on its input port.
+         */
         isActive() {
             return sensorInfos[this._port].sensor == this;
         }
 
+        /**
+         * Samples current sensor values for background polling and UI status display.
+         */
         _query(): number[] {
             return [0];
         }
 
+        /**
+         * Formats current sensor readings as display strings for the brick status bar.
+         */
         _info(): string[] {
             return [this._query()[0].toString()];
         }
 
+        /**
+         * Called by the port poller when the primary queried value changes.
+         */
         _update(prev: number, curr: number) {
             // Pass
         }
 
+        /**
+         * Returns the EV3 DAL device type identifier expected by this sensor class.
+         */
         _deviceType() {
             return 0;
         }

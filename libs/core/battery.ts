@@ -26,6 +26,9 @@ namespace sensors.internal {
     const ACCU_INDICATOR_HIGH = 7500; // Rechargeable battery indicator high [mV]
     const ACCU_INDICATOR_LOW = 7100; // Rechargeable battery indicator low [mV]
 
+    /**
+     * Computed EV3 battery telemetry (charge percentage, voltage, battery current, and motor current).
+     */
     export interface BatteryInfo {
         level: number;
         current: number;
@@ -42,10 +45,16 @@ namespace sensors.internal {
     let batteryMinMv: number;
     let batteryMaxMv: number;
 
+    /**
+     * Converts a raw 12-bit EV3 ADC count (0..4095) into volts.
+     */
     function countsToVolts(counts: number): number {
         return ((counts * ADC_REF) / (ADC_RES * 1000.0));
     }
 
+    /**
+     * Samples battery voltage and current ADC channels from /dev/lms_analog and updates the exponential moving average.
+     */
     function updateBatteryInfo() {
         const analogMM = getAnalogMM();
         const batteryCurrent = analogMM.getNumber(NumberFormat.Int16LE, AnalogOff.BatteryCurrent);
@@ -79,6 +88,9 @@ namespace sensors.internal {
         }
     }
 
+    /**
+     * Returns the current filtered battery charge percentage, voltage (V), battery current (A), and motor current (A).
+     */
     export function getBatteryInfo(): BatteryInfo {
         if (!batteryAdcCounts) updateBatteryInfo();
 

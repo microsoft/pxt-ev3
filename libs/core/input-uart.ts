@@ -3,6 +3,9 @@ namespace sensors.internal {
     const UART_PORT_CHANGED = 1;
     const UART_DATA_READY = 8;
 
+    /**
+     * Byte offsets in the /dev/lms_uart memory-mapped device structure.
+     */
     export const enum UartOff {
         TypeData = 0, // Types[8][4]
         Repeat = 1792, // uint16[300][4]
@@ -15,6 +18,9 @@ namespace sensors.internal {
         Size = 42744
     }
 
+    /**
+     * Byte offsets in the UARTCTL structure passed to IO.UART_READ_MODE_INFO.
+     */
     const enum UartCtlOff {
         TypeData = 0, // Types
         Port = 56, // int8
@@ -22,6 +28,9 @@ namespace sensors.internal {
         Size = 58
     }
 
+    /**
+     * Reads mode descriptor metadata (TYPES) for a UART sensor on a 0-based input port (0..3).
+     */
     export function readUartInfo(port: number, mode: number) {
         let buf = output.createBuffer(UartCtlOff.Size);
         buf[UartCtlOff.Port] = port;
@@ -31,6 +40,9 @@ namespace sensors.internal {
         return buf;
     }
 
+    /**
+     * Resets the UART driver state on a 0-based input port (0..3) by setting its connection to CONN_NONE.
+     */
     function uartReset(port: number) {
         if (port < 0) return;
         control.dmesg(`UART reset at ${port}`);
@@ -41,11 +53,17 @@ namespace sensors.internal {
         getUartMM().ioctl(IO.UART_SET_CONN, devcon);
     }
 
+    /**
+     * Returns the current UART status bitmask (UART_PORT_CHANGED, UART_DATA_READY) for a 0-based port (0..3).
+     */
     export function getUartStatus(port: number) {
         if (port < 0) return 0;
         return getUartMM().getNumber(NumberFormat.Int8LE, UartOff.Status + port);
     }
 
+    /**
+     * Polls UART status on a 0-based port until it becomes non-zero or retries expire (~500 ms).
+     */
     function waitNonZeroUartStatus(port: number) {
         let retry = 20;
         while (retry-- > 0) {
@@ -57,6 +75,9 @@ namespace sensors.internal {
         return 0;
     }
 
+    /**
+     * Acknowledges UART_PORT_CHANGED on a 0-based port until UART_DATA_READY is asserted.
+     */
     function uartClearChange(port: number) {
         control.dmesg(`UART clear change at port ${port}`);
         const devcon = getDevcon();
@@ -78,6 +99,9 @@ namespace sensors.internal {
         }
     }
 
+    /**
+     * Applies the current DEVCON configuration to all connected UART ports and waits for data readiness.
+     */
     export function setUartModes() {
         const devcon = getDevcon();
         control.dmesg(`UART_SET_CONN ${devcon.toHex()}`);
@@ -99,6 +123,9 @@ namespace sensors.internal {
         }
     }
 
+    /**
+     * Writes the requested UART connection and mode for a 0-based port (0..3) into the shared DEVCON buffer.
+     */
     export function updateUartMode(port: number, mode: number) {
         control.dmesg(`UART update mode to ${mode} at port ${port}`);
         const devcon = getDevcon();
@@ -107,6 +134,9 @@ namespace sensors.internal {
         devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + port, mode);
     }
 
+    /**
+     * Switches a UART sensor on a 0-based port (0..3) to the given mode and blocks until UART_DATA_READY is set.
+     */
     function setUartMode(port: number, mode: number) {
         const devcon = getDevcon();
         while (true) {
@@ -126,6 +156,9 @@ namespace sensors.internal {
         }
     }
 
+    /**
+     * Reads the latest raw UART data frame from the ring buffer for a 0-based port (0..3).
+     */
     function getUartBytes(port: number): Buffer {
         if (port < 0) return output.createBuffer(DAL.MAX_DEVICE_DATALENGTH);
         const uartMM = getUartMM();
@@ -135,6 +168,9 @@ namespace sensors.internal {
             DAL.MAX_DEVICE_DATALENGTH);
     }
 
+    /**
+     * Reads a typed number at the given byte offset from the latest UART data frame for a 0-based port (0..3).
+     */
     function getUartNumber(fmt: NumberFormat, off: number, port: number): number {
         if (port < 0) return 0;
         const uartMM = getUartMM();
@@ -143,6 +179,9 @@ namespace sensors.internal {
             UartOff.Raw + DAL.MAX_DEVICE_DATALENGTH * 300 * port + DAL.MAX_DEVICE_DATALENGTH * index + off);
     }
 
+    /**
+     * Base class for EV3 UART sensors (Color, Ultrasonic, Gyro, Infrared).
+     */
     export class UartSensor extends Sensor {
 
         protected mode: number; // the mode user asked for
@@ -159,10 +198,16 @@ namespace sensors.internal {
             this._setMode(this.mode);
         }
 
+        /**
+         * Returns the raw kernel UART status flags for this sensor's port.
+         */
         getStatus() {
             return getUartStatus(this._port);
         }
 
+        /**
+         * Requests a hardware UART mode and switches the sensor if it is active.
+         */
         protected _setMode(m: number) {
             let v = m | 0;
             this.mode = v;
@@ -174,15 +219,24 @@ namespace sensors.internal {
             }
         }
 
+        /**
+         * Returns the latest raw UART payload buffer (or zeroed buffer if inactive).
+         */
         getBytes(): Buffer {
             return getUartBytes(this.isActive() ? this._port : -1);
         }
 
+        /**
+         * Reads a typed numeric value at byte offset `off` from the latest UART payload (or 0 if inactive).
+         */
         getNumber(fmt: NumberFormat, off: number) {
             if (!this.isActive()) return 0;
             return getUartNumber(fmt, off, this._port);
         }
 
+        /**
+         * Resets the UART connection on this port and forces a mode re-sync on next activation.
+         */
         reset() {
             if (this.isActive()) uartReset(this._port);
             this.realMode = -1;

@@ -1,6 +1,8 @@
 namespace sensors.internal {
 
-    // --- Kernel I2C (d_iic) ---
+    /**
+     * Byte offsets in the /dev/lms_iic memory-mapped device structure.
+     */
     export const enum IICOff {
         TypeData = 0, // Types[8][4]
         Repeat = 1792, // uint16[300][4]
@@ -13,6 +15,9 @@ namespace sensors.internal {
         Size = 42744
     }
 
+    /**
+     * Byte offsets in the IICCTL structure used for kernel I2C mode control.
+     */
     const enum IICCtlOff {
         TypeData = 0, // Types
         Port = 56, // int8
@@ -20,6 +25,9 @@ namespace sensors.internal {
         Size = 58
     }
 
+    /**
+     * Byte offsets in the IICDAT structure passed to IO.IIC_SETUP for single I2C transactions.
+     */
     const enum IICDat {
         Result = 0,  // result
         Port = 4, // int8
@@ -32,6 +40,9 @@ namespace sensors.internal {
         Size = 74,
     }
 
+    /**
+     * Byte offsets in the IICSTR structure returned by IO.IIC_READ_TYPE_INFO.
+     */
     const enum IICStr {
         Port = 0, // int8
         Time = 2, // int16
@@ -47,6 +58,9 @@ namespace sensors.internal {
         Size = 44
     }
 
+    /**
+     * Reads the concatenated 16-byte manufacturer and sensor-type ID string from a kernel I2C sensor on a 0-based port (0..3).
+     */
     export function readI2cId(port: number) {
         const buf = output.createBuffer(IICStr.Size);
         buf[IICStr.Port] = port;
@@ -56,6 +70,9 @@ namespace sensors.internal {
         return manufacturer + sensorType;
     }
 
+    /**
+     * Configures a kernel I2C sensor type and mode on a 0-based input port (0..3) via IO.IIC_SET_CONN.
+     */
     function setI2cMode(port: number, type: number, mode: number) {
         if (port < 0) return;
         control.dmesg(`i2c set type ${type} mode ${mode} at port ${port}`);
@@ -66,6 +83,9 @@ namespace sensors.internal {
         getI2cMM().ioctl(IO.IIC_SET_CONN, devcon);
     }
 
+    /**
+     * Executes a single kernel d_iic write/read transaction on a 0-based port (0..3) via IO.IIC_SETUP.
+     */
     function transactionI2c(port: number, deviceAddress: number, writeBuf: number[], readLen: number) {
         if (port < 0) return;
         const i2cData = output.createBuffer(IICDat.Size);
@@ -81,6 +101,9 @@ namespace sensors.internal {
         getI2cMM().ioctl(IO.IIC_SETUP, i2cData);
     }
 
+    /**
+     * Reads `length` bytes from the latest kernel I2C ring-buffer slot for a 0-based port (0..3), reversing lms2012 byte order.
+     */
     function getI2cBytes(port: number, length: number) {
         if (port < 0) return output.createBuffer(length);
         const i2cMM = getI2cMM();
@@ -99,10 +122,16 @@ namespace sensors.internal {
         return buf;
     }
 
+    /**
+     * Reads a typed numeric value at byte offset `off` from the latest kernel I2C buffer on a 0-based port (0..3).
+     */
     function getI2cNumber(length: number, format: NumberFormat, off: number, port: number) {
         return getI2cBytes(port, length).getNumber(format, off);
     }
 
+    /**
+     * Base class for standard kernel-managed NXT/EV3 I2C sensors (10 kHz d_iic driver).
+     */
     export class I2cSensor extends Sensor {
 
         protected mode: number; // the mode user asked for
@@ -121,6 +150,9 @@ namespace sensors.internal {
             this._setMode(this.mode);
         }
 
+        /**
+         * Requests a hardware I2C mode and applies it if this sensor is active.
+         */
         protected _setMode(m: number) {
             let v = m | 0;
             this.mode = v;
@@ -131,15 +163,24 @@ namespace sensors.internal {
             }
         }
 
+        /**
+         * Returns the latest kernel I2C read buffer (or zeroed buffer if inactive).
+         */
         getBytes(): Buffer {
             return getI2cBytes(this.isActive() ? this._port : -1, this.readLength);
         }
 
+        /**
+         * Reads a typed numeric value at byte offset `off` from the latest kernel I2C data (or 0 if inactive).
+         */
         getNumber(fmt: NumberFormat, off: number) {
             if (!this.isActive()) return 0;
             return getI2cNumber(this.readLength, fmt, off, this._port);
         }
 
+        /**
+         * Sends a kernel d_iic write/read transaction to `deviceAddress` and stores the expected read length.
+         */
         transaction(deviceAddress: number, write: number[], read: number) {
             this.readLength = read;
             transactionI2c(this._port, deviceAddress, write, read);
@@ -149,6 +190,9 @@ namespace sensors.internal {
             return DAL.DEVICE_TYPE_IIC_UNKNOWN;
         }
 
+        /**
+         * Returns the 16-byte manufacturer+type ID string matched against kernel I2C auto-detection.
+         */
         _i2cId() {
             return '';
         }
@@ -203,6 +247,9 @@ namespace sensors.internal {
         sda: FastI2cPinSpec;  // Pin 6 direct GPIO open-drain SDA
     }
 
+    /**
+     * Diagnostic counters and timing metrics for a FastI2cSensor instance.
+     */
     export interface FastI2cStats {
         hwAvailable: boolean;
         freqKhz: number;
@@ -218,6 +265,9 @@ namespace sensors.internal {
     let fastI2cGpioMM: MMap;
     let fastI2cSyscfg0MM: MMap;
 
+    /**
+     * Builds an AM1808 GPIO bank/bit and SYSCFG0 PINMUX descriptor for a single SoC pin.
+     */
     function fastI2cPin(bank: number, num: number, muxReg: number, muxAnd: number, muxOr: number): FastI2cPinSpec {
         let bankOff = FAST_I2C_BANK01_OFF;
         if (bank >= 6 && bank <= 7) bankOff = FAST_I2C_BANK67_OFF;
@@ -284,6 +334,9 @@ namespace sensors.internal {
         getI2cMM().ioctl(IO.IIC_SET_CONN, devcon);
     }
 
+    /**
+     * Maps AM1808 GPIO and SYSCFG0 physical registers via /dev/mem once and verifies real EV3 hardware.
+     */
     function initFastI2cHardware(): boolean {
         if (fastI2cHwChecked) return fastI2cHwAvailable;
         fastI2cHwChecked = true;
@@ -301,6 +354,9 @@ namespace sensors.internal {
         return true;
     }
 
+    /**
+     * Updates a single SYSCFG0 PINMUX register field to route the specified pin to GPIO mode.
+     */
     function applyFastI2cPinmux(spec: FastI2cPinSpec) {
         let v = fastI2cSyscfg0MM.getNumber(NumberFormat.Int32LE, spec.muxOff);
         v = (v & spec.muxAnd) | spec.muxOr;
@@ -533,10 +589,16 @@ namespace sensors.internal {
             return this.cfgBuf.getNumber(NumberFormat.UInt32LE, 40) / 16;
         }
 
+        /**
+         * Writes a buffer of bytes to the 7-bit I2C slave address.
+         */
         writeBuffer(addr7: number, buf: Buffer): boolean {
             return this.transaction(addr7, buf, null);
         }
 
+        /**
+         * Reads `len` bytes from the 7-bit I2C slave address (returns zeroed buffer on failure).
+         */
         readBuffer(addr7: number, len: number): Buffer {
             const out = control.createBuffer(Math.max(0, len | 0));
             if (len <= 0) return out;
@@ -546,12 +608,18 @@ namespace sensors.internal {
             return out;
         }
 
+        /**
+         * Writes a single 8-bit `value` to register `reg` of the 7-bit I2C slave address.
+         */
         writeRegister(addr7: number, reg: number, value: number): boolean {
             this.twoByteBuf[0] = reg & 0xFF;
             this.twoByteBuf[1] = value & 0xFF;
             return this.transaction(addr7, this.twoByteBuf, null);
         }
 
+        /**
+         * Reads `len` consecutive bytes starting at register `reg` of the 7-bit I2C slave address.
+         */
         readRegisters(addr7: number, reg: number, len: number): Buffer {
             const out = control.createBuffer(Math.max(0, len | 0));
             if (len <= 0) return out;
@@ -579,6 +647,9 @@ namespace sensors.internal {
             return found;
         }
 
+        /**
+         * Returns a snapshot of fast I2C transaction statistics and timing metrics for this port.
+         */
         getStats(): FastI2cStats {
             return {
                 hwAvailable: fastI2cHwAvailable,
@@ -591,6 +662,9 @@ namespace sensors.internal {
             };
         }
 
+        /**
+         * Resets the fast I2C success/error counters and last transaction duration to zero.
+         */
         resetStats() {
             this.fastI2cOkCount = 0;
             this.fastI2cNackCount = 0;
