@@ -59,8 +59,14 @@ namespace sensors.internal {
 
     let devcon: Buffer;
     let devPoller: Poller;
-    export let sensorInfos: SensorInfo[];
-    export const fastI2cClaimed: boolean[] = [false, false, false, false];
+    let sensorInfos: SensorInfo[];
+
+    export function getDevcon(): Buffer {
+        if (!devcon) {
+            devcon = output.createBuffer(DevConOff.Size);
+        }
+        return devcon;
+    }
 
     export function bufferToString(buf: Buffer): string {
         let s = '';
@@ -102,13 +108,6 @@ namespace sensors.internal {
         return i2cMM;
     }
 
-    export function getDevcon(): Buffer {
-        if (!devcon) {
-            devcon = output.createBuffer(DevConOff.Size);
-        }
-        return devcon;
-    }
-
     export function init() {
         if (sensorInfos) return;
 
@@ -135,6 +134,20 @@ namespace sensors.internal {
         return sensorInfos.filter(si => si.sensor && si.sensor.isActive()).map(si => <Sensor>si.sensor);
     }
 
+    export function isFastI2cPortClaimed(port: number): boolean {
+        return !!sensorInfos && port >= 0 && port < DAL.NUM_INPUTS && sensorInfos[port].fastI2cClaimed;
+    }
+
+    export function detachFastI2cPort(port: number) {
+        init();
+        if (port < 0 || port >= DAL.NUM_INPUTS) return;
+        const si = sensorInfos[port];
+        si.fastI2cClaimed = true;
+        si.sensor = undefined;
+        si.connType = DAL.CONN_NONE;
+        si.devType = DAL.DEVICE_TYPE_NONE;
+    }
+
     function hashDevices(): number {
         const conns = analogMM.slice(AnalogOff.InConn, DAL.NUM_INPUTS);
         let r = 0;
@@ -150,7 +163,7 @@ namespace sensors.internal {
         const inConn = analogMM.slice(AnalogOff.InConn, DAL.NUM_INPUTS);
 
         for (const sensorInfo of sensorInfos) {
-            if (fastI2cClaimed[sensorInfo.port]) continue;
+            if (sensorInfo.fastI2cClaimed) continue;
             const newConn = inConn[sensorInfo.port];
             if (newConn == sensorInfo.connType && sensorInfo.sensor && sensorInfo.sensor.isActive()) {
                 continue;
@@ -192,7 +205,7 @@ namespace sensors.internal {
         }
 
         control.dmesg(`UPDATE SENSOR STATUS`);
-        for (const sensorInfo of sensorInfos.filter(si => !si.sensor && !fastI2cClaimed[si.port])) {
+        for (const sensorInfo of sensorInfos.filter(si => !si.sensor && !si.fastI2cClaimed)) {
             if (sensorInfo.devType == DAL.DEVICE_TYPE_IIC_UNKNOWN) {
                 sensorInfo.sensor = (<I2cSensor[]>sensorInfo.sensors).filter(s => s._i2cId() == sensorInfo.i2cId)[0];
                 if (!sensorInfo.sensor) {
@@ -270,7 +283,7 @@ namespace sensors.internal {
         }
     }
 
-    export class SensorInfo {
+    class SensorInfo {
 
         port: number;
         sensor?: Sensor;
@@ -278,6 +291,7 @@ namespace sensors.internal {
         connType: number;
         devType: number;
         i2cId: string;
+        fastI2cClaimed: boolean;
         poller: Poller;
 
         constructor(p: number) {
@@ -285,6 +299,7 @@ namespace sensors.internal {
             this.connType = DAL.CONN_NONE;
             this.devType = DAL.DEVICE_TYPE_NONE;
             this.i2cId = '';
+            this.fastI2cClaimed = false;
             this.sensors = [];
             this.poller = new Poller(25, () => this.query(), (prev, curr) => this.update(prev, curr));
         }

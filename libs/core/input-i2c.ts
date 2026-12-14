@@ -268,17 +268,12 @@ namespace sensors.internal {
      * Claims an input port for userspace /dev/mem fast I2C and tells kernel d_iic to idle on that port.
      */
     export function claimFastI2cPort(port: number) {
-        init();
         if (port < 0 || port >= DAL.NUM_INPUTS) return;
-        fastI2cClaimed[port] = true;
-        const si = sensorInfos[port];
-        si.sensor = undefined;
-        si.connType = DAL.CONN_NONE;
-        si.devType = DAL.DEVICE_TYPE_NONE;
+        detachFastI2cPort(port);
         const devcon = getDevcon();
         const inConn = getAnalogMM().slice(AnalogOff.InConn, DAL.NUM_INPUTS);
         for (let p = 0; p < DAL.NUM_INPUTS; p++) {
-            if (fastI2cClaimed[p]) {
+            if (isFastI2cPortClaimed(p)) {
                 devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + p, DAL.CONN_NONE);
                 devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + p, 0);
                 devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + p, 0);
@@ -397,7 +392,7 @@ namespace sensors.internal {
         }
 
         isActive(): boolean {
-            return this.fastI2cInitialized || fastI2cClaimed[this._port];
+            return this.fastI2cInitialized || isFastI2cPortClaimed(this._port);
         }
 
         private syncFastI2cCfg() {
