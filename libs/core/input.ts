@@ -261,7 +261,7 @@ namespace sensors.internal {
                     ? (<I2cSensor[]>sensorInfo.sensors).filter(s => s._i2cId() == sensorInfo.i2cId)[0]
                     : undefined;
                 if (!sensorInfo.sensor) {
-                    control.dmesg(`sensor not found for i2cId=${sensorInfo.i2cId} at port ${sensorInfo.port}`);
+                    control.dmesg(`sensor not found for i2cId=${sensorInfo.i2cId || "<empty>"} at port ${sensorInfo.port}`);
                 } else {
                     control.dmesg(`sensor connected i2cId=${sensorInfo.i2cId} at port ${sensorInfo.port}`);
                     sensorInfo.sensor._activated();
