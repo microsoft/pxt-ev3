@@ -62,14 +62,14 @@ namespace sensors.internal {
         TST_UART_WRITE = 0xc048740a,
     }
 
-    let analogMM: MMap;
-    let dcmMM: MMap;
-    let uartMM: MMap;
-    let i2cMM: MMap;
+    let analogMM: MMap; // Port connection states, analog pin ADC, battery telemetry - /dev/lms_analog
+    let dcmMM: MMap; // NXT analog port Pin 5 / Pin 6 output control - /dev/lms_dcm
+    let uartMM: MMap; // EV3 UART sensor ring buffers and status - /dev/lms_uart
+    let i2cMM: MMap; // EV3 I2C sensor buffers and ioctl - /dev/lms_iic
 
-    let devcon: Buffer;
-    let devPoller: Poller;
-    let sensorInfos: SensorInfo[];
+    let devcon: Buffer; // Shared 12-byte DEVCON buffer (connection/type/mode for ports 1..4)
+    let devPoller: Poller; // Background poller (900 ms) watching port plug/unplug changes
+    let sensorInfos: SensorInfo[]; // Per-port state and registered Sensor instances (indices 0..3)
 
     /**
      * Returns the lazily allocated 12-byte DEVCON buffer used for input port ioctl calls.
