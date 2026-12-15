@@ -82,12 +82,16 @@ namespace sensors.internal {
     }
 
     /**
-     * Converts a Buffer of ASCII byte codes into a string.
+     * Converts a NUL-terminated Buffer of printable ASCII bytes (0x20..0x7E) into a string.
+     * Stops at the first 0 byte and returns an empty string if any non-printable byte is encountered.
      */
     export function bufferToString(buf: Buffer): string {
         let s = '';
         for (let i = 0; i < buf.length; i++) {
-            s += String.fromCharCode(buf[i]);
+            const c = buf[i];
+            if (c === 0) break;
+            if (c < 0x20 || c > 0x7e) return '';
+            s += String.fromCharCode(c);
         }
         return s;
     }
@@ -253,7 +257,9 @@ namespace sensors.internal {
         control.dmesg(`UPDATE SENSOR STATUS`);
         for (const sensorInfo of sensorInfos.filter(si => !si.sensor && !si.fastI2cClaimed)) {
             if (sensorInfo.devType == DAL.DEVICE_TYPE_IIC_UNKNOWN) {
-                sensorInfo.sensor = (<I2cSensor[]>sensorInfo.sensors).filter(s => s._i2cId() == sensorInfo.i2cId)[0];
+                sensorInfo.sensor = sensorInfo.i2cId
+                    ? (<I2cSensor[]>sensorInfo.sensors).filter(s => s._i2cId() == sensorInfo.i2cId)[0]
+                    : undefined;
                 if (!sensorInfo.sensor) {
                     control.dmesg(`sensor not found for i2cId=${sensorInfo.i2cId} at port ${sensorInfo.port}`);
                 } else {
