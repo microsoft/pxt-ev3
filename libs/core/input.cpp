@@ -12,7 +12,7 @@ void __sensorUsed(int port, int type) {
     // Pass
 }
 
-struct FastI2cCtx {
+struct DirectI2cCtx {
     volatile uint32_t *revReg;
     volatile uint32_t *sclSet;
     volatile uint32_t *sclClr;
@@ -67,7 +67,7 @@ static inline void i2cDelayReads(volatile uint32_t *revReg, uint32_t count) {
     }
 }
 
-static inline bool i2cSclHigh(const FastI2cCtx *c) {
+static inline bool i2cSclHigh(const DirectI2cCtx *c) {
     *c->sclSet = c->sclMask;
     if ((*c->pin5In & c->pin5Mask) != 0u) {
         return true;
@@ -81,16 +81,16 @@ static inline bool i2cSclHigh(const FastI2cCtx *c) {
     return false;
 }
 
-static inline void i2cSdaLow(const FastI2cCtx *c) {
+static inline void i2cSdaLow(const DirectI2cCtx *c) {
     *c->sdaClr = c->sdaMask;
     *c->sdaDir &= ~c->sdaMask;
 }
 
-static inline void i2cSdaHigh(const FastI2cCtx *c) {
+static inline void i2cSdaHigh(const DirectI2cCtx *c) {
     *c->sdaDir |= c->sdaMask;
 }
 
-static inline bool i2cStart(const FastI2cCtx *c) {
+static inline bool i2cStart(const DirectI2cCtx *c) {
     i2cSdaHigh(c);
     i2cDelayReads(c->revReg, c->setupReads);
     if (!i2cSclHigh(c)) {
@@ -103,7 +103,7 @@ static inline bool i2cStart(const FastI2cCtx *c) {
     return true;
 }
 
-static inline void i2cStop(const FastI2cCtx *c) {
+static inline void i2cStop(const DirectI2cCtx *c) {
     i2cDelayReads(c->revReg, c->holdReads);
     i2cSdaLow(c);
     i2cDelayReads(c->revReg, c->setupReads);
@@ -113,7 +113,7 @@ static inline void i2cStop(const FastI2cCtx *c) {
     i2cDelayReads(c->revReg, c->halfReads);
 }
 
-static inline void i2cRecover(const FastI2cCtx *c) {
+static inline void i2cRecover(const DirectI2cCtx *c) {
     i2cSdaHigh(c);
     if ((*c->sdaIn & c->sdaMask) != 0u) {
         i2cSclHigh(c);
@@ -135,7 +135,7 @@ static inline void i2cRecover(const FastI2cCtx *c) {
 }
 
 // Returns 1 on ACK, 0 on NACK, -3 on SCL clock-stretch timeout
-static inline int i2cWriteByte(const FastI2cCtx *c, uint8_t byteVal) {
+static inline int i2cWriteByte(const DirectI2cCtx *c, uint8_t byteVal) {
     for (int bit = 7; bit >= 0; bit--) {
         i2cDelayReads(c->revReg, c->holdReads);
         if ((byteVal & (1u << bit)) != 0u) {
@@ -164,7 +164,7 @@ static inline int i2cWriteByte(const FastI2cCtx *c, uint8_t byteVal) {
 }
 
 // Returns 0..255 on success, -3 on SCL clock-stretch timeout
-static inline int i2cReadByte(const FastI2cCtx *c, bool sendAck) {
+static inline int i2cReadByte(const DirectI2cCtx *c, bool sendAck) {
     i2cDelayReads(c->revReg, c->holdReads);
     i2cSdaHigh(c);
     uint8_t val = 0u;
@@ -205,7 +205,7 @@ static inline int i2cReadByte(const FastI2cCtx *c, bool sendAck) {
  *   [8] maxStretchUs, [9] addr7, [10] out: calibrated readsPerUs*16
  */
 //%
-int __fastI2cTransfer(MMap *gpio, Buffer cfg, Buffer writeBuf, Buffer readBuf) {
+int __directI2cTransfer(MMap *gpio, Buffer cfg, Buffer writeBuf, Buffer readBuf) {
     if (!gpio || !gpio->data || gpio->length < 0x100 || !cfg || cfg->length < 44) {
         return -1;
     }
@@ -257,7 +257,7 @@ int __fastI2cTransfer(MMap *gpio, Buffer cfg, Buffer writeBuf, Buffer readBuf) {
         stretchReads = 200u;
     }
 
-    FastI2cCtx c;
+    DirectI2cCtx c;
     c.revReg = revReg;
     c.sclSet = (volatile uint32_t *)(gpio->data + sclBankOff + 0x08u);
     c.sclClr = (volatile uint32_t *)(gpio->data + sclBankOff + 0x0Cu);

@@ -24,7 +24,7 @@
         "input-analog.ts",
         "input-uart.ts",
         "input-i2c.ts",
-        "input-i2c-fast.ts",
+        "input-i2c-direct.ts",
         "sensors.ts",
         "shims.d.ts",
         "enums.d.ts",
