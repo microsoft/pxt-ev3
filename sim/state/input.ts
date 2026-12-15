@@ -34,4 +34,8 @@ namespace pxsim.sensors {
             U.userError(`${lf("Multiple sensors are connected to Port")} ${port + 1}`);
         }
     }
+
+    export function __fastI2cTransfer(m: MMapMethods.MMap, cfg: RefBuffer, writeBuf: RefBuffer, readBuf: RefBuffer): number {
+        return -1;
+    }
 }
