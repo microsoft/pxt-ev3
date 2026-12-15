@@ -84,14 +84,16 @@ namespace sensors.internal {
     }
 
     /**
-     * Executes a single kernel d_iic write/read transaction on a 0-based port (0..3) via IO.IIC_SETUP.
+     * Configures a kernel d_iic write/read transaction on a 0-based port (0..3) via IO.IIC_SETUP.
+     * @param repeat number of repetitions (0 = continuous polling, 1 = single-shot, N = repeat N times)
+     * @param time polling interval in milliseconds (0 = driver minimum)
      */
-    function transactionI2c(port: number, deviceAddress: number, writeBuf: number[], readLen: number) {
+    function transactionI2c(port: number, deviceAddress: number, writeBuf: number[], readLen: number, repeat: number = 0, time: number = 0) {
         if (port < 0) return;
         const i2cData = output.createBuffer(IICDat.Size);
         i2cData.setNumber(NumberFormat.Int8LE, IICDat.Port, port);
-        i2cData.setNumber(NumberFormat.Int8LE, IICDat.Repeat, 0);
-        i2cData.setNumber(NumberFormat.Int16LE, IICDat.Time, 0);
+        i2cData.setNumber(NumberFormat.UInt8LE, IICDat.Repeat, Math.clamp(0, 255, repeat | 0));
+        i2cData.setNumber(NumberFormat.Int16LE, IICDat.Time, Math.clamp(0, 32767, time | 0));
         i2cData.setNumber(NumberFormat.Int8LE, IICDat.WrLng, writeBuf.length + 1);
         for (let i = 0; i < writeBuf.length; i++) {
             i2cData.setNumber(NumberFormat.Int8LE, IICDat.WrData + i + 1, writeBuf[i]);
@@ -180,10 +182,15 @@ namespace sensors.internal {
 
         /**
          * Sends a kernel d_iic write/read transaction to `deviceAddress` and stores the expected read length.
+         * @param deviceAddress 7-bit I2C slave address
+         * @param write bytes to write
+         * @param read number of bytes to read back
+         * @param repeat number of repetitions (0 = continuous polling, 1 = single-shot)
+         * @param time polling interval in milliseconds (0 = driver minimum)
          */
-        transaction(deviceAddress: number, write: number[], read: number) {
+        transaction(deviceAddress: number, write: number[], read: number, repeat: number = 0, time: number = 0) {
             this.readLength = read;
-            transactionI2c(this._port, deviceAddress, write, read);
+            transactionI2c(this._port, deviceAddress, write, read, repeat, time);
         }
 
         _deviceType() {
