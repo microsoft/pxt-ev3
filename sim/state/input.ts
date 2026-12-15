@@ -35,7 +35,7 @@ namespace pxsim.sensors {
         }
     }
 
-    export function __fastI2cTransfer(m: MMapMethods.MMap, cfg: RefBuffer, writeBuf: RefBuffer, readBuf: RefBuffer): number {
+    export function __directI2cTransfer(m: MMapMethods.MMap, cfg: RefBuffer, writeBuf: RefBuffer, readBuf: RefBuffer): number {
         return -1;
     }
 }

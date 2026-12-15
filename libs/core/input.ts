@@ -173,20 +173,20 @@ namespace sensors.internal {
     }
 
     /**
-     * Returns true if the given 0-based input port (0..3) is claimed by userspace fast I2C.
+     * Returns true if the given 0-based input port (0..3) is claimed by userspace direct I2C.
      */
-    export function isFastI2cPortClaimed(port: number): boolean {
-        return !!sensorInfos && port >= 0 && port < DAL.NUM_INPUTS && sensorInfos[port].fastI2cClaimed;
+    export function isDirectI2cPortClaimed(port: number): boolean {
+        return !!sensorInfos && port >= 0 && port < DAL.NUM_INPUTS && sensorInfos[port].directI2cClaimed;
     }
 
     /**
-     * Marks a 0-based input port (0..3) as claimed by userspace fast I2C and detaches any kernel sensor state on it.
+     * Marks a 0-based input port (0..3) as claimed by userspace direct I2C and detaches any kernel sensor state on it.
      */
-    export function detachFastI2cPort(port: number) {
+    export function detachDirectI2cPort(port: number) {
         init();
         if (port < 0 || port >= DAL.NUM_INPUTS) return;
         const si = sensorInfos[port];
-        si.fastI2cClaimed = true;
+        si.directI2cClaimed = true;
         si.sensor = undefined;
         si.connType = DAL.CONN_NONE;
         si.devType = DAL.DEVICE_TYPE_NONE;
@@ -213,7 +213,7 @@ namespace sensors.internal {
         const inConn = analogMM.slice(AnalogOff.InConn, DAL.NUM_INPUTS);
 
         for (const sensorInfo of sensorInfos) {
-            if (sensorInfo.fastI2cClaimed) continue;
+            if (sensorInfo.directI2cClaimed) continue;
             const newConn = inConn[sensorInfo.port];
             if (newConn == sensorInfo.connType && sensorInfo.sensor && sensorInfo.sensor.isActive()) {
                 continue;
@@ -255,7 +255,7 @@ namespace sensors.internal {
         }
 
         control.dmesg(`UPDATE SENSOR STATUS`);
-        for (const sensorInfo of sensorInfos.filter(si => !si.sensor && !si.fastI2cClaimed)) {
+        for (const sensorInfo of sensorInfos.filter(si => !si.sensor && !si.directI2cClaimed)) {
             if (sensorInfo.devType == DAL.DEVICE_TYPE_IIC_UNKNOWN) {
                 sensorInfo.sensor = sensorInfo.i2cId
                     ? (<I2cSensor[]>sensorInfo.sensors).filter(s => s._i2cId() == sensorInfo.i2cId)[0]
@@ -358,7 +358,7 @@ namespace sensors.internal {
         connType: number;
         devType: number;
         i2cId: string;
-        fastI2cClaimed: boolean;
+        directI2cClaimed: boolean;
         poller: Poller;
 
         constructor(p: number) {
@@ -366,7 +366,7 @@ namespace sensors.internal {
             this.connType = DAL.CONN_NONE;
             this.devType = DAL.DEVICE_TYPE_NONE;
             this.i2cId = '';
-            this.fastI2cClaimed = false;
+            this.directI2cClaimed = false;
             this.sensors = [];
             this.poller = new Poller(25, () => this.query(), (prev, curr) => this.update(prev, curr));
         }

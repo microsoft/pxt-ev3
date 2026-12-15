@@ -121,8 +121,8 @@ declare namespace sensors {
      *   [4] sdaBankOff, [5] sdaMask, [6] halfTenthUs, [7] flags,
      *   [8] maxStretchUs, [9] addr7, [10] out: calibrated readsPerUs*16
      */
-    //% shim=sensors::__fastI2cTransfer
-    function __fastI2cTransfer(gpio: MMap , cfg: Buffer, writeBuf: Buffer, readBuf: Buffer): int32;
+    //% shim=sensors::__directI2cTransfer
+    function __directI2cTransfer(gpio: MMap , cfg: Buffer, writeBuf: Buffer, readBuf: Buffer): int32;
 }
 
 // Auto-generated. Do not edit. Really.
