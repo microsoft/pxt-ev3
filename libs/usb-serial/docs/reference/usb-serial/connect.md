@@ -10,7 +10,7 @@ If a USB Serial device is already connected, calling ``||usbSerial:connect USB s
 
 ## Parameters
 
-* **baudRate**: the serial baud rate (`115200`, `57600`, `38400`, `19200`, or `9600`).
+* **baudRate**: the serial baud rate (`115200`, `57600`, `38400`, `19200`, or `9600` in blocks; any value from `300` to `3000000` in JavaScript). For USB-UART bridges (`CP210x`, `CH340`, `FTDI`), this must match the device firmware's baud rate; for native USB CDC-ACM devices (`OpenMV`, `Raspberry Pi Pico`, `BBC micro:bit`), the default `115200` is sufficient.
 
 ## Example
 
