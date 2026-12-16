@@ -3,22 +3,20 @@ namespace sensors.internal {
     const ADC_REF = 5000; // [mV] maximal value on ADC
     const ADC_RES = 4095; // [CNT] maximal count on ADC
 
-    // see c_ui.c
-    const SHUNT_IN = 0.11; // [Ohm]
-    const AMP_CIN = 22.0; // [Times]
+    // See c_ui.c: use production EV3 (EP2 V0.40+ / V0.60) constants instead of
+    // pre-production FINAL/FINALB (V0.20-V0.30) prototype shunts, which were never sold.
+    const SHUNT_IN = 0.05; // [Ohm] Battery current sense shunt resistor (EP2 V0.40+ / production EV3 V0.60)
+    const AMP_CIN = 15.0; // [Times] Battery current sense amplifier gain (EP2 V0.40+ / production EV3 V0.60)
 
-    const EP2_SHUNT_IN = 0.05; // [Ohm]
-    const EP2_AMP_CIN = 15.0;  // [Times]
+    const SHUNT_OUT = 0.055; // [Ohm] Motor current sense shunt resistor (FINAL/FINALB prototypes only)
+    const AMP_COUT = 19.0; // [Times] Motor current sense amplifier gain (FINAL/FINALB prototypes only)
 
-    const SHUNT_OUT = 0.055; // [Ohm]
-    const AMP_COUT = 19.0; // [Times]
+    const VCE = 0.05; // [V] Voltage drop across the power switch transistor (added to battery voltage)
+    const AMP_VIN = 0.5; // [Times] Battery voltage divider gain
 
-    const VCE = 0.05; // [V]
-    const AMP_VIN = 0.5; // [Times]
-
-    const AVR_CIN = 300;
-    const AVR_COUT = 30;
-    const AVR_VIN = 30;
+    const AVR_CIN = 300; // Exponential moving average window (samples) for battery current
+    const AVR_COUT = 30; // Exponential moving average window (samples) for motor current
+    const AVR_VIN = 30; // Exponential moving average window (samples) for battery voltage
 
     // lms2012
     const BATT_INDICATOR_HIGH = 7500; // Battery indicator high [mV]
