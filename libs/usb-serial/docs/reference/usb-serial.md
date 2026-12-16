@@ -13,7 +13,7 @@ usbSerial.onDataReceived(usbSerial.delimiters(UsbSerialDelimiters.NewLine), func
 
 ## Setup
 
-1. Plug your USB serial device (such as an Arduino, Raspberry Pi Pico, ESP32, STM32, or a CP210x / CH340 / FTDI USB-UART adapter) into the side **USB-A Host** port on the @boardname@ brick (next to the microSD slot), not the top **PC** Mini-USB port.
+1. Plug your USB serial device (such as an Arduino, BBC micro:bit, Raspberry Pi Pico, ESP32, STM32, or a CP210x / CH340 / FTDI USB-UART adapter) into the side **USB-A Host** port on the @boardname@ brick (next to the microSD slot), not the top **PC** Mini-USB port.
 2. Optionally call ``||usbSerial:connect USB serial||`` to choose a baud rate (default is `115200`). Background auto-connect and hot-plug reconnect run automatically.
 3. Read incoming lines with ``||usbSerial:USB serial on data received||`` / ``||usbSerial:USB serial read line||`` and send commands with ``||usbSerial:USB serial write line||``.
 
@@ -21,7 +21,7 @@ usbSerial.onDataReceived(usbSerial.delimiters(UsbSerialDelimiters.NewLine), func
 
 #### Supported USB protocols
 
-* **USB CDC ACM**: native USB virtual COM port devices (OpenMV, Arduino, Raspberry Pi Pico, STM32 VCP, ESP32-S2/S3, MicroPython boards, etc.)
+* **USB CDC ACM**: native USB virtual COM port devices (OpenMV, BBC micro:bit, Arduino, Raspberry Pi Pico, STM32 VCP, ESP32-S2/S3, MicroPython boards, etc.)
 * **CP210x**: Silicon Labs USB-UART bridges
 * **CH340 / CH341**: WCH USB-UART bridges
 * **FTDI**: FT232 / FT2232 USB-UART bridges

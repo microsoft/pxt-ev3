@@ -5,7 +5,7 @@ Userspace USB Host Serial extension for LEGO® MINDSTORMS® EV3 (`pxt-ev3`).
 Automatically discovers and connects (with hot-plug reconnect) to USB Serial devices plugged into the EV3's side **USB-A Host** port via Linux `usbfs` / `devio` (`/dev/bus/usb`, `/proc/bus/usb`, or `/sys/bus/usb/devices`), without requiring kernel modules (`cdc-acm`, `cp210x`, `ch341`).
 
 ## Supported USB protocols
-- **USB CDC ACM**: native USB virtual COM port devices (OpenMV, Arduino, Raspberry Pi Pico, STM32 VCP, ESP32-S2/S3, MicroPython boards, etc.)
+- **USB CDC ACM**: native USB virtual COM port devices (OpenMV, BBC micro:bit, Arduino, Raspberry Pi Pico, STM32 VCP, ESP32-S2/S3, MicroPython boards, etc.)
 - **CP210x**: Silicon Labs USB-UART bridges
 - **CH340 / CH341**: WCH USB-UART bridges
 - **FTDI**: FT232 / FT2232 USB-UART bridges
@@ -58,7 +58,7 @@ while True:
         usb.send("%d,%d,%d\n" % (cx, cy, int(clock.fps())))
 ```
 
-In BrickCode / MakeCode:
+In BrickCode:
 
 ```blocks
 let lastLine = ""
@@ -105,5 +105,127 @@ loops.forever(function () {
         brick.showString(usbSerial.deviceInfo(), 2)
     }
     pause(50)
+})
+```
+
+## Example (BBC micro:bit: Icons, Telemetry & Buttons)
+
+On BBC micro:bit (at `115200` baud over USB DAPLink): displays icons, arrows, or a light-level bar graph on commands from EV3 (`HEART`, `HAPPY`, `LEFT`, `RIGHT`, `TEMP`), and sends back temperature/light telemetry plus `BTN_A`, `BTN_B`, `BTN_AB`, and `SHAKE` events.
+
+```ts
+let cmd = ""
+
+serial.redirectToUSB()
+
+serial.onDataReceived(serial.delimiters(Delimiters.NewLine), function () {
+    cmd = serial.readUntil(serial.delimiters(Delimiters.NewLine))
+    if (cmd == "HEART") {
+        basic.showIcon(IconNames.Heart)
+        serial.writeLine("ICON:HEART")
+    } else if (cmd == "HAPPY") {
+        basic.showIcon(IconNames.Happy)
+        serial.writeLine("ICON:HAPPY")
+    } else if (cmd == "LEFT") {
+        basic.showArrow(ArrowNames.West)
+        serial.writeLine("ARROW:LEFT")
+    } else if (cmd == "RIGHT") {
+        basic.showArrow(ArrowNames.East)
+        serial.writeLine("ARROW:RIGHT")
+    } else if (cmd == "TEMP") {
+        led.plotBarGraph(input.lightLevel(), 255)
+        serial.writeLine("T:" + input.temperature() + " L:" + input.lightLevel())
+    } else {
+        basic.showString(cmd)
+        serial.writeLine("ECHO:" + cmd)
+    }
+})
+
+input.onButtonPressed(Button.A, function () {
+    basic.showString("A")
+    serial.writeLine("BTN_A")
+})
+
+input.onButtonPressed(Button.B, function () {
+    basic.showString("B")
+    serial.writeLine("BTN_B")
+})
+
+input.onButtonPressed(Button.AB, function () {
+    basic.clearScreen()
+    serial.writeLine("BTN_AB")
+})
+
+input.onGesture(Gesture.Shake, function () {
+    basic.showIcon(IconNames.Skull)
+    serial.writeLine("SHAKE")
+})
+
+basic.showIcon(IconNames.Yes)
+serial.writeLine("MB_READY")
+```
+
+In BrickCode:
+
+```blocks
+let lastLine = ""
+let lastTx = ""
+let rxCount = 0
+
+usbSerial.onDataReceived(usbSerial.delimiters(UsbSerialDelimiters.NewLine), function () {
+    lastLine = usbSerial.readLine()
+    rxCount += 1
+    if (lastLine == "SHAKE") {
+        brick.setStatusLight(StatusLight.RedFlash)
+    } else if (lastLine == "BTN_A") {
+        brick.setStatusLight(StatusLight.Green)
+    } else if (lastLine == "BTN_B") {
+        brick.setStatusLight(StatusLight.Orange)
+    } else {
+        brick.setStatusLight(StatusLight.GreenPulse)
+    }
+})
+
+usbSerial.connect(UsbSerialBaudRate.Baud115200)
+
+brick.buttonUp.onEvent(ButtonEvent.Pressed, function () {
+    lastTx = "HEART"
+    usbSerial.writeLine(lastTx)
+})
+
+brick.buttonDown.onEvent(ButtonEvent.Pressed, function () {
+    lastTx = "HAPPY"
+    usbSerial.writeLine(lastTx)
+})
+
+brick.buttonLeft.onEvent(ButtonEvent.Pressed, function () {
+    lastTx = "LEFT"
+    usbSerial.writeLine(lastTx)
+})
+
+brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
+    lastTx = "RIGHT"
+    usbSerial.writeLine(lastTx)
+})
+
+brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
+    lastTx = "TEMP"
+    usbSerial.writeLine(lastTx)
+})
+
+loops.forever(function () {
+    if (!usbSerial.isConnected()) {
+        brick.clearLines([1, 2, 3, 4])
+        brick.showString("Waiting for USB...", 1)
+        brick.showString(usbSerial.deviceInfo(), 2)
+        pause(300)
+        return
+    }
+
+    brick.clearLines([1, 2, 3, 4])
+    brick.showString(usbSerial.deviceInfo(), 1)
+    brick.showString("TX: " + lastTx, 2)
+    brick.showString("RX: " + lastLine, 3)
+    brick.showString("PKT: " + rxCount, 4)
+    pause(100)
 })
 ```
