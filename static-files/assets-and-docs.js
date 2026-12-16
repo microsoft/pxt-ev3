@@ -15,11 +15,6 @@
         // Strip accidental .html appended to non-HTML file links (e.g. .pdf.html -> .pdf)
         url = url.replace(/\.(pdf|zip|uf2|hex|png|jpg|jpeg|gif|svg|mp4|mp3|wav|json|txt)\.html(\?|#|$)/i, ".$1$2");
 
-        // Rewrite root-relative doc page links (e.g. /fll or /fll.html) to /docs/fll.html
-        if (/^\/fll(?:\.html)?(\?|#|$)/i.test(url)) {
-            url = url.replace(/^\/fll(?:\.html)?/i, "/docs/fll.html");
-        }
-
         var prefix = getPrefix();
 
         // Prefix root-relative doc file downloads (e.g. /file-manager.pdf) with /docs/
@@ -37,6 +32,43 @@
             }
         }
         return url;
+    }
+
+    /* Rewrite root-relative browser navigation links (e.g. /browsers/no-auto-save,
+     * /fll, /translate, /github, /troubleshoot) to static /docs/<path>.html.
+     * Kept separate from normalizeDocUrl so SideDocs opendoc messages keep .md paths. */
+    function normalizeNavUrl(url) {
+        url = normalizeDocUrl(url);
+        if (typeof url !== "string" || !url.startsWith("/") || url.startsWith("//")) {
+            return url;
+        }
+
+        var prefix = getPrefix();
+        var rel = (prefix && url.startsWith(prefix + "/")) ? url.slice(prefix.length) : url;
+        var match = /^(\/[^?#]*)([?#].*)?$/.exec(rel);
+        if (!match) return url;
+
+        var pathname = match[1];
+        var suffix = match[2] || "";
+
+        if (/^\/fll\.html$/i.test(pathname)) {
+            return prefix + "/docs/fll.html" + suffix;
+        }
+
+        if (pathname === "/"
+            || pathname.startsWith("/docs/")
+            || pathname.startsWith("/static/")
+            || pathname.startsWith("/docfiles/")
+            || pathname.startsWith("/api/")
+            || pathname.startsWith("/ghtutorial/")
+            || pathname.startsWith("/pkg/")
+            || /^\/(?:share|beta)(?:\/|$)/i.test(pathname)
+            || /^\/(_[a-zA-Z0-9_-]{6,}|S?\d{5}-\d{5}-\d{5}-\d{5})$/i.test(pathname)
+            || /\.[a-z0-9]+$/i.test(pathname)) {
+            return url;
+        }
+
+        return prefix + "/docs" + pathname.replace(/\/+$/, "") + ".html" + suffix;
     }
 
     function normalizeAssetSrc(src) {
@@ -67,7 +99,7 @@
         for (var j = 0; j < links.length; j++) {
             var href = links[j].getAttribute("href");
             if (href) {
-                var fixedHref = normalizeDocUrl(href);
+                var fixedHref = normalizeNavUrl(href);
                 if (fixedHref !== href) links[j].setAttribute("href", fixedHref);
             }
         }
@@ -98,7 +130,7 @@
                     if (fixed !== src) m.target.setAttribute("src", fixed);
                 } else if (m.attributeName === "href" && m.target.tagName === "A") {
                     var href = m.target.getAttribute("href");
-                    var fixedHref = normalizeDocUrl(href);
+                    var fixedHref = normalizeNavUrl(href);
                     if (fixedHref !== href) m.target.setAttribute("href", fixedHref);
                 }
             }
@@ -127,7 +159,7 @@
     var originalWindowOpen = window.open;
     window.open = function(url, ...rest) {
         if (typeof url === "string") {
-            url = normalizeDocUrl(url);
+            url = normalizeNavUrl(url);
         }
         return originalWindowOpen.call(this, url, ...rest);
     };
@@ -139,7 +171,7 @@
         }
         if (target && target.tagName === "A" && target.getAttribute("href")) {
             var href = target.getAttribute("href");
-            var normalized = normalizeDocUrl(href);
+            var normalized = normalizeNavUrl(href);
             if (normalized !== href) {
                 target.setAttribute("href", normalized);
             }
