@@ -31,9 +31,13 @@ namespace pxsim {
                 data,
                 beforeMemRead: () => {
                     //console.log("analog before read");
-                    util.map16Bit(data, AnalogOff.BatteryTemp, 21);
-                    util.map16Bit(data, AnalogOff.BatteryCurrent, 900);
-                    const inputNodes = ev3board().getInputNodes();
+                    const board = ev3board();
+                    const battery = board.batteryState.sampleAdc(board);
+                    util.map16Bit(data, AnalogOff.BatteryTemp, battery.temp);
+                    util.map16Bit(data, AnalogOff.MotorCurrent, battery.motorCurrent);
+                    util.map16Bit(data, AnalogOff.BatteryCurrent, battery.batteryCurrent);
+                    util.map16Bit(data, AnalogOff.Cell123456, battery.cell123456);
+                    const inputNodes = board.getInputNodes();
                     for (let port = 0; port < DAL.NUM_INPUTS; port++) {
                         const node = inputNodes[port];
                         if (!node) continue;
