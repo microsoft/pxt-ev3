@@ -21,7 +21,8 @@
         "libs/screen",
         "libs/ev3",
         "libs/storage",
-        "libs/broadcast"
+        "libs/broadcast",
+        "libs/usb-serial"
     ],
     "simulator": {
         "autoRun": true,

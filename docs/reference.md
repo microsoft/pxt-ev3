@@ -23,4 +23,5 @@ control.runInParallel(function(){});
 [music](/reference/music),
 [images](/reference/images),
 [control](/reference/control),
+[usb-serial](/reference/usb-serial),
 [console](/reference/console)

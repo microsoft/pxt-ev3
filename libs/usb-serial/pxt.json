@@ -1,0 +1,16 @@
+{
+    "name": "usb-serial",
+    "description": "USB Host Serial (CDC ACM & USB-UART) communication - beta",
+    "icon": "/static/packages/usb-serial/icon.png",
+    "weight": 74,
+    "searchOnly": false,
+    "public": true,
+    "dependencies": {
+        "core": "file:../core"
+    },
+    "files": [
+        "README.md",
+        "usbserial.cpp",
+        "usbserial.ts"
+    ]
+}
