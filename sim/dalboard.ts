@@ -10,6 +10,7 @@ namespace pxsim {
         view: SVGSVGElement;
 
         outputState: EV3OutputState;
+        batteryState: EV3BatteryState;
         analogState: EV3AnalogState;
         uartState: EV3UArtState;
         motorState: EV3MotorState;
@@ -39,6 +40,7 @@ namespace pxsim {
             this.brickNode = new BrickNode();
 
             this.outputState = new EV3OutputState();
+            this.batteryState = new EV3BatteryState();
             this.analogState = new EV3AnalogState();
             this.uartState = new EV3UArtState();
             this.motorState = new EV3MotorState();

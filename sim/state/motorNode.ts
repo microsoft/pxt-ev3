@@ -35,6 +35,23 @@ namespace pxsim {
             return Math.round(this.speed);
         }
 
+        /**
+         * Returns the active drive speed (-100..100), preserving commanded speed while held manually.
+         */
+        getDriveSpeed(): number {
+            if (this.manualAngle !== undefined && (this.started || this.speedCmd)) {
+                return this.speedCmdValues && this.speedCmdValues.length ? this.speedCmdValues[0] : 0;
+            }
+            return this.speed;
+        }
+
+        /**
+         * Returns true when the motor is actively driven while held manually in the simulator.
+         */
+        isStalled(): boolean {
+            return this.manualAngle !== undefined && !!(this.started || this.speedCmd) && this.getDriveSpeed() !== 0;
+        }
+
         getAngle() {
             return Math.round(this.angle);
         }
