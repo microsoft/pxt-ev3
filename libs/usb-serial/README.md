@@ -229,3 +229,106 @@ loops.forever(function () {
     pause(100)
 })
 ```
+
+## Example (Raspberry Pi Pico: LED & Button)
+
+On Raspberry Pi Pico (CircuitPython `code.py` on `CIRCUITPY`): controls an LED on `GP16` via commands from EV3 (`ON`, `OFF`, `TOGGLE`), and sends `BTN_GP15` when a button on `GP15` (with `Pull.UP`, active-low to `GND`) is pressed.
+
+```python
+import time
+import sys
+import board
+import digitalio
+import supervisor
+
+led = digitalio.DigitalInOut(board.GP16)
+led.direction = digitalio.Direction.OUTPUT
+led.value = False
+
+btn = digitalio.DigitalInOut(board.GP15)
+btn.direction = digitalio.Direction.INPUT
+btn.pull = digitalio.Pull.UP
+
+last_pressed = False
+
+while True:
+    while supervisor.runtime.serial_bytes_available:
+        line = sys.stdin.readline().strip()
+        if line == "ON":
+            led.value = True
+            print("LED:ON")
+        elif line == "OFF":
+            led.value = False
+            print("LED:OFF")
+        elif line == "TOGGLE":
+            led.value = not led.value
+            print("LED:ON" if led.value else "LED:OFF")
+
+    pressed = not btn.value
+    if pressed and not last_pressed:
+        print("BTN_GP15")
+        time.sleep(0.05)
+    last_pressed = pressed
+
+    time.sleep(0.02)
+```
+
+In BrickCode:
+
+```blocks
+let lastLine = ""
+let lastTx = ""
+let rxCount = 0
+let ev3Light = false
+
+usbSerial.onDataReceived(usbSerial.delimiters(UsbSerialDelimiters.NewLine), function () {
+    lastLine = usbSerial.readLine()
+    rxCount += 1
+    if (lastLine == "BTN_GP15") {
+        ev3Light = !ev3Light
+        if (ev3Light) {
+            brick.setStatusLight(StatusLight.Red)
+        } else {
+            brick.setStatusLight(StatusLight.Off)
+        }
+    } else if (lastLine == "LED:ON") {
+        brick.setStatusLight(StatusLight.Green)
+    } else if (lastLine == "LED:OFF") {
+        brick.setStatusLight(StatusLight.Off)
+    }
+})
+
+usbSerial.connect(UsbSerialBaudRate.Baud115200)
+
+brick.buttonUp.onEvent(ButtonEvent.Pressed, function () {
+    lastTx = "ON"
+    usbSerial.writeLine(lastTx)
+})
+
+brick.buttonDown.onEvent(ButtonEvent.Pressed, function () {
+    lastTx = "OFF"
+    usbSerial.writeLine(lastTx)
+})
+
+brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
+    lastTx = "TOGGLE"
+    usbSerial.writeLine(lastTx)
+})
+
+loops.forever(function () {
+    if (!usbSerial.isConnected()) {
+        brick.clearLines([1, 2, 3, 4])
+        brick.showString("Waiting for USB...", 1)
+        brick.showString(usbSerial.deviceInfo(), 2)
+        pause(300)
+        return
+    }
+
+    brick.clearLines([1, 2, 3, 4])
+    brick.showString(usbSerial.deviceInfo(), 1)
+    brick.showString("TX: " + lastTx, 2)
+    brick.showString("RX: " + lastLine, 3)
+    brick.showString("PKT: " + rxCount, 4)
+    pause(100)
+})
+```
