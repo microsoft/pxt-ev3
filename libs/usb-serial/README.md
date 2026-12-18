@@ -332,3 +332,107 @@ loops.forever(function () {
     pause(100)
 })
 ```
+
+## Example (Arduino Uno: Potentiometer & Geekservo 360)
+
+On Arduino Uno (at `115200` baud): reads a potentiometer on `A0` (`0..1023`), maps it to motor speed `-100..100` with a center deadband (`±8`), streams it to EV3 every `50` ms, and drives a continuous-rotation Geekservo 360 on pin `9` (`0` = left, `180` = right, `90` = stop) on `L` / `R` / `S` commands from EV3.
+
+```cpp
+#include <Servo.h>
+
+Servo geekServo;
+
+const int POT_PIN = A0;
+const int SERVO_PIN = 9;
+
+String rxBuf = "";
+unsigned long lastSendMs = 0;
+
+void setup() {
+  Serial.begin(115200);
+  geekServo.attach(SERVO_PIN);
+  geekServo.write(90); // stop for 360 continuous rotation servo
+}
+
+void loop() {
+  while (Serial.available() > 0) {
+    char c = (char)Serial.read();
+    if (c == '\n' || c == '\r') {
+      rxBuf.trim();
+      if (rxBuf == "L") {
+        geekServo.write(0);
+      } else if (rxBuf == "R") {
+        geekServo.write(180);
+      } else if (rxBuf == "S") {
+        geekServo.write(90);
+      }
+      rxBuf = "";
+    } else {
+      rxBuf += c;
+    }
+  }
+
+  unsigned long now = millis();
+  if (now - lastSendMs >= 50) {
+    lastSendMs = now;
+    int raw = analogRead(POT_PIN);
+    int speed = map(raw, 0, 1023, -100, 100);
+    if (speed > -8 && speed < 8) {
+      speed = 0;
+    }
+    Serial.println(speed);
+  }
+}
+```
+
+In BrickCode:
+
+```blocks
+let lastLine = ""
+let speed = 0
+
+usbSerial.onDataReceived(usbSerial.delimiters(UsbSerialDelimiters.NewLine), function () {
+    lastLine = usbSerial.readLine()
+    speed = parseInt(lastLine)
+    if (speed >= -100 && speed <= 100) {
+        if (speed == 0) {
+            motors.largeB.stop()
+        } else {
+            motors.largeB.run(speed)
+        }
+    } else {
+        speed = 0
+        motors.largeB.stop()
+    }
+})
+
+usbSerial.connect(UsbSerialBaudRate.Baud115200)
+
+brick.buttonLeft.onEvent(ButtonEvent.Pressed, function () {
+    usbSerial.writeLine("L")
+})
+
+brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
+    usbSerial.writeLine("R")
+})
+
+brick.buttonDown.onEvent(ButtonEvent.Pressed, function () {
+    usbSerial.writeLine("S")
+})
+
+loops.forever(function () {
+    if (!usbSerial.isConnected()) {
+        motors.largeB.stop()
+        brick.clearLines([1, 2])
+        brick.showString("Waiting for USB...", 1)
+        brick.showString(usbSerial.deviceInfo(), 2)
+        pause(300)
+        return
+    }
+
+    brick.clearLines([1, 2])
+    brick.showString(usbSerial.deviceInfo(), 1)
+    brick.showString("Motor B: " + speed + "%", 2)
+    pause(50)
+})
+```
