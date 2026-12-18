@@ -53,7 +53,7 @@ usbSerial.clearBuffer()
 
 #### Supported USB protocols
 
-* **USB CDC ACM**: native USB virtual COM port devices (BBC micro:bit, Arduino, Raspberry Pi Pico, NodeMCU ESP8266 with CH9102, STM32 VCP, OpenMV, ESP32-S2/S3, etc.)
+* **USB CDC ACM**: native USB virtual COM port devices (BBC micro:bit, Arduino, Raspberry Pi Pico, NodeMCU ESP8266 with CH9102, STM32, OpenMV, ESP32-S2/S3, etc.)
 * **CH340 / CH341**: WCH USB-UART bridges
 * **CP210x**: Silicon Labs USB-UART bridges *(implemented per spec, not yet hardware-tested)*
 * **FTDI**: FT232 / FT2232 USB-UART bridges *(implemented per spec, not yet hardware-tested)*
