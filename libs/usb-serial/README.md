@@ -234,6 +234,8 @@ loops.forever(function () {
 
 On Raspberry Pi Pico (CircuitPython `code.py` on `CIRCUITPY`): controls an LED on `GP16` via commands from EV3 (`ON`, `OFF`, `TOGGLE`), and sends `BTN_GP15` when a button on `GP15` (with `Pull.UP`, active-low to `GND`) is pressed.
 
+https://youtu.be/eSdtMGVs5fM
+
 ```python
 import time
 import sys
@@ -336,6 +338,8 @@ loops.forever(function () {
 ## Example (Arduino Uno: Potentiometer & Geekservo 360)
 
 On Arduino Uno (at `115200` baud): reads a potentiometer on `A0` (`0..1023`), maps it to motor speed `-100..100` with a center deadband (`±8`), streams it to EV3 every `50` ms, and drives a continuous-rotation Geekservo 360 on pin `9` (`0` = left, `180` = right, `90` = stop) on `L` / `R` / `S` commands from EV3.
+
+https://youtu.be/OHOQxhWyjeE
 
 ```cpp
 #include <Servo.h>
