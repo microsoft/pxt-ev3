@@ -258,7 +258,7 @@ namespace sensors.internal {
         for (const sensorInfo of sensorInfos.filter(si => !si.sensor && !si.directI2cClaimed)) {
             if (sensorInfo.devType == DAL.DEVICE_TYPE_IIC_UNKNOWN) {
                 sensorInfo.sensor = sensorInfo.i2cId
-                    ? (<I2cSensor[]>sensorInfo.sensors).filter(s => s._i2cId() == sensorInfo.i2cId)[0]
+                    ? (<I2cSensor[]>sensorInfo.sensors.filter(s => s instanceof I2cSensor)).filter(s => s._i2cId() == sensorInfo.i2cId)[0]
                     : undefined;
                 if (!sensorInfo.sensor) {
                     control.dmesg(`sensor not found for i2cId=${sensorInfo.i2cId || "<empty>"} at port ${sensorInfo.port}`);
