@@ -5,10 +5,10 @@ Userspace USB Host Serial extension for LEGO® MINDSTORMS® EV3 (`pxt-ev3`).
 Automatically discovers and connects (with hot-plug reconnect) to USB Serial devices plugged into the EV3's side **USB-A Host** port via Linux `usbfs` / `devio` (`/dev/bus/usb`, `/proc/bus/usb`, or `/sys/bus/usb/devices`), without requiring kernel modules (`cdc-acm`, `cp210x`, `ch341`).
 
 ## Supported USB protocols
-- **USB CDC ACM**: native USB virtual COM port devices (BBC micro:bit, Arduino, Raspberry Pi Pico, NodeMCU ESP8266 with CH9102, STM32, OpenMV, ESP32-S2/S3, etc.)
-- **CH340 / CH341**: WCH USB-UART bridges
-- **CP210x**: Silicon Labs USB-UART bridges *(implemented per spec, not yet hardware-tested)*
-- **FTDI**: FT232 / FT2232 USB-UART bridges *(implemented per spec, not yet hardware-tested)*
+- **USB CDC ACM**: native USB virtual COM port devices (BBC micro:bit, Arduino, Raspberry Pi Pico, NodeMCU / ESP32 with CH9102, STM32, OpenCM9.04, OpenMV, LEGO SPIKE Essential, ESP32-S2/S3, etc.)
+- **CP210x**: Silicon Labs USB-UART bridges (CP2102 NodeMCU / ESP32, etc.)
+- **CH340 / CH341**: WCH USB-UART bridges (Arduino clones, Wemos D1 mini, ESP32-CAM, etc.)
+- **FTDI**: FT232 / FT2232 USB-UART bridges (FT232RL Arduino clones, USB-TTL adapters, etc.)
 
 ## Example (OpenMV: Color Tracking + RGB LED Control)
 
@@ -234,6 +234,8 @@ loops.forever(function () {
 
 On Raspberry Pi Pico (CircuitPython `code.py` on `CIRCUITPY`): controls an LED on `GP16` via commands from EV3 (`ON`, `OFF`, `TOGGLE`), and sends `BTN_GP15` when a button on `GP15` (with `Pull.UP`, active-low to `GND`) is pressed.
 
+https://youtu.be/eSdtMGVs5fM
+
 ```python
 import time
 import sys
@@ -336,6 +338,8 @@ loops.forever(function () {
 ## Example (Arduino Uno: Potentiometer & Geekservo 360)
 
 On Arduino Uno (at `115200` baud): reads a potentiometer on `A0` (`0..1023`), maps it to motor speed `-100..100` with a center deadband (`±8`), streams it to EV3 every `50` ms, and drives a continuous-rotation Geekservo 360 on pin `9` (`0` = left, `180` = right, `90` = stop) on `L` / `R` / `S` commands from EV3.
+
+https://youtu.be/OHOQxhWyjeE
 
 ```cpp
 #include <Servo.h>

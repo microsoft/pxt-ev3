@@ -45,7 +45,7 @@ usbSerial.clearBuffer()
 
 ## Setup
 
-1. Plug your USB serial device (such as an Arduino, BBC micro:bit, Raspberry Pi Pico, NodeMCU ESP8266, ESP32, STM32, or a CH9102 / CP210x / CH340 / FTDI USB-UART adapter) into the side **USB-A Host** port on the @boardname@ brick (next to the microSD slot), not the top **PC** Mini-USB port.
+1. Plug your USB serial device (such as an Arduino, BBC micro:bit, Raspberry Pi Pico, NodeMCU, ESP32, STM32, OpenCM9.04, or a CH9102 / CP210x / CH340 / FTDI USB-UART adapter) into the side **USB-A Host** port on the @boardname@ brick (next to the microSD slot), not the top **PC** Mini-USB port.
 2. Optionally call ``||usbSerial:connect USB serial||`` to choose a baud rate (default is `115200`). Background auto-connect and hot-plug reconnect run automatically.
 3. Read incoming lines with ``||usbSerial:USB serial on data received||`` / ``||usbSerial:USB serial read line||`` and send commands with ``||usbSerial:USB serial write line||``.
 
@@ -53,10 +53,10 @@ usbSerial.clearBuffer()
 
 #### Supported USB protocols
 
-* **USB CDC ACM**: native USB virtual COM port devices (BBC micro:bit, Arduino, Raspberry Pi Pico, NodeMCU ESP8266 with CH9102, STM32, OpenMV, ESP32-S2/S3, etc.)
-* **CH340 / CH341**: WCH USB-UART bridges
-* **CP210x**: Silicon Labs USB-UART bridges *(implemented per spec, not yet hardware-tested)*
-* **FTDI**: FT232 / FT2232 USB-UART bridges *(implemented per spec, not yet hardware-tested)*
+* **USB CDC ACM**: native USB virtual COM port devices (BBC micro:bit, Arduino, Raspberry Pi Pico, NodeMCU / ESP32 with CH9102, STM32, OpenCM9.04, OpenMV, LEGO SPIKE Essential, ESP32-S2/S3, etc.)
+* **CP210x**: Silicon Labs USB-UART bridges (CP2102 NodeMCU / ESP32, etc.)
+* **CH340 / CH341**: WCH USB-UART bridges (Arduino clones, Wemos D1 mini, ESP32-CAM, etc.)
+* **FTDI**: FT232 / FT2232 USB-UART bridges (FT232RL Arduino clones, USB-TTL adapters, etc.)
 
 ### ~
 
@@ -299,6 +299,8 @@ loops.forever(function () {
 
 On Raspberry Pi Pico (CircuitPython `code.py` on `CIRCUITPY`): controls an LED on `GP16` via `ON` / `OFF` / `TOGGLE` commands from @boardname@, and sends `BTN_GP15` when a button on `GP15` (`Pull.UP`, active-low to `GND`) is pressed.
 
+https://youtu.be/eSdtMGVs5fM
+
 ```python
 import time
 import sys
@@ -401,6 +403,8 @@ loops.forever(function () {
 ### Arduino Uno (Potentiometer & Geekservo 360)
 
 On Arduino Uno (at `115200` baud): reads a potentiometer on `A0`, maps it to motor speed `-100..100` (`±8` deadband), streams it to @boardname@ every `50` ms, and drives a continuous-rotation Geekservo 360 on pin `9` (`0` = left, `180` = right, `90` = stop) on `L` / `R` / `S` commands.
+
+https://youtu.be/OHOQxhWyjeE
 
 ```cpp
 #include <Servo.h>
