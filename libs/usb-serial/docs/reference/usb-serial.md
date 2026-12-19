@@ -79,6 +79,8 @@ The @boardname@ side **USB-A Host** port is **USB 1.1 (`12` Mbps)** and supplies
 
 On OpenMV (`main.py` saved to the camera): tracks the largest red object, streams `x,y,fps\n` to @boardname@, and switches the onboard RGB LED on `R`, `G`, `B`, `OFF` commands.
 
+https://youtu.be/X5ZRSgeiwOQ
+
 ```python
 import sensor, time, pyb
 
@@ -176,6 +178,8 @@ loops.forever(function () {
 ### BBC micro:bit (Icons, Telemetry & Buttons)
 
 On BBC micro:bit (at `115200` baud over USB DAPLink): displays icons, arrows, or a light-level bar graph on commands from @boardname@ (`HEART`, `HAPPY`, `LEFT`, `RIGHT`, `TEMP`), and sends back temperature/light telemetry plus `BTN_A`, `BTN_B`, `BTN_AB`, and `SHAKE` events.
+
+https://youtu.be/oVaGssApdJk
 
 ```ts-ignore
 let cmd = ""

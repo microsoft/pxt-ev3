@@ -14,6 +14,8 @@ Automatically discovers and connects (with hot-plug reconnect) to USB Serial dev
 
 On OpenMV (`main.py` saved to the camera): tracks the largest red object (no external ROMFS/cascade files needed), streams `x,y,fps\n` to EV3, and changes the onboard RGB LED color on commands from EV3 (`R`, `G`, `B`, `OFF`).
 
+https://youtu.be/X5ZRSgeiwOQ
+
 ```python
 import sensor, time, pyb
 
@@ -111,6 +113,8 @@ loops.forever(function () {
 ## Example (BBC micro:bit: Icons, Telemetry & Buttons)
 
 On BBC micro:bit (at `115200` baud over USB DAPLink): displays icons, arrows, or a light-level bar graph on commands from EV3 (`HEART`, `HAPPY`, `LEFT`, `RIGHT`, `TEMP`), and sends back temperature/light telemetry plus `BTN_A`, `BTN_B`, `BTN_AB`, and `SHAKE` events.
+
+https://youtu.be/oVaGssApdJk
 
 ```ts
 let cmd = ""
