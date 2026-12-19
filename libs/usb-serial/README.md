@@ -10,52 +10,94 @@ Automatically discovers and connects (with hot-plug reconnect) to USB Serial dev
 - **CH340 / CH341**: WCH USB-UART bridges (Arduino clones, Wemos D1 mini, ESP32-CAM, etc.)
 - **FTDI**: FT232 / FT2232 USB-UART bridges (FT232RL Arduino clones, USB-TTL adapters, etc.)
 
-## Example (OpenMV: Color Tracking + RGB LED Control)
+## Example (OpenMV H7: Color Tracking + RGB LED Control)
 
-On OpenMV (`main.py` saved to the camera): tracks the largest red object (no external ROMFS/cascade files needed), streams `x,y,fps\n` to EV3, and changes the onboard RGB LED color on commands from EV3 (`R`, `G`, `B`, `OFF`).
+On OpenMV H7 (firmware `v5.0.1`, `main.py` saved to the camera): tracks the largest round red object using the `csi` API (no external ROMFS/cascade files needed), streams `x,y,fps\n` to EV3, and changes the onboard RGB LED color on commands from EV3 (`R`, `G`, `B`, `OFF`).
+
+https://youtu.be/X5ZRSgeiwOQ
 
 ```python
-import sensor, time, pyb
+import csi, time, pyb
 
-sensor.reset()
-sensor.set_pixformat(sensor.RGB565)
-sensor.set_framesize(sensor.QQVGA) # 160x120
-sensor.skip_frames(time=500)
+csi0 = csi.CSI()
+csi0.reset()
+csi0.pixformat(csi.RGB565)
+csi0.framesize(csi.QQVGA)  # 160x120
+csi0.snapshot(time=500)    # skip frames (replaces skip_frames)
+csi0.auto_whitebal(False)
+csi0.auto_gain(False)
 
 usb = pyb.USB_VCP()
-leds = (pyb.LED(1), pyb.LED(2), pyb.LED(3)) # Red, Green, Blue
+leds = (pyb.LED(1), pyb.LED(2), pyb.LED(3))  # Red, Green, Blue
 clock = time.clock()
-RED_THRESHOLD = (30, 100, 15, 127, 15, 127)
+
+RED_THRESHOLD = (5, 95, 7, 25, 2, 25)
+
+MIN_PIXELS = 60
+MIN_AREA = 80
+MIN_ROUNDNESS = 0.55
+
 
 def set_led(r, g, b):
     leds[0].on() if r else leds[0].off()
     leds[1].on() if g else leds[1].off()
     leds[2].on() if b else leds[2].off()
 
+
+def pick_ball(blobs):
+    candidates = []
+    for b in blobs:
+        aspect = b.w / max(1, b.h)
+        if aspect < 0.55 or aspect > 1.8:
+            continue
+        if hasattr(b, "roundness") and b.roundness < MIN_ROUNDNESS:
+            continue
+        candidates.append(b)
+    if not candidates:
+        return None
+    return max(candidates, key=lambda b: b.pixels)
+
+
+rx_buf = bytearray()
+
 while True:
     clock.tick()
-    img = sensor.snapshot()
-    blobs = img.find_blobs([RED_THRESHOLD], pixels_threshold=40, area_threshold=40, merge=True)
+    img = csi0.snapshot()
+
+    blobs = img.find_blobs(
+        [RED_THRESHOLD],
+        pixels_threshold=MIN_PIXELS,
+        area_threshold=MIN_AREA,
+        merge=True,
+    )
 
     cx, cy = -1, -1
-    if blobs:
-        biggest = max(blobs, key=lambda b: b.pixels())
-        cx, cy = biggest.cx(), biggest.cy()
+    ball = pick_ball(blobs)
+    if ball is not None:
+        cx, cy = ball.cx, ball.cy
 
-    if usb.any():
-        cmd = usb.readline()
-        if cmd:
-            if b"R" in cmd:
-                set_led(1, 0, 0)
-            elif b"G" in cmd:
-                set_led(0, 1, 0)
-            elif b"B" in cmd:
-                set_led(0, 0, 1)
-            elif b"OFF" in cmd:
-                set_led(0, 0, 0)
+    while usb.any():
+        chunk = usb.read(usb.any())
+        if chunk:
+            rx_buf.extend(chunk)
+            while b"\n" in rx_buf:
+                line, _, rest = rx_buf.partition(b"\n")
+                rx_buf = bytearray(rest)
+                cmd = line.strip().upper()
+                if cmd == b"OFF":
+                    set_led(0, 0, 0)
+                elif cmd == b"R":
+                    set_led(1, 0, 0)
+                elif cmd == b"G":
+                    set_led(0, 1, 0)
+                elif cmd == b"B":
+                    set_led(0, 0, 1)
 
     if usb.isconnected():
-        usb.send("%d,%d,%d\n" % (cx, cy, int(clock.fps())))
+        try:
+            print("%d,%d,%d" % (cx, cy, int(clock.fps())))
+        except OSError:
+            pass
 ```
 
 In BrickCode:
@@ -111,6 +153,8 @@ loops.forever(function () {
 ## Example (BBC micro:bit: Icons, Telemetry & Buttons)
 
 On BBC micro:bit (at `115200` baud over USB DAPLink): displays icons, arrows, or a light-level bar graph on commands from EV3 (`HEART`, `HAPPY`, `LEFT`, `RIGHT`, `TEMP`), and sends back temperature/light telemetry plus `BTN_A`, `BTN_B`, `BTN_AB`, and `SHAKE` events.
+
+https://youtu.be/oVaGssApdJk
 
 ```ts
 let cmd = ""
