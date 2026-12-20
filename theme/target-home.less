@@ -11,3 +11,78 @@
         margin-right: @carouselArrowSize;
     }
 }
+
+/*******************************
+    Home screen hero banner
+*******************************/
+#homescreen .ui.segment.getting-started-segment.hero {
+    /* Soften pxt's solid black gradient into a semi-transparent navy tint matching EV3 palette */
+    .gradient-overlay {
+        width: 44rem;
+        max-width: 100%;
+        background: linear-gradient(
+            to right,
+            rgba(16, 42, 68, 0.4) 0%,
+            rgba(16, 42, 68, 0) 100%
+        );
+    }
+
+    /* Expand hero text area beyond pxt's default 20rem x 6.5rem box so multi-line descriptions fit without scrolling */
+    .hero-banner-contents {
+        width: 26rem;
+        max-width: calc(100% - 2 * @carouselArrowSize);
+
+        .description {
+            width: 100%;
+            height: auto;
+            max-height: 100%;
+            overflow-y: visible;
+            align-items: center;
+            line-height: 1.35;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+    }
+}
+
+/* Match tablet horizontal margin (@carouselArrowSizeTablet) when constraining hero width */
+@media only screen and (max-width: @largestTabletScreen) {
+    #homescreen .ui.segment.getting-started-segment.hero {
+        .hero-banner-contents {
+            max-width: calc(100% - 2 * @carouselArrowSizeTablet);
+        }
+    }
+}
+
+/* Override pxt's compact 12rem x 4rem box on short-height desktop/tablet viewports */
+@media only screen and (max-height: @tallEditorBreakpoint) and (min-width: @largestMobileScreen) {
+    #homescreen .ui.segment.getting-started-segment.hero {
+        .hero-banner-contents {
+            width: 22rem;
+            max-width: calc(100% - 2 * @carouselArrowSizeTablet);
+
+            .description {
+                width: 100%;
+                height: auto;
+                overflow-y: visible;
+                font-size: 1.15rem;
+            }
+        }
+    }
+}
+
+/* Override pxt's compact 12rem x 4rem box on mobile screens while staying within left gradient area */
+@media only screen and (max-width: @largestMobileScreen) {
+    #homescreen .ui.segment.getting-started-segment.hero {
+        .hero-banner-contents {
+            width: 18rem;
+            max-width: calc(100% - 2 * @carouselArrowSizeMobile);
+
+            .description {
+                width: 100%;
+                height: auto;
+                overflow-y: visible;
+                font-size: 1.05rem;
+            }
+        }
+    }
+}
