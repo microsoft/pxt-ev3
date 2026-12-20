@@ -153,7 +153,7 @@
         "useTextLogo": true,
         "homeScreenHero": {
             "imageUrl": "./static/hero.png",
-            "description": "BrickCode – A community fork of MakeCode® for LEGO® MINDSTORMS® EV3"
+            "description": "BrickCode EV3 – A community fork of Microsoft® MakeCode® for LEGO® MINDSTORMS® EV3"
         },
         "invertedMenu": true,
         "invertedMonaco": false,
