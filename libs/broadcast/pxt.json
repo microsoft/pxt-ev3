@@ -1,17 +1,18 @@
 {
     "name": "broadcast",
     "description": "Broadcasting messages - beta",
+    "public": true,
+    "icon": "/static/packages/broadcast/icon.png",
+    "weight": 89,
+    "searchOnly": false,
+    "dependencies": {
+        "core": "file:../core"
+    },
     "files": [
+        "README.md",
         "broadcast.ts"
     ],
     "testFiles": [
         "test.ts"
-    ],
-    "weight": 89,
-    "searchOnly": false,
-    "icon": "/static/packages/broadcast/icon.png",
-    "public": true,
-    "dependencies": {
-        "core": "file:../core"
-    }
+    ]
 }
