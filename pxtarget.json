@@ -193,7 +193,10 @@
         "print": true,
         "showHomeScreen": true,
         "useTextLogo": true,
-        "homeScreenHero": "./static/hero.png",
+        "homeScreenHero": {
+            "imageUrl": "./static/hero.png",
+            "description": "BrickCode EV3 – A community fork of Microsoft® MakeCode® for LEGO® MINDSTORMS® EV3"
+        },
         "invertedMenu": true,
         "invertedMonaco": false,
         "monacoToolbox": true,
