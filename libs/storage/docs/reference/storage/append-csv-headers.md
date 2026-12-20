@@ -28,4 +28,16 @@ Array of header names to append.
 
 * CSV values are separated using the currently selected CSV separator.
 * Use `set CSV separator` to change the separator.
-* `.csv` files are usually hidden in the EV3 file browser.
+* `.csv` files are not displayed in the EV3 file browser.
+
+## See also
+
+* [Storage](/reference/storage)
+* [CSV files](/reference/storage/csv-files)
+* [Set CSV separator](/reference/storage/set-csv-separator)
+* [Overwrite CSV headers](/reference/storage/overwrite-csv-headers)
+* [Append CSV](/reference/storage/append-csv)
+
+```package
+storage
+```

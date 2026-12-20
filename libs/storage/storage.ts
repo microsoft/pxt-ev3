@@ -5,13 +5,25 @@ enum CSVSeparator {
     Semicolon
 }
 
-//% color="#FF7E14" weight=79 icon="\uf1c0" help=storage advanced=true
+/**
+ * File storage for temporary memory, EV3 internal storage, and SD card.
+ */
+//% color="#FF7E14"
+//% icon="\uf1c0"
+//% weight=79
+//% advanced=true
+//% help=storage
 namespace storage {
 
     //% shim=storage::__unlink
-    function __unlink(filename: string): void { }
+    function __unlink(filename: string): void {
+        // Pass
+    }
+
     //% shim=storage::__truncate
-    function __truncate(filename: string): void { }
+    function __truncate(filename: string): void {
+        // Pass
+    }
 
     let csvSeparator: string = ",";
 
@@ -80,18 +92,18 @@ namespace storage {
     }
 
     /**
-     * Set for CSV file separator.
-     * It is necessary to use depending on your regional settings of the application displaying CSV. By default, a comma is used.
+     * Set the CSV file separator.
+     * Useful depending on the regional settings of the application displaying the CSV. By default, a comma is used.
      * @param sep separator character, eg: CSVSeparator.Comma
      */
-    //% help=storage/set-csv-separator
     //% blockId=storageSetCSVSeparator
     //% block="storage CSV set $sep|separator"
     //% weight=80
     //% blockGap=8
-    //% inlineInputMode=inline
     //% subcategory="Extra"
     //% group="Manage"
+    //% inlineInputMode=inline
+    //% help=storage/set-csv-separator
     export function setCSVSeparator(sep: CSVSeparator) {
         csvSeparator = separatorToString(sep);
     }
@@ -101,6 +113,7 @@ namespace storage {
     export class Storage {
 
         constructor() {
+            // Pass
         }
 
         protected mapFilename(filename: string) {
@@ -133,15 +146,15 @@ namespace storage {
          * If you specify PathName/data.rtf, you can save the file in a folder.
          * All user folders can be manually deleted on the controller.
          * @param filename the file name to append data, eg: "data.rtf"
-         * @param data the data to append
+         * @param data the data to append, eg: ""
          */
-        //% help=storage/append
         //% blockId=storageAppend
         //% block="storage %source|$filename|append $data"
         //% weight=94
         //% blockGap=8
-        //% inlineInputMode=inline
         //% group="Write"
+        //% inlineInputMode=inline
+        //% help=storage/append
         append(filename: string, data: string): void {
             this.appendBuffer(filename, __stringToBuffer(data));
         }
@@ -152,15 +165,15 @@ namespace storage {
          * If you specify PathName/data.rtf, you can save the file in a folder.
          * All user folders can be manually deleted on the controller.
          * @param filename the file name to append data, eg: "data.rtf"
-         * @param data the data to append
+         * @param data the data to append, eg: ""
          */
-        //% help=storage/append-line
         //% blockId=storageAppendLine
         //% block="storage %source|$filename|append line $data"
         //% weight=93
         //% blockGap=8
-        //% inlineInputMode=inline
         //% group="Write"
+        //% inlineInputMode=inline
+        //% help=storage/append-line
         appendLine(filename: string, data: string): void {
             this.append(filename, data + "\r\n");
         }
@@ -178,14 +191,14 @@ namespace storage {
          * @param filename the file name to overwrite, eg: "data.csv"
          * @param headers the header row
          */
-        //% help=storage/overwrite-csv-headers
         //% blockId=storageOverwriteCSVHeaders
         //% block="storage %source|overwrite CSV $filename|headers $headers"
         //% weight=89
         //% blockGap=8
-        //% inlineInputMode=inline
         //% subcategory="Extra"
         //% group="Write"
+        //% inlineInputMode=inline
+        //% help=storage/overwrite-csv-headers
         overwriteCSVHeaders(filename: string, headers: string[]) {
             let s = "";
             for (const d of headers) {
@@ -199,17 +212,17 @@ namespace storage {
         /**
          * Append a row of CSV headers.
          * If you plan to store CSV in the EV3's persistent memory, the EV3 interface does not display this format.
-         * @param filename the file name to append data, eg: "data.csv"
-         * @param headers the data to append
+         * @param filename the CSV file name to append headers to, eg: "data.csv"
+         * @param headers the header names to append
          */
-        //% help=storage/append-csv-headers
         //% blockId=storageAppendCSVHeaders
         //% block="storage %source|$filename|append CSV headers $headers"
         //% weight=88
         //% blockGap=8
-        //% inlineInputMode=inline
         //% subcategory="Extra"
         //% group="Write"
+        //% inlineInputMode=inline
+        //% help=storage/append-csv-headers
         appendCSVHeaders(filename: string, headers: string[]) {
             let s = "";
             for (const d of headers) {
@@ -223,17 +236,17 @@ namespace storage {
         /**
          * Append a row of CSV data.
          * If you plan to store CSV in the EV3's persistent memory, the EV3 interface does not display this format.
-         * @param filename the file name to append data, eg: "data.csv"
-         * @param data the data to append
+         * @param filename the CSV file name to append data to, eg: "data.csv"
+         * @param data the numeric values to append
          */
-        //% help=storage/append-csv
         //% blockId=storageAppendCSV
         //% block="storage %source|$filename|append CSV $data"
         //% weight=87
         //% blockGap=8
-        //% inlineInputMode=inline
         //% subcategory="Extra"
         //% group="Write"
+        //% inlineInputMode=inline
+        //% help=storage/append-csv
         appendCSV(filename: string, data: number[]) {
             let s = toCSV(data, csvSeparator);
             this.append(filename, s);
@@ -244,14 +257,14 @@ namespace storage {
          * @param filename the CSV file name, eg: "data.csv"
          * @param row CSV row number starting from 0, eg: 0
          */
-        //% help=storage/read-csv-row
         //% blockId=storageReadCSVRow
         //% block="storage %source|read CSV $filename|row $row"
         //% weight=86
         //% blockGap=8
-        //% inlineInputMode=inline
         //% subcategory="Extra"
         //% group="Read"
+        //% inlineInputMode=inline
+        //% help=storage/read-csv-row
         readCSVRow(filename: string, row: number): string[] {
             if (row < 0) return []; // Row does not exist
             const text = this.read(filename);
@@ -268,14 +281,14 @@ namespace storage {
          * @param row CSV row number starting from 0, eg: 0
          * @param column CSV column number starting from 0, eg: 0
          */
-        //% help=storage/read-csv-cell
         //% blockId=storageReadCSVCell
         //% block="storage %source|read CSV cell $filename|row $row|column $column"
         //% weight=85
         //% blockGap=8
-        //% inlineInputMode=inline
         //% subcategory="Extra"
         //% group="Read"
+        //% inlineInputMode=inline
+        //% help=storage/read-csv-cell
         readCSVCell(filename: string, row: number, column: number): string {
             if (column < 0) return ""; // Col does not exist
             let cells = this.readCSVRow(filename, row);
@@ -287,14 +300,14 @@ namespace storage {
          * Get number of CSV rows.
          * @param filename the CSV file name, eg: "data.csv"
          */
-        //% help=storage/csv-row-count
         //% blockId=storageCSVRowCount
         //% block="storage %source|$filename|CSV row count"
         //% weight=84
         //% blockGap=8
-        //% inlineInputMode=inline
         //% subcategory="Extra"
         //% group="Read"
+        //% inlineInputMode=inline
+        //% help=storage/csv-row-count
         csvRowCount(filename: string): number {
             const text = this.read(filename);
             if (!text) return 0;
@@ -309,16 +322,16 @@ namespace storage {
         /**
          * Overwrite file with string data.
          * If you plan to save a text file to the EV3's permanent memory, then you should use the rtf format, as it is displayed and readable in the EV3 interface.
-         * @param filename the file name to append data, eg: "data.rtf"
-         * @param data the data to append
+         * @param filename the file name to overwrite, eg: "data.rtf"
+         * @param data the new file contents, eg: ""
          */
-        //% help=storage/overwrite
         //% blockId=storageOverwrite
         //% block="storage %source|$filename|overwrite with|$data"
         //% weight=95
         //% blockGap=8
-        //% inlineInputMode=inline
         //% group="Write"
+        //% inlineInputMode=inline
+        //% help=storage/overwrite
         overwrite(filename: string, data: string): void {
             this.overwriteWithBuffer(filename, __stringToBuffer(data));
         }
@@ -331,45 +344,45 @@ namespace storage {
 
         /**
          * Tests if a file exists.
-         * @param filename the file name to append data, eg: "data.rtf"
+         * @param filename the file name to check, eg: "data.rtf"
          */
-        //% help=storage/exists
         //% blockId=storageExists
         //% block="storage %source|$filename|exists"
         //% weight=99
         //% blockGap=8
-        //% inlineInputMode=inline
         //% group="Read"
+        //% inlineInputMode=inline
+        //% help=storage/exists
         exists(filename: string): boolean {
             return !!control.mmap(this.mapFilename(filename), 0, 0);
         }
 
         /**
          * Delete a file, or do nothing if it doesn't exist.
-         * @param filename the file name to append data, eg: "data.rtf"
+         * @param filename the file name to delete, eg: "data.rtf"
          */
-        //% help=storage/remove
         //% blockId=storageRemove
         //% block="storage %source|remove $filename"
         //% weight=97
         //% blockGap=8
-        //% inlineInputMode=inline
         //% group="Manage"
+        //% inlineInputMode=inline
+        //% help=storage/remove
         remove(filename: string): void {
             __unlink(this.mapFilename(filename));
         }
 
         /**
-         * Return the size of the file, or -1 if it doesn't exists.
-         * @param filename the file name to append data, eg: "data.rtf"
+         * Return the size of the file in bytes, or -1 if it doesn't exist.
+         * @param filename the file name to inspect, eg: "data.rtf"
          */
-        //% help=storage/size
         //% blockId=storageSize
         //% block="storage %source|$filename|size"
         //% weight=98
         //% blockGap=8
-        //% inlineInputMode=inline
         //% group="Read"
+        //% inlineInputMode=inline
+        //% help=storage/size
         size(filename: string): int32 {
             let f = control.mmap(this.mapFilename(filename), 0, 0);
             if (!f) return -1;
@@ -378,15 +391,15 @@ namespace storage {
 
         /**
          * Read contents of file as a string.
-         * @param filename the file name to append data, eg: "data.rtf"
+         * @param filename the file name to read from, eg: "data.rtf"
          */
-        //% help=storage/read
         //% blockId=storageRead
         //% block="storage %source|read $filename|as string"
         //% weight=96
         //% blockGap=8
-        //% inlineInputMode=inline
         //% group="Read"
+        //% inlineInputMode=inline
+        //% help=storage/read
         read(filename: string): string {
             return __bufferToString(this.readAsBuffer(filename));
         }
@@ -402,17 +415,17 @@ namespace storage {
         }
 
         /**
-         * Resizing the size of a file to stay under the limit.
-         * @param filename name of the file to drop, eg: "data.rtf"
-         * @param size maximum length
+         * Resizes a file to stay under the limit by discarding the oldest half when it exceeds the limit.
+         * @param filename the file name to limit, eg: "data.rtf"
+         * @param size maximum file size in bytes, eg: 1024
          */
-        //% help=storage/limit
         //% blockId=storageLimit
         //% block="storage %source|limit $filename|to $size|bytes"
         //% weight=100
         //% blockGap=8
-        //% inlineInputMode=inline
         //% group="Manage"
+        //% inlineInputMode=inline
+        //% help=storage/limit
         limit(filename: string, size: number) {
             if (!this.exists(filename) || size < 0) return;
             const sz = this.size(filename);
@@ -439,12 +452,13 @@ namespace storage {
     /**
      * Temporary storage in memory, deleted when the device restarts.
      */
-    //% whenUsed fixedInstance
     //% block="temporary"
+    //% whenUsed fixedInstance
     export const temporary: Storage = new TemporaryStorage();
 
     
     class InternalStorage extends Storage {
+
         constructor() {
             super();
         }
@@ -473,12 +487,13 @@ namespace storage {
     /**
      * Internal storage on the brick, must be deleted with code.
      */
-    //% whenUsed fixedInstance
     //% block="internal"
+    //% whenUsed fixedInstance
     export const internal: Storage = new InternalStorage();
 
 
     class ExternalStorage extends Storage {
+        
         constructor() {
             super();
         }
@@ -492,8 +507,8 @@ namespace storage {
     /**
      * External storage on the sd card.
      */
-    //% whenUsed fixedInstance
     //% block="external"
+    //% whenUsed fixedInstance
     export const external: Storage = new ExternalStorage();
 
 

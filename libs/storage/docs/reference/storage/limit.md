@@ -9,7 +9,7 @@ This is useful for log files that continuously grow over time.
 ## Example
 
 ```blocks
-storage.internal.limit("log.txt", 1024)
+storage.internal.limit("log.rtf", 1024)
 ```
 
 ## Parameters
@@ -27,4 +27,17 @@ Maximum file size in bytes.
 * The limit is specified in bytes.
 * The file is not resized exactly to the specified limit.
 * When the file size exceeds the limit, the oldest half of the file is discarded.
+* If the file does not exist or `size` is negative, nothing happens.
 * This behavior is useful for rotating log files while preserving the most recent data.
+
+## See also
+
+* [Storage](/reference/storage)
+* [File size](/reference/storage/size)
+* [Append text](/reference/storage/append)
+* [Append line](/reference/storage/append-line)
+* [Remove file](/reference/storage/remove)
+
+```package
+storage
+```

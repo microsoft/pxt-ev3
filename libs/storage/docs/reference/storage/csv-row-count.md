@@ -7,12 +7,30 @@ The first row is usually the header row and is included in the count.
 ## Example
 
 ```blocks
-let rows = storage.permanent.csvRowCount("data.csv")
+let rows = storage.internal.csvRowCount("data.csv")
 brick.printNumber(rows, 1)
 ```
 
+## Parameters
+
+### filename
+
+The CSV file name.
+
+## Notes
+
+* Returns `0` if the file is empty.
+* A trailing empty line caused by a final CRLF is ignored.
+* Calls `read()`, so on the EV3 brick a missing file is created empty.
+
 ## See also
 
-[append CSV](/reference/storage/append-csv),
-[read CSV row](/reference/storage/read-csv-row),
-[read CSV cell](/reference/storage/read-csv-cell)
+* [Storage](/reference/storage)
+* [CSV files](/reference/storage/csv-files)
+* [Append CSV](/reference/storage/append-csv)
+* [Read CSV row](/reference/storage/read-csv-row)
+* [Read CSV cell](/reference/storage/read-csv-cell)
+
+```package
+storage
+```

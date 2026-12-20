@@ -1,16 +1,16 @@
 {
     "name": "storage",
-    "description": "USB Pen-drive support and flash storage - beta",
+    "description": "File storage for temporary memory, EV3 internal storage, and SD card",
+    "public": true,
+    "icon": "/static/packages/storage/icon.png",
+    "weight": 88,
+    "searchOnly": false,
+    "dependencies": {
+        "core": "file:../core"
+    },
     "files": [
         "storage.cpp",
         "storage.ts",
         "shims.d.ts"
-    ],
-    "weight": 88,
-    "searchOnly": false,
-    "icon": "/static/packages/storage/icon.png",
-    "public": true,
-    "dependencies": {
-        "core": "file:../core"
-    }
+    ]
 }

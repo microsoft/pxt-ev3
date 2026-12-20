@@ -2,7 +2,7 @@
 
 Appends a line of text to a file.
 
-A new line (`\\r\\n`) is automatically added after the text.
+A new line (`\r\n`) is automatically added after the text.
 
 ## Example
 
@@ -31,3 +31,14 @@ The text line to append.
 * The file is automatically created if it does not exist.
 * `.rtf` files are visible in the EV3 file browser.
 * Relative paths can be used to store files inside folders.
+
+## See also
+
+* [Storage](/reference/storage)
+* [Append text](/reference/storage/append)
+* [Overwrite file](/reference/storage/overwrite)
+* [Read file](/reference/storage/read)
+
+```package
+storage
+```
