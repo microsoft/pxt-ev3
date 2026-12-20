@@ -23,3 +23,14 @@ The new file contents.
 * Existing file contents are deleted before writing.
 * The file is automatically created if it does not exist.
 * `.rtf` files are recommended for readable EV3 text files.
+
+## See also
+
+* [Storage](/reference/storage)
+* [Append text](/reference/storage/append)
+* [Append line](/reference/storage/append-line)
+* [Read file](/reference/storage/read)
+
+```package
+storage
+```

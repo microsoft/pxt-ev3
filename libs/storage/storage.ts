@@ -80,8 +80,8 @@ namespace storage {
     }
 
     /**
-     * Set for CSV file separator.
-     * It is necessary to use depending on your regional settings of the application displaying CSV. By default, a comma is used.
+     * Set the CSV file separator.
+     * Useful depending on the regional settings of the application displaying the CSV. By default, a comma is used.
      * @param sep separator character, eg: CSVSeparator.Comma
      */
     //% help=storage/set-csv-separator
@@ -199,8 +199,8 @@ namespace storage {
         /**
          * Append a row of CSV headers.
          * If you plan to store CSV in the EV3's persistent memory, the EV3 interface does not display this format.
-         * @param filename the file name to append data, eg: "data.csv"
-         * @param headers the data to append
+         * @param filename the CSV file name to append headers to, eg: "data.csv"
+         * @param headers the header names to append
          */
         //% help=storage/append-csv-headers
         //% blockId=storageAppendCSVHeaders
@@ -223,8 +223,8 @@ namespace storage {
         /**
          * Append a row of CSV data.
          * If you plan to store CSV in the EV3's persistent memory, the EV3 interface does not display this format.
-         * @param filename the file name to append data, eg: "data.csv"
-         * @param data the data to append
+         * @param filename the CSV file name to append data to, eg: "data.csv"
+         * @param data the numeric values to append
          */
         //% help=storage/append-csv
         //% blockId=storageAppendCSV
@@ -309,8 +309,8 @@ namespace storage {
         /**
          * Overwrite file with string data.
          * If you plan to save a text file to the EV3's permanent memory, then you should use the rtf format, as it is displayed and readable in the EV3 interface.
-         * @param filename the file name to append data, eg: "data.rtf"
-         * @param data the data to append
+         * @param filename the file name to overwrite, eg: "data.rtf"
+         * @param data the new file contents
          */
         //% help=storage/overwrite
         //% blockId=storageOverwrite
@@ -331,7 +331,7 @@ namespace storage {
 
         /**
          * Tests if a file exists.
-         * @param filename the file name to append data, eg: "data.rtf"
+         * @param filename the file name to check, eg: "data.rtf"
          */
         //% help=storage/exists
         //% blockId=storageExists
@@ -346,7 +346,7 @@ namespace storage {
 
         /**
          * Delete a file, or do nothing if it doesn't exist.
-         * @param filename the file name to append data, eg: "data.rtf"
+         * @param filename the file name to delete, eg: "data.rtf"
          */
         //% help=storage/remove
         //% blockId=storageRemove
@@ -360,8 +360,8 @@ namespace storage {
         }
 
         /**
-         * Return the size of the file, or -1 if it doesn't exists.
-         * @param filename the file name to append data, eg: "data.rtf"
+         * Return the size of the file in bytes, or -1 if it doesn't exist.
+         * @param filename the file name to inspect, eg: "data.rtf"
          */
         //% help=storage/size
         //% blockId=storageSize
@@ -378,7 +378,7 @@ namespace storage {
 
         /**
          * Read contents of file as a string.
-         * @param filename the file name to append data, eg: "data.rtf"
+         * @param filename the file name to read from, eg: "data.rtf"
          */
         //% help=storage/read
         //% blockId=storageRead
@@ -402,9 +402,9 @@ namespace storage {
         }
 
         /**
-         * Resizing the size of a file to stay under the limit.
-         * @param filename name of the file to drop, eg: "data.rtf"
-         * @param size maximum length
+         * Resizes a file to stay under the limit by discarding the oldest half when it exceeds the limit.
+         * @param filename the file name to limit, eg: "data.rtf"
+         * @param size maximum file size in bytes
          */
         //% help=storage/limit
         //% blockId=storageLimit

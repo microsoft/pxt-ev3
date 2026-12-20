@@ -1,6 +1,6 @@
 {
     "name": "storage",
-    "description": "USB Pen-drive support and flash storage - beta",
+    "description": "File storage for temporary memory, EV3 internal storage, and SD card",
     "files": [
         "storage.cpp",
         "storage.ts",
