@@ -43,6 +43,13 @@ enum MovePhase {
     Deceleration
 }
 
+enum MotorSide {
+    //% block="left"
+    Left,
+    //% block="right"
+    Right
+}
+
 namespace motors {
     let pwmMM: MMap
     let motorMM: MMap
@@ -707,9 +714,37 @@ namespace motors {
     //% fixedInstances decompileIndirectFixedInstances
     export class SynchedMotorPair extends MotorBase {
 
-        constructor(ports: Output) {
+        private _left: Motor;
+        private _right: Motor;
+
+        constructor(ports: Output, left?: Motor, right?: Motor) {
             super(ports, () => this.__init());
+            if (!left || !right) {
+                const pair: Output[] = [];
+                for (let i = 0; i < DAL.NUM_OUTPUTS; ++i) {
+                    const p = 1 << i;
+                    if (ports & p) pair.push(p);
+                }
+                left = left || new Motor(pair[0] || ports, true);
+                right = right || new Motor(pair[1] || pair[0] || ports, true);
+            }
+            this._left = left;
+            this._right = right;
             this.markUsed();
+        }
+
+        /**
+         * Gets the left or right motor from the motor pair.
+         * @param side the motor side to select
+         */
+        //% blockId=motorPairGetMotor
+        //% block="%motors|$side|motor"
+        //% motors.shadow="motorPairPicker"
+        //% weight=86
+        //% blockGap=8
+        //% group="Move"
+        getMotor(side: MotorSide): Motor {
+            return side == MotorSide.Left ? this._left : this._right;
         }
 
         markUsed() {
@@ -840,16 +875,16 @@ namespace motors {
     }
 
     //% whenUsed fixedInstance blockIdentity=motors.__motorPairPicker block="large motors B+C" jres=icons.dualMotorLargePortBC
-    export const largeBC = new SynchedMotorPair(Output.BC);
+    export const largeBC = new SynchedMotorPair(Output.BC, largeB, largeC);
 
     //% whenUsed fixedInstance blockIdentity=motors.__motorPairPicker block="large motors A+D" jres=icons.dualMotorLargePortAD
-    export const largeAD = new SynchedMotorPair(Output.AD);
+    export const largeAD = new SynchedMotorPair(Output.AD, largeA, largeD);
 
     //% whenUsed fixedInstance blockIdentity=motors.__motorPairPicker block="large motors A+B" jres=icons.dualMotorLargePortAB
-    export const largeAB = new SynchedMotorPair(Output.AB);
+    export const largeAB = new SynchedMotorPair(Output.AB, largeA, largeB);
 
     //% whenUsed fixedInstance blockIdentity=motors.__motorPairPicker block="large motors C+D" jres=icons.dualMotorLargePortCD
-    export const largeCD = new SynchedMotorPair(Output.CD);
+    export const largeCD = new SynchedMotorPair(Output.CD, largeC, largeD);
 
     function reset(out: Output) {
         writePWM(mkCmd(out, DAL.opOutputReset, 0))
