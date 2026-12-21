@@ -720,17 +720,8 @@ namespace motors {
         private _left: Motor;
         private _right: Motor;
 
-        constructor(ports: Output, left?: Motor, right?: Motor) {
+        constructor(ports: Output, left: Motor, right: Motor) {
             super(ports, () => this.__init());
-            if (!left || !right) {
-                const pair: Output[] = [];
-                for (let i = 0; i < DAL.NUM_OUTPUTS; ++i) {
-                    const p = 1 << i;
-                    if (ports & p) pair.push(p);
-                }
-                left = left || new Motor(pair[0] || ports, true);
-                right = right || new Motor(pair[1] || pair[0] || ports, true);
-            }
             this._left = left;
             this._right = right;
             this.markUsed();
