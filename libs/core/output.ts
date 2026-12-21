@@ -51,6 +51,7 @@ enum MotorPairSide {
 }
 
 namespace motors {
+
     let pwmMM: MMap
     let motorMM: MMap
 
@@ -156,6 +157,7 @@ namespace motors {
 
     //% fixedInstances decompileIndirectFixedInstances
     export class MotorBase extends control.Component {
+
         protected _port: Output;
         protected _portName: string;
         protected _brake: boolean;
@@ -550,7 +552,7 @@ namespace motors {
         }
 
         setRunSmoothness(accelerationPercent: number, decelerationPercent: number) {
-
+            // ToDo: implement this function. It should set the acceleration and deceleration time based on the percentage of the speed.
         }
 
         protected setOutputType(large: boolean) {
@@ -578,6 +580,7 @@ namespace motors {
 
     //% fixedInstances decompileIndirectFixedInstances
     export class Motor extends MotorBase {
+
         private _large: boolean;
 
         constructor(port: Output, large: boolean) {
@@ -741,7 +744,7 @@ namespace motors {
         //% block="%motors|$side|motor"
         //% motors.shadow="motorPairPicker"
         //% weight=86
-        //% blockGap=8
+        //% blockGap=12
         //% group="Move"
         getMotor(side: MotorPairSide): Motor {
             return side == MotorPairSide.Left ? this._left : this._right;
