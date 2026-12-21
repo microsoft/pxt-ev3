@@ -737,6 +737,7 @@ namespace motors {
         //% weight=86
         //% blockGap=12
         //% group="Move"
+        //% help=motors/synced/get-motor
         getMotor(side: MotorPairSide): Motor {
             return side == MotorPairSide.Left ? this._left : this._right;
         }
