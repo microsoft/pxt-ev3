@@ -43,7 +43,7 @@ enum MovePhase {
     Deceleration
 }
 
-enum MotorSide {
+enum MotorPairSide {
     //% block="left"
     Left,
     //% block="right"
@@ -743,8 +743,8 @@ namespace motors {
         //% weight=86
         //% blockGap=8
         //% group="Move"
-        getMotor(side: MotorSide): Motor {
-            return side == MotorSide.Left ? this._left : this._right;
+        getMotor(side: MotorPairSide): Motor {
+            return side == MotorPairSide.Left ? this._left : this._right;
         }
 
         markUsed() {
