@@ -193,3 +193,12 @@
 .ui.input input:focus  {
     border-color: var(--pxt-focus-border) !important;
 }
+
+/* Teaching bubble */
+.teaching-bubble-container {
+    --teaching-bubble-background: var(--pxt-tertiary-background);
+    --teaching-bubble-foreground: var(--pxt-primary-foreground);
+}
+.teaching-bubble-navigation .teaching-bubble-steps {
+    color: var(--pxt-secondary-background);
+}
