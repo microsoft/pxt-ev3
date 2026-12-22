@@ -1,0 +1,61 @@
+name: Sync Localization Sources
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'docs/**'
+      - 'libs/**'
+      - 'editor/**'
+      - 'fieldeditors/**'
+      - 'theme/**'
+      - 'pxtarget.json'
+      - 'targetconfig.json'
+  workflow_dispatch:
+
+jobs:
+  export-sources:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout pxt-ev3
+        uses: actions/checkout@v4
+
+      - name: Checkout brickcode-ev3-localization
+        uses: actions/checkout@v4
+        with:
+          repository: pxt-ev3-community/brickcode-ev3-localization
+          token: ${{ secrets.DISPATCH_PAT }}
+          path: localization
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install PXT globally
+        run: npm install -g pxt
+
+      - name: Install project dependencies
+        run: npm install --ignore-scripts
+
+      - name: Build target strings
+        run: pxt buildtarget
+
+      - name: Export English sources to brickcode-ev3-localization
+        run: node localization/loc-tools.js export
+
+      - name: Commit and push updated English sources
+        working-directory: localization
+        run: |
+          if [ -z "$(git status --porcelain translations/en)" ]; then
+            echo "No localization source changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add translations/en
+          git commit -m "chore(i18n): sync English sources from pxt-ev3@${GITHUB_SHA::7}"
+          git push origin main

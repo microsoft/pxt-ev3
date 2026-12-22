@@ -18,6 +18,86 @@ fi
 $PXT staticpkg --locs-src translations --route "$URL/"
 OUTDIR=built/packaged$URL
 
+# Copy translated Markdown docs/tutorials into $OUTDIR/docs/_locales/<lang>/
+if [ -d translations ]; then
+    node -e '
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const outdir = process.argv[1];
+const docsOut = path.join(outdir, "docs");
+const transRoot = "translations";
+
+let augmentDocs = null;
+const pxtlibPath = path.join("node_modules", "pxt-core", "built", "pxtlib.js");
+if (fs.existsSync(pxtlibPath)) {
+    try {
+        vm.runInThisContext(fs.readFileSync(pxtlibPath, "utf8"));
+        if (typeof pxt !== "undefined" && pxt.docs && typeof pxt.docs.augmentDocs === "function") {
+            augmentDocs = pxt.docs.augmentDocs;
+        }
+    } catch (e) {
+        console.warn("Could not load pxtlib augmentDocs:", e.message);
+    }
+}
+
+function walkMd(dir, relBase, out) {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const fullPath = path.join(dir, entry.name);
+        const relPath = relBase ? relBase + "/" + entry.name : entry.name;
+        if (entry.isDirectory()) {
+            walkMd(fullPath, relPath, out);
+        } else if (entry.name.endsWith(".md")) {
+            out.push({ relPath, fullPath });
+        }
+    }
+}
+
+for (const lang of fs.readdirSync(transRoot)) {
+    if (lang === "en") continue;
+    const ev3Dir = path.join(transRoot, lang, "ev3");
+    if (!fs.existsSync(ev3Dir) || !fs.statSync(ev3Dir).isDirectory()) continue;
+
+    const mdEntries = [];
+    walkMd(path.join(ev3Dir, "docs"), "", mdEntries);
+
+    const libsDir = path.join(ev3Dir, "libs");
+    if (fs.existsSync(libsDir)) {
+        for (const pkg of fs.readdirSync(libsDir)) {
+            walkMd(path.join(libsDir, pkg, "docs"), "", mdEntries);
+        }
+    }
+
+    let copied = 0;
+    for (const item of mdEntries) {
+        let md = fs.readFileSync(item.fullPath, "utf8");
+        if (!md.trim()) continue;
+
+        if (augmentDocs && /^\s*#+\s*@extends/m.test(md)) {
+            const basePath = path.join(docsOut, item.relPath);
+            if (fs.existsSync(basePath)) {
+                try {
+                    const baseMd = fs.readFileSync(basePath, "utf8");
+                    md = augmentDocs(baseMd, md);
+                } catch (e) {
+                    console.warn("augmentDocs failed for " + lang + "/" + item.relPath + ": " + e.message);
+                }
+            }
+        }
+
+        md = md.replace(/\"\/static\//g, "\"/docs/static/");
+        const dstPath = path.join(docsOut, "_locales", lang, item.relPath);
+        fs.mkdirSync(path.dirname(dstPath), { recursive: true });
+        fs.writeFileSync(dstPath, md, "utf8");
+        copied++;
+    }
+    console.log("Copied " + copied + " localized .md files for " + lang);
+}
+' "$OUTDIR"
+fi
+
 # Copy static document files to both /docs/static and /static so both relative and /docs/-prefixed paths work
 mkdir -p $OUTDIR/docs/static $OUTDIR/static
 if [ -d node_modules/pxt-core/common-docs/static ]; then
