@@ -21,7 +21,9 @@ The returned object is the exact same `Motor` instance as the individual motor (
 
 ## ~hint
 
-Calling [setInverted](/reference/motors/motor/set-inverted) on the motor pair itself affects only the pair's operations (`tank`, `steer`, `run`, `ramp`), not the individual motor returned by **motor**.
+Each motor pair and each individual motor stores its own independent set of settings: [setBrake](/reference/motors/motor/set-brake), [setBrakeSettleTime](/reference/motors/motor/set-brake-settle-time), [setInverted](/reference/motors/motor/set-inverted), [setRegulated](/reference/motors/motor/set-regulated), [setRunPhase](/reference/motors/motor/set-run-phase), and `setPauseOnRun`.
+
+Changing these settings on the motor pair affects only the pair's own operations (`tank`, `steer`, `run`, `ramp`, `stop`), not the individual motor returned by **motor** — and vice versa. Hardware state (encoder counters and commands sent to the port) is shared because it refers to the same physical motor.
 
 ## ~
 
