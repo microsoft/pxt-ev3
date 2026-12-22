@@ -7,6 +7,7 @@ on:
     paths:
       - 'docs/**'
       - 'libs/**'
+      - 'sim/**'
       - 'editor/**'
       - 'fieldeditors/**'
       - 'theme/**'
