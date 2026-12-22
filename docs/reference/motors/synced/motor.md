@@ -1,12 +1,12 @@
-# get motor
+# motor
 
 Get the left or right single motor from a synchronized motor pair.
 
 ```sig
-motors.largeBC.getMotor(MotorPairSide.Left)
+motors.largeBC.motor(MotorPairSide.Left)
 ```
 
-Use **get motor** when you work with a motor pair (or a variable holding one) and need to access just one of its motors — for example, to read the encoder angle or speed, clear its counter, run it independently, or configure its properties.
+Use **motor** when you work with a motor pair (or a variable holding one) and need to access just one of its motors — for example, to read the encoder angle or speed, clear its counter, run it independently, or configure its properties.
 
 Each built-in motor pair maps its **left** and **right** sides to the following individual motors:
 
@@ -17,11 +17,11 @@ Each built-in motor pair maps its **left** and **right** sides to the following 
 | `motors.largeAB` | `motors.largeA` | `motors.largeB` |
 | `motors.largeCD` | `motors.largeC` | `motors.largeD` |
 
-The returned object is the exact same `Motor` instance as the individual motor (for example, `motors.largeBC.getMotor(MotorPairSide.Left)` is `motors.largeB`), so settings such as [brake](/reference/motors/motor/set-brake), [inverted](/reference/motors/motor/set-inverted), and [regulated](/reference/motors/motor/set-regulated) are shared between them.
+The returned object is the exact same `Motor` instance as the individual motor (for example, `motors.largeBC.motor(MotorPairSide.Left)` is `motors.largeB`), so settings such as [brake](/reference/motors/motor/set-brake), [inverted](/reference/motors/motor/set-inverted), and [regulated](/reference/motors/motor/set-regulated) are shared between them.
 
 ## ~hint
 
-Calling [setInverted](/reference/motors/motor/set-inverted) on the motor pair itself affects only the pair's operations (`tank`, `steer`, `run`, `ramp`), not the individual motor returned by **get motor**.
+Calling [setInverted](/reference/motors/motor/set-inverted) on the motor pair itself affects only the pair's operations (`tank`, `steer`, `run`, `ramp`), not the individual motor returned by **motor**.
 
 ## ~
 
@@ -44,7 +44,7 @@ let chassisMotors = motors.largeBC
 chassisMotors.reset()
 chassisMotors.tank(50, 50, 2, MoveUnit.Seconds)
 chassisMotors.stop()
-let leftAngle = chassisMotors.getMotor(MotorPairSide.Left).angle()
+let leftAngle = chassisMotors.motor(MotorPairSide.Left).angle()
 brick.showValue("left angle", leftAngle, 1)
 ```
 
@@ -54,10 +54,10 @@ Clear the right motor's encoder counter using `chassisMotors`, drive forward, an
 
 ```blocks
 let chassisMotors = motors.largeBC
-chassisMotors.getMotor(MotorPairSide.Right).clearCounts()
+chassisMotors.motor(MotorPairSide.Right).clearCounts()
 chassisMotors.tank(40, 40)
 forever(function () {
-    brick.showValue("right angle", chassisMotors.getMotor(MotorPairSide.Right).angle(), 1)
+    brick.showValue("right angle", chassisMotors.motor(MotorPairSide.Right).angle(), 1)
     pause(100)
 })
 ```

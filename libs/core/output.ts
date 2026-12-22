@@ -731,14 +731,14 @@ namespace motors {
          * Gets the left or right motor from the motor pair.
          * @param side the motor side to select
          */
-        //% blockId=motorPairGetMotor
+        //% blockId=motorPairMotor
         //% block="%motors|$side|motor"
         //% motors.shadow="motorPairPicker"
         //% weight=86
         //% blockGap=24
         //% group="Move"
-        //% help=motors/synced/get-motor
-        getMotor(side: MotorPairSide): Motor {
+        //% help=motors/synced/motor
+        motor(side: MotorPairSide): Motor {
             return side == MotorPairSide.Left ? this._left : this._right;
         }
 
