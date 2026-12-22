@@ -277,6 +277,9 @@
         "timeMachineDiffInterval": 600000,
         "timeMachineSnapshotInterval": 1800000,
         "shareHomepageContent": true,
+        "tours": {
+            "editor": "/tours/editor-tour"
+        },
         "pxtJsonOptions": [
             {   
                 "property": "uploadProjectFolder",
