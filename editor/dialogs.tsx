@@ -330,7 +330,7 @@ export async function showUsbPairingDialogAsync(): Promise<boolean> {
                     <strong>'WebHID'</strong>
                 )}
                 <br />
-                {lf("This is the fastest download method with speeds around 130–230 KB/s.")}
+                {lf("This is the fastest download method with high transfer speed.")}
             </p>
 
             <div className="ui two column grid stackable" style={{ alignItems: "center" }}>
@@ -437,7 +437,7 @@ async function showBluetoothPairingDialogAsync(): Promise<boolean> {
                     <strong>'Web Serial'</strong>
                 )}
                 <br />
-                {lf("Download speed is around 30–40 KB/s, which is slower than 'USB WebHID'.")}
+                {lf("Download speed is slower than 'USB WebHID'.")}
             </p>
 
             <div style={{ marginBottom: "0.9rem", display: "flex", alignItems: "flex-start" }}>
