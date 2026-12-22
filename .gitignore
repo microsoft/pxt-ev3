@@ -17,6 +17,7 @@ clients/**/bin/**
 clients/**/obj/**
 clients/electron/projects
 libs/**/_locales/**
+sim/public/locales/
 package-lock.json
 
 videos/**
