@@ -43,7 +43,15 @@ enum MovePhase {
     Deceleration
 }
 
+enum MotorPairSide {
+    //% block="left"
+    Left,
+    //% block="right"
+    Right
+}
+
 namespace motors {
+
     let pwmMM: MMap
     let motorMM: MMap
 
@@ -149,6 +157,7 @@ namespace motors {
 
     //% fixedInstances decompileIndirectFixedInstances
     export class MotorBase extends control.Component {
+
         protected _port: Output;
         protected _portName: string;
         protected _brake: boolean;
@@ -543,7 +552,7 @@ namespace motors {
         }
 
         setRunSmoothness(accelerationPercent: number, decelerationPercent: number) {
-
+            // ToDo: implement this function. It should set the acceleration and deceleration time based on the percentage of the speed.
         }
 
         protected setOutputType(large: boolean) {
@@ -571,6 +580,7 @@ namespace motors {
 
     //% fixedInstances decompileIndirectFixedInstances
     export class Motor extends MotorBase {
+
         private _large: boolean;
 
         constructor(port: Output, large: boolean) {
@@ -707,9 +717,29 @@ namespace motors {
     //% fixedInstances decompileIndirectFixedInstances
     export class SynchedMotorPair extends MotorBase {
 
-        constructor(ports: Output) {
+        private _left: Motor;
+        private _right: Motor;
+
+        constructor(ports: Output, left: Motor, right: Motor) {
             super(ports, () => this.__init());
+            this._left = left;
+            this._right = right;
             this.markUsed();
+        }
+
+        /**
+         * Gets the left or right motor from the motor pair.
+         * @param side the motor side to select
+         */
+        //% blockId=motorPairMotor
+        //% block="%motors|$side|motor"
+        //% motors.shadow="motorPairPicker"
+        //% weight=86
+        //% blockGap=24
+        //% group="Move"
+        //% help=motors/synced/motor
+        motor(side: MotorPairSide): Motor {
+            return side == MotorPairSide.Left ? this._left : this._right;
         }
 
         markUsed() {
@@ -840,16 +870,16 @@ namespace motors {
     }
 
     //% whenUsed fixedInstance blockIdentity=motors.__motorPairPicker block="large motors B+C" jres=icons.dualMotorLargePortBC
-    export const largeBC = new SynchedMotorPair(Output.BC);
+    export const largeBC = new SynchedMotorPair(Output.BC, largeB, largeC);
 
     //% whenUsed fixedInstance blockIdentity=motors.__motorPairPicker block="large motors A+D" jres=icons.dualMotorLargePortAD
-    export const largeAD = new SynchedMotorPair(Output.AD);
+    export const largeAD = new SynchedMotorPair(Output.AD, largeA, largeD);
 
     //% whenUsed fixedInstance blockIdentity=motors.__motorPairPicker block="large motors A+B" jres=icons.dualMotorLargePortAB
-    export const largeAB = new SynchedMotorPair(Output.AB);
+    export const largeAB = new SynchedMotorPair(Output.AB, largeA, largeB);
 
     //% whenUsed fixedInstance blockIdentity=motors.__motorPairPicker block="large motors C+D" jres=icons.dualMotorLargePortCD
-    export const largeCD = new SynchedMotorPair(Output.CD);
+    export const largeCD = new SynchedMotorPair(Output.CD, largeC, largeD);
 
     function reset(out: Output) {
         writePWM(mkCmd(out, DAL.opOutputReset, 0))

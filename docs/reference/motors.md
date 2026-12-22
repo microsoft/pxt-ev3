@@ -6,6 +6,7 @@
 motors.largeA.run(50)
 motors.largeAB.tank(50, 50)
 motors.largeAB.steer(0, 50)
+motors.largeBC.motor(MotorPairSide.Left)
 motors.largeA.pauseUntilReady()
 motors.largeA.setBrake(false)
 motors.largeA.setInverted(true)

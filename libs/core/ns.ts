@@ -87,6 +87,7 @@ namespace motors {
     //% shim=TD_ID
     //% decompilerShadowAlias="allMotorsPicker"
     //% weight=88
+    //% blockGap=8
     //% group="Move"
     //% motor.fieldEditor="motors"
     //% motor.fieldOptions.decompileLiterals=true
@@ -102,6 +103,7 @@ namespace motors {
     //% block="%motors"
     //% shim=TD_ID
     //% weight=87
+    //% blockGap=24
     //% group="Move"
     //% motors.fieldEditor="motors"
     //% motors.fieldOptions.decompileLiterals=true
