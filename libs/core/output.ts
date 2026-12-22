@@ -735,7 +735,7 @@ namespace motors {
         //% block="%motors|$side|motor"
         //% motors.shadow="motorPairPicker"
         //% weight=86
-        //% blockGap=12
+        //% blockGap=24
         //% group="Move"
         //% help=motors/synced/get-motor
         getMotor(side: MotorPairSide): Motor {
