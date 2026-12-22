@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: pxt-ev3-community/brickcode-ev3-localization
-          token: ${{ secrets.DISPATCH_PAT }}
+          token: ${{ secrets.LOCALIZATION_SYNC_TOKEN }}
           path: localization
           ref: main
 
