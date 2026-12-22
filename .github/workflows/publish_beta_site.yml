@@ -28,11 +28,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Checkout translations
+      - name: Checkout localization
         uses: actions/checkout@v4
         with:
-          repository: pxt-ev3-community/pxt-ev3-translations
-          path: translations
+          repository: pxt-ev3-community/brickcode-ev3-localization
+          path: localization
 
       - name: Get GitHub Pages path
         id: pages
@@ -42,6 +42,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: Prepare translations
+        run: |
+          node localization/loc-tools.js fetch-core
+          mv localization/translations translations
       
       - name: Resolve and validate target version
         shell: bash

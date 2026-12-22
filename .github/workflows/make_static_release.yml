@@ -23,16 +23,21 @@ jobs:
           CLEAN_VERSION=$(git describe | sed 's/^v//')
           sed -i "s/\"version\": \".*\"/\"version\": \"$CLEAN_VERSION\"/" package.json
 
-      - name: Checkout translations
+      - name: Checkout localization
         uses: actions/checkout@v4
         with:
-          repository: pxt-ev3-community/pxt-ev3-translations
-          path: translations
+          repository: pxt-ev3-community/brickcode-ev3-localization
+          path: localization
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: Prepare translations
+        run: |
+          node localization/loc-tools.js fetch-core
+          mv localization/translations translations
 
       - name: Install PXT globally
         run: npm install -g pxt
