@@ -19,7 +19,7 @@ If you found a bug, please try if it hasn't been fixed yet! Go to https://makeco
 * You will need to install the latest EV3 firmware on your brick. Instructions on how to do that are located here: https://makecode.mindstorms.com/troubleshoot.
 * You will need a computer with a USB port to connect to the EV3 in order to download your programs.
 * You will need internet access and a browser on your computer to get to https://makecode.mindstorms.com.
-* You can [install the app](/offline-app) to use the editor offline.
+* You can also [use the editor offline](/offline) when an internet connection is unavailable.
 
 ### I know LabView, how is MakeCode different?
 
@@ -44,7 +44,7 @@ select your program and click the center button to run it again.
 
 ### Does it work without internet?
 
-No, the editor is cached in your browser cache. However, you can also download the [offline app](/offline-app) in case you need to install it on a computer.
+No, the editor is cached in your browser cache. See the [offline guide](/offline) for details on using MakeCode without internet access.
 
 ### How do I figure out what a block does?
 
