@@ -25,3 +25,7 @@ sensors.nxtTouch1.onEvent(ButtonEvent.Pressed, function () {
 ## See also
 
 [pause until](/reference/sensors/nxt-touch-sensor/pause-until)
+
+```package
+nxt-touch-sensor
+```

@@ -26,3 +26,7 @@ forever(function () {
 ## See also
 
 [was pressed](/reference/sensors/nxt-touch-sensor/was-pressed), [on event](/reference/sensors/nxt-touch-sensor/on-event)
+
+```package
+nxt-touch-sensor
+```

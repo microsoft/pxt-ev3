@@ -34,3 +34,7 @@ forever(function () {
 [set dBA range](/reference/sensors/nxt-sound-sensor/set-dba-range),
 [sound level](/reference/sensors/nxt-sound-sensor/sound-level),
 [sound level (raw)](/reference/sensors/nxt-sound-sensor/sound-level-raw)
+
+```package
+nxt-sound-sensor
+```

@@ -33,3 +33,7 @@ forever(function () {
 
 [light](/reference/sensors/nxt-light-sensor/light),
 [set reflected range](/reference/sensors/nxt-light-sensor/set-reflected-range)
+
+```package
+nxt-light-sensor
+```

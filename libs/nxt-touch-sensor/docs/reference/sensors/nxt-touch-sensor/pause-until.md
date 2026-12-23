@@ -22,3 +22,7 @@ brick.setStatusLight(StatusLight.Green)
 ## See also
 
 [on event](/reference/sensors/nxt-touch-sensor/on-event)
+
+```package
+nxt-touch-sensor
+```
