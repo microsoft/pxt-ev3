@@ -7,32 +7,18 @@ Here are some fun programs for your @boardname@!
 ```codecard
 [
 {
-  "name": "Sound Of Color",
-  "description": "Play different sounds based on the color",
-  "url":"/maker/sound-of-color",
-  "cardType": "example",
-  "imageUrl": "/static/maker/sound-of-color.png"
-},
-{
   "name": "Security Gadget",
   "description": "Raise the alarm when your brick is lifted!",
   "url":"/maker/security-gadget",
   "cardType": "example",
-  "imageUrl": "/static/maker/security-gadget.png"
-},
-{
-  "name": "Movement Detector",
-  "description": "Raise the alarm when an movement sneaks in",
-  "url":"/maker/movement-detector",
-  "cardType": "example",
-  "imageUrl": "/static/maker/movement-detector.png"
+  "imageUrl": "/static/lessons/maker/make-a-security-gadget/security-gadget.png"
 },
 {
   "name": "Puppet",
   "description": "Build an automated puppet",
   "url":"/maker/puppet",
   "cardType": "example",
-  "imageUrl": "/static/maker/puppet.png"
+  "imageUrl": "/static/lessons/maker/make-a-puppet/puppet.png"
 }
 ]
 ```
@@ -227,5 +213,17 @@ Here are some fun programs for your @boardname@!
   "description": "Use a motor to measure angle and distance",
   "url": "/examples/distance-measurer",
   "cardType": "example"
+}, {
+  "name": "Movement Detector",
+  "description": "Raise the alarm when a movement sneaks in",
+  "url": "/examples/movement-detector",
+  "cardType": "example",
+  "imageUrl": "/static/lessons/movement-detector/movement-detector.png"
+}, {
+  "name": "Sound Of Color",
+  "description": "Play different sounds based on the color",
+  "url": "/examples/sound-of-color",
+  "cardType": "example",
+  "imageUrl": "/static/lessons/sound-of-color/sound-of-color.png"
 }]
 ```

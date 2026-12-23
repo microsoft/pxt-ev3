@@ -61,5 +61,6 @@
   * [Roaming Vehicles](/coding-activities/roaming-vehicles)
   * [Autonomous Intersection](/coding-activities/autonomous-intersection)
 * [Maker](/maker)
-  * [Make A Sound Machine](/maker/sound-machine)
-  * [Make A Security Gadget](/maker/security-gadget)
+  * [Make a Sound Machine](/maker/sound-machine)
+  * [Make a Puppet](/maker/puppet)
+  * [Make a Security Gadget](/maker/security-gadget)

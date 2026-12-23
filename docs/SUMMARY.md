@@ -51,6 +51,7 @@
 
 * [Maker](/maker)
     * [Make a Sound Machine](/maker/sound-machine)
+    * [Make a Puppet](/maker/puppet)
     * [Make a Security Gadget](/maker/security-gadget)
 
 * [FLL / City Shaper](/tutorials/city-shaper)

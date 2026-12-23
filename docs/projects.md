@@ -60,7 +60,7 @@
     {
         "name": "Maker",
         "url": "/maker",
-        "imageUrl": "/static/lessons/make-a-sound-machine.png"
+        "imageUrl": "/static/lessons/maker/make-a-sound-machine/lego-maker-sound-machine-1.jpg"
     }
 ]
 ```

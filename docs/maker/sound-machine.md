@@ -2,15 +2,17 @@
 
 Make a Sound Machine that can play a rhythm, music or just noise!
 
-![Maker – Make a Sound Machine Main Image](/static/lessons/make-a-sound-machine/lego-maker-sound-machine-1.jpg)
+**Duration:** 45–90 min. · **Level:** Beginner · **Grades:** 6–8 (ages 11–14)
 
-## Connect 
+![Maker – Make a Sound Machine Main Image](/static/lessons/maker/make-a-sound-machine/lego-maker-sound-machine-1.jpg)
 
-Music is made up of a combination of sounds, notes and rhythm. A rhythm is a regular movement or repeated pattern of movements that can be used in many different ways. In mechanical machines, a rhythm can help keep a machine running smoothly. It can also be used to generate different sounds in music. 
+## Connect
 
-![Sound Machine 3 Stock Footage Images](/static/lessons/make-a-sound-machine/three-stock.jpg)
+Music is made up of a combination of sounds, notes and rhythm. A rhythm is a regular movement or repeated pattern of movements that can be used in many different ways. In mechanical machines, a rhythm can help keep a machine running smoothly. It can also be used to generate different sounds in music.
 
-Look at the photos and think about:
+![Sound Machine 3 Stock Footage Images](/static/lessons/maker/make-a-sound-machine/three-stock.jpg)
+
+**Look at the photos and think about:**
 
 * What do you see?
 * Can you see any new design opportunities?
@@ -19,7 +21,7 @@ Look at the photos and think about:
 
 ### Things You’ll Need
 
-* [@boardname@ Core Set](https://education.lego.com/enus/products/legomindstormseducationev3coreset/5003400)
+* [@boardname@ Core Set](https://education.lego.com/en-us/products/legomindstormseducationev3coreset/5003400)
 
 Additional materials to add to your Sound Machine:
 
@@ -42,7 +44,7 @@ This activity uses motor rotations and sensor inputs. You may want to try the [U
 Follow the steps of the _Maker Design Process_ for this lesson:
 
 * Define the Problem
-* Brainstorming
+* Brainstorm
 * Define the Design Criteria
 * Go Make
 * Review and Revise Your Solution
@@ -88,6 +90,7 @@ It is time to start making!
 ### Communicate Your Solution
 
 Now that you have finished you can:
+
 * Make a sketch or take a photo or video of your model.
 * Label the three most important parts and explain how they work.
 * Share your work with others.
@@ -98,7 +101,7 @@ Now that you have finished you can:
 
 This example program combined with the small model will make a beat and rhythm on any surface when the program is run.
 
-![Sound Machine Tinkering Example](/static/lessons/make-a-sound-machine/lego-maker-sound-machine.jpg)
+![Sound Machine Tinkering Example](/static/lessons/maker/make-a-sound-machine/lego-maker-sound-machine.jpg)
 
 #### Programming
 
@@ -120,44 +123,38 @@ forever(function () {
 })
 ```
 
-Click **Download** and follow the instructions to get your code onto your EV3 Brick. Press the ``center`` button on the EV3 Brick to run the program.
+Click **Download** and follow the instructions to get your code onto your EV3 Brick. Press the `center` button on the EV3 Brick to run the program.
 
 ### Color Sensor Sounds - Sample Solution
 
 You can also tinker with the use of sensors.
 
-![Sound Machine Color Sensor](/static/lessons/make-a-sound-machine/lego-maker-sound-machine-color-sensor.jpg)
+![Sound Machine Color Sensor](/static/lessons/maker/make-a-sound-machine/lego-maker-sound-machine-color-sensor.jpg)
 
 #### Programming
 
 1. Drag an ``||logic:if else||`` Logic block and place it inside the ``||loops:forever||`` loop.
-2. Drag a ``||sensors:pause color sensor||`` block and place it inside the ``||logic:if true then||`` block.
-3. Change the color to ``blue``.
-4. Drag a ``||music:play tone||`` block and place under the sensor block.
-5. Change the tone to ``Middle G`` (392 Hz).
-6. Drag a ``||sensors:pause color sensor||`` block and place it inside the ``||logic:else||`` block.
-7. Change the color to ``red``.
-8. Drag a ``||music:play tone||`` block and place under the new sensor block.
-9. Change the tone to ``High C`` (523 Hz).
-10. Press the **(+)**.
-11. Drag a ``||sensors:pause color sensor||`` block and place it inside the ``||logic:else if||`` block.
-12. Change the color to ``green``.
-13. Drag a ``||music:play tone||`` block and place under the new sensor block.
-14. Change the tone to ``High D`` (587 Hz).
+2. Add a comparison checking if ``||sensors:color sensor 3 color||`` equals ``blue``.
+3. Drag a ``||music:play tone||`` block inside the ``||logic:if||`` branch and set the tone to ``Middle G`` (`392` Hz) for `1` beat.
+4. Press **(+)** on ``||logic:if else||`` to add an ``||logic:else if||`` branch checking if ``||sensors:color sensor 3 color||`` equals ``red``.
+5. Inside it, play ``High C`` (`523` Hz) for `1/2` beat.
+6. Press **(+)** again to add another ``||logic:else if||`` branch checking if ``||sensors:color sensor 3 color||`` equals ``green``.
+7. Inside it, play ``High D`` (`587` Hz) for `1/2` beat.
 
 ```blocks
 forever(function () {
-    if (true) {
-        sensors.color3.pauseUntilColorDetected(ColorSensorColor.Blue)
+    if (sensors.color3.color() == ColorSensorColor.Blue) {
         music.playTone(392, music.beat(BeatFraction.Whole))
-    } else if (false) {
-        sensors.color3.pauseUntilColorDetected(ColorSensorColor.Red)
+    } else if (sensors.color3.color() == ColorSensorColor.Red) {
         music.playTone(523, music.beat(BeatFraction.Half))
-    } else {
-        sensors.color3.pauseUntilColorDetected(ColorSensorColor.Green)
+    } else if (sensors.color3.color() == ColorSensorColor.Green) {
         music.playTone(587, music.beat(BeatFraction.Half))
     }
 })
 ```
 
-Click **Download** and follow the instructions to get your code onto your EV3 Brick. Press the ``center`` button on the EV3 Brick to run the program.
+Click **Download** and follow the instructions to get your code onto your EV3 Brick. Press the `center` button on the EV3 Brick to run the program.
+
+## Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 Maker lesson [Make a Sound Machine](https://education.lego.com/en-us/lessons/maker-middleschool/make-a-sound-machine/).
