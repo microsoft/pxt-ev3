@@ -53,8 +53,8 @@
         "imageUrl": "/static/lessons/make-it-move-without-wheels.png"
     },
     {
-        "name": "Coding",
-        "url": "/coding",
+        "name": "Coding Activities",
+        "url": "/coding-activities",
         "imageUrl": "/static/lessons/autonomous-parking.png"
     },
     {
@@ -77,6 +77,6 @@
 [Gyro Tutorials](/tutorials/gyro),
 [Infrared Sensor Tutorials](/tutorials/infrared-sensor),
 [Design Engineering](/design-engineering),
-[Coding](/coding),
+[Coding Activities](/coding-activities),
 [Maker](/maker)
 

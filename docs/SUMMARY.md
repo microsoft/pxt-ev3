@@ -33,10 +33,11 @@
     * [Object Near?](/tutorials/object-near)
     * [Security Alert](/tutorials/security-alert)
 
-* [Coding](/coding)
-    * [Autonomous Parking](/coding/autonomous-parking)
-    * [Object Detection](/coding/object-detection)
-    * [Line Detection](/coding/line-detection)
+* [Coding Activities](/coding-activities)
+    * [Autonomous Parking](/coding-activities/autonomous-parking)
+    * [Reversing Safely](/coding-activities/reversing-safely)
+    * [Object Detection](/coding-activities/object-detection)
+    * [Line Detection](/coding-activities/line-detection)
         
 * [Design Engineering](/design-engineering)
     * [Make It Move Without Wheels](/design-engineering/make-it-move)
