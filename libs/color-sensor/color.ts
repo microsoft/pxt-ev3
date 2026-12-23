@@ -224,7 +224,7 @@ namespace sensors {
          * Get the current raw rgb values as an array from the color sensor.
          * @param sensor the color sensor to query the request
          */
-        //% help=sensors/color-sensor/rgbraw
+        //% help=sensors/color-sensor/rgb-raw
         //% blockId=colorRgbRaw block="**color sensor** %this| RGB raw"
         //% parts="colorsensor"
         //% blockNamespace=sensors
