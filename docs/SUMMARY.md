@@ -74,7 +74,6 @@
         * [was pressed](/reference/brick/button/was-pressed)
         * [pause until](/reference/brick/button/pause-until)
         * [set light](/reference/brick/set-status-light)
-        * [status light](/reference/brick/status-light)
         * [battery level](/reference/brick/battery-level)
         * [battery info](/reference/brick/battery-property)
         * [exit program](/reference/brick/exit-program)
