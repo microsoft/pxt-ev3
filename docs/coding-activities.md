@@ -4,24 +4,11 @@
 ## Projects
 
 ```codecard
-[
-{
+[{
   "name": "Autonomous Parking",
   "description": "Design cars that can park themselves safely without driver intervention.",
   "url":"/coding-activities/autonomous-parking",
   "imageUrl": "/static/lessons/autonomous-parking.png",
-  "cardType": "side"
-}, {
-  "name": "Object Detection",
-  "description": "Design ways to avoid accidents between vehicles and objects in the road.",
-  "url":"/coding-activities/object-detection",
-  "imageUrl": "/static/lessons/object-detection.jpg",
-  "cardType": "side"
-}, {
-  "name": "Line Detection",
-  "description": "Design ways to improve driving safety by helping to prevent drivers from falling asleep and causing an accident.",
-  "url":"/coding-activities/line-detection",
-  "imageUrl": "/static/lessons/line-detection.jpg",
   "cardType": "side"
 }, {
   "name": "Reversing Safely",
@@ -34,6 +21,18 @@
   "description": "Design car features that will improve nighttime driving safety.",
   "url":"/coding-activities/automatic-headlights",
   "imageUrl": "/static/coding/automatic-headlights/headlights-blinding.jpg",
+  "cardType": "side"
+}, {
+  "name": "Line Detection",
+  "description": "Design ways to improve driving safety by helping to prevent drivers from falling asleep and causing an accident.",
+  "url":"/coding-activities/line-detection",
+  "imageUrl": "/static/lessons/line-detection.jpg",
+  "cardType": "side"
+}, {
+  "name": "Object Detection",
+  "description": "Design ways to avoid accidents between vehicles and objects in the road.",
+  "url":"/coding-activities/object-detection",
+  "imageUrl": "/static/lessons/object-detection.jpg",
   "cardType": "side"
 }]
 ```

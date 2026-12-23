@@ -37,8 +37,8 @@
     * [Autonomous Parking](/coding-activities/autonomous-parking)
     * [Reversing Safely](/coding-activities/reversing-safely)
     * [Automatic Headlights](/coding-activities/automatic-headlights)
-    * [Object Detection](/coding-activities/object-detection)
     * [Line Detection](/coding-activities/line-detection)
+    * [Object Detection](/coding-activities/object-detection)
         
 * [Design Engineering](/design-engineering)
     * [Make It Move Without Wheels](/design-engineering/make-it-move)
