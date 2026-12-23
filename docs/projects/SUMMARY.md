@@ -53,6 +53,7 @@
 * [Coding Activities](/coding-activities)
   * [Autonomous Parking](/coding-activities/autonomous-parking)
   * [Reversing Safely](/coding-activities/reversing-safely)
+  * [Automatic Headlights](/coding-activities/automatic-headlights)
   * [Object Detection](/coding-activities/object-detection)
   * [Line Detection](/coding-activities/line-detection)
 * [Maker Activities](/maker-activities)

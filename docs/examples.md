@@ -90,6 +90,12 @@ Here are some fun programs for your @boardname@!
 
 ```codecard
 [{
+  "name": "Automatic Headlights",
+  "description": "Design car features that will improve nighttime driving safety",
+  "url":"/coding-activities/automatic-headlights",
+  "imageUrl": "/static/coding/automatic-headlights/headlights-blinding.jpg",
+  "cardType": "side"
+}, {
   "name": "Light the way 1",
   "description": "Activity 1",
   "url":"/coding-activities/light-the-way-1",

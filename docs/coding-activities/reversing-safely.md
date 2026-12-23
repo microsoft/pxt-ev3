@@ -2,9 +2,11 @@
 
 Design features for a car that will improve safety as it reverses.
 
-![Car gearshift in reverse](/static/coding/reversing-safely/gear-reverse-car.jpg)
+[![Car gearshift in reverse — click to watch Connect video](/static/coding/reversing-safely/gear-reverse-car.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=25617f1f4975ab6f4d0113bd495a23d1&source=embed&photo%5fid=19282070)
 
 ## Connect
+
+Click the image above (or open the [Connect video](https://legoeducation.23video.com/v.ihtml/player.html?token=25617f1f4975ab6f4d0113bd495a23d1&source=embed&photo%5fid=19282070)) to watch the intro video.
 
 **Think about:**
 

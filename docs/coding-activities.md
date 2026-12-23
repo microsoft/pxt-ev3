@@ -29,5 +29,11 @@
   "url":"/coding-activities/reversing-safely",
   "imageUrl": "/static/coding/reversing-safely/gear-reverse-car.jpg",
   "cardType": "side"
+}, {
+  "name": "Automatic Headlights",
+  "description": "Design car features that will improve nighttime driving safety.",
+  "url":"/coding-activities/automatic-headlights",
+  "imageUrl": "/static/coding/automatic-headlights/headlights-blinding.jpg",
+  "cardType": "side"
 }]
 ```
