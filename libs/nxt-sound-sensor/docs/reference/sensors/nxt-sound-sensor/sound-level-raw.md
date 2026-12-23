@@ -15,7 +15,7 @@ This block is useful for advanced calibration and filtering where the mapped `0-
 
 ## Returns
 
-* a [number](types/number) between `0` (very loud) and `4095` (silence).
+* a [number](/types/number) between `0` (very loud) and `4095` (silence).
 
 ## Example
 

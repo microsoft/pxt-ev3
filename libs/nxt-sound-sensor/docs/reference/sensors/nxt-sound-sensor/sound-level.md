@@ -14,7 +14,7 @@ sensors.nxtSound1.soundLevel(NXTSoundSensorMode.DbA)
 
 ## Returns
 
-* a [number](types/number) between `0` (absolute silence) and `100` (very loud).
+* a [number](/types/number) between `0` (absolute silence) and `100` (very loud).
 
 ## Example
 
