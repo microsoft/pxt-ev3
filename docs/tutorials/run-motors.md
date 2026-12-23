@@ -66,7 +66,7 @@ brick.buttonDown.onEvent(ButtonEvent.Pressed, function () {
 
 ## Step 5
 
-Open the ``||brick:Brick||`` Toolbox drawer and drag out **2** ``|brick:on button||`` blocks. In the ``||brick:on button||`` blocks, use the drop-down menu to select the ``left`` and ``right`` buttons.
+Open the ``||brick:Brick||`` Toolbox drawer and drag out **2** ``||brick:on button||`` blocks. In the ``||brick:on button||`` blocks, use the drop-down menu to select the ``left`` and ``right`` buttons.
 
 ```blocks
 brick.buttonUp.onEvent(ButtonEvent.Pressed, function () {
@@ -200,7 +200,7 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
     motors.mediumD.run(100, 5, MoveUnit.Rotations) 
 }) 
 brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () { 
-     
+    
 })
 ```
 

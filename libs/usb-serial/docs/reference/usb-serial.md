@@ -81,7 +81,7 @@ On OpenMV H7 (firmware `v5.0.1`, `main.py` saved to the camera): tracks the larg
 
 https://youtu.be/X5ZRSgeiwOQ
 
-```python
+```python-ignore
 import csi, time, pyb
 
 csi0 = csi.CSI()
@@ -345,7 +345,7 @@ On Raspberry Pi Pico (CircuitPython `code.py` on `CIRCUITPY`): controls an LED o
 
 https://youtu.be/eSdtMGVs5fM
 
-```python
+```python-ignore
 import time
 import sys
 import board
