@@ -17,3 +17,7 @@ sensors.nxtSound1.soundLevelRaw(NXTSoundSensorMode.Db)
 [sound level (raw)](/reference/sensors/nxt-sound-sensor/sound-level-raw),
 [set dB range](/reference/sensors/nxt-sound-sensor/set-db-range),
 [set dBA range](/reference/sensors/nxt-sound-sensor/set-dba-range)
+
+```package
+nxt-sound-sensor
+```

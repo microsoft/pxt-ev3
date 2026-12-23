@@ -14,7 +14,7 @@ sensors.nxtSound1.soundLevel(NXTSoundSensorMode.DbA)
 
 ## Returns
 
-* a [number](types/number) between `0` (absolute silence) and `100` (very loud).
+* a [number](/types/number) between `0` (absolute silence) and `100` (very loud).
 
 ## Example
 
@@ -35,3 +35,7 @@ forever(function () {
 [sound level (raw)](/reference/sensors/nxt-sound-sensor/sound-level-raw),
 [set dB range](/reference/sensors/nxt-sound-sensor/set-db-range),
 [set dBA range](/reference/sensors/nxt-sound-sensor/set-dba-range)
+
+```package
+nxt-sound-sensor
+```

@@ -63,7 +63,7 @@ motors.largeB.run(-25)
 
 ## Multiple motors
 
-When using **run** with multiple motors, there is no guarantee that their speed will stay in sync. Use [tank](/reference/motors/tank) or [steer](/reference/motors/steer) for synchronized motor operations.
+When using **run** with multiple motors, there is no guarantee that their speed will stay in sync. Use [tank](/reference/motors/synced/tank) or [steer](/reference/motors/synced/steer) for synchronized motor operations.
 
 ```blocks
 motors.largeBC.run(50)

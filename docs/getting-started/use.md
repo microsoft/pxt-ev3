@@ -97,7 +97,7 @@ brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
 
 * Drag a ``||motors:tank large motors B+C||`` motor block inside the ``||brick:on button||`` block.
 * Drag the Ultrasonic Sensor threshold ``||sensors:set ultrasonic 4||``  block and place it below the motor block.
-* Drag a ``|sensors:pause until ultrasonic 4||`` block and place it under the threshold block.
+* Drag a ``||sensors:pause until ultrasonic 4||`` block and place it under the threshold block.
 * Drag a ``||motors:stop all motors||`` block and place it below the sensor block.
 
 ### ~hint
@@ -118,4 +118,4 @@ sensors.ultrasonic4.setThreshold(UltrasonicSensorEvent.ObjectDetected, 10)
 **Congratulations!**
 
 You are ready to move on to the next steps.
-Try a [Design Engineering](/design-engineering), [Coding](/coding), or [Maker](/maker) activity.
+Try a [Design Engineering](/design-engineering), [Coding Activities](/coding-activities), or [Maker](/maker) activity.

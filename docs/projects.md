@@ -38,8 +38,8 @@
         "imageUrl": "/static/tutorials/object-near.png"
     },
     {
-        "name": "Gyro Tutorials",
-        "url": "/tutorials/gyro",
+        "name": "Gyroscope Sensor Tutorials",
+        "url": "/tutorials/gyroscope-sensor",
         "imageUrl": "/static/tutorials/calibrate-gyro.png"
     },
     {
@@ -53,14 +53,14 @@
         "imageUrl": "/static/lessons/make-it-move-without-wheels.png"
     },
     {
-        "name": "Coding",
-        "url": "/coding",
-        "imageUrl": "/static/lessons/autonomous-parking.png"
+        "name": "Coding Activities",
+        "url": "/coding-activities",
+        "imageUrl": "/static/lessons/coding-activities/autonomous-parking/auto-parking-connect.jpg"
     },
     {
         "name": "Maker",
         "url": "/maker",
-        "imageUrl": "/static/lessons/make-a-sound-machine.png"
+        "imageUrl": "/static/lessons/maker/make-a-sound-machine/lego-maker-sound-machine-1.jpg"
     }
 ]
 ```
@@ -74,9 +74,9 @@
 [Touch Sensor Tutorials](/tutorials/touch-sensor),
 [Color Sensor Tutorials](/tutorials/color-sensor),
 [Ultrasonic Sensor Tutorials](/tutorials/ultrasonic-sensor),
-[Gyro Tutorials](/tutorials/gyro),
+[Gyroscope Sensor Tutorials](/tutorials/gyroscope-sensor),
 [Infrared Sensor Tutorials](/tutorials/infrared-sensor),
 [Design Engineering](/design-engineering),
-[Coding](/coding),
+[Coding Activities](/coding-activities),
 [Maker](/maker)
 

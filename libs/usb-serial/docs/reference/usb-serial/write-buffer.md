@@ -14,7 +14,7 @@ usbSerial.writeBuffer(control.createBuffer(4))
 
 Send a 4-byte binary command packet.
 
-```blocks
+```typescript
 let pkt = control.createBuffer(4)
 pkt.setNumber(NumberFormat.UInt8LE, 0, 0x55)
 pkt.setNumber(NumberFormat.UInt8LE, 1, 0xAA)

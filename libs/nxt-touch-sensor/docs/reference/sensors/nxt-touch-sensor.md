@@ -15,3 +15,7 @@ sensors.nxtTouch1.pauseUntil(ButtonEvent.Pressed)
 [was pressed](/reference/sensors/nxt-touch-sensor/was-pressed),
 [on event](/reference/sensors/nxt-touch-sensor/on-event),
 [pause until](/reference/sensors/nxt-touch-sensor/pause-until)
+
+```package
+nxt-touch-sensor
+```

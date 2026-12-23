@@ -26,7 +26,7 @@ Read about [touch sensors](/reference/sensors/touch-sensor) and using them as to
 
 ## Returns
 
-* a [boolean](types/boolean): `true` if the button was pressed before, `false` if the button was not pressed before
+* a [boolean](/types/boolean): `true` if the button was pressed before, `false` if the button was not pressed before
 
 ## Example
 

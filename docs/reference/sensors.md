@@ -55,3 +55,35 @@ sensors.remoteButtonCenter.isPressed()
 sensors.remoteButtonCenter.wasPressed()
 sensors.infrared1.setRemoteChannel(null)
 ```
+
+## NXT Touch
+
+```cards
+sensors.nxtTouch1.isPressed()
+sensors.nxtTouch1.wasPressed()
+sensors.nxtTouch1.onEvent(ButtonEvent.Pressed, function () {})
+sensors.nxtTouch1.pauseUntil(ButtonEvent.Pressed)
+```
+
+## NXT Light
+
+```cards
+sensors.nxtLight1.light(NXTLightIntensityMode.Reflected)
+sensors.nxtLight1.setReflectedLightRange(3372, 445)
+sensors.nxtLight1.setAmbientLightRange(3411, 633)
+```
+
+## NXT Sound
+
+```cards
+sensors.nxtSound1.soundLevel(NXTSoundSensorMode.DbA)
+sensors.nxtSound1.soundLevelRaw(NXTSoundSensorMode.Db)
+sensors.nxtSound1.setDbRange(4095, 0)
+sensors.nxtSound1.setDbARange(4095, 0)
+```
+
+```package
+nxt-touch-sensor
+nxt-light-sensor
+nxt-sound-sensor
+```

@@ -19,10 +19,10 @@
         "Touch Sensor Tutorials": "tutorials/touch-sensor",
         "Color Sensor Tutorials": "tutorials/color-sensor",
         "Ultrasonic Sensor Tutorials": "tutorials/ultrasonic-sensor",
-        "Gyro Tutorials": "tutorials/gyro",
+        "Gyroscope Sensor Tutorials": "tutorials/gyroscope-sensor",
         "Infrared Sensor Tutorials": "tutorials/infrared-sensor",
         "Design Engineering": "design-engineering",
-        "Coding": "coding",
+        "Coding Activities": "coding-activities",
         "Maker": "maker"
     },
     "electronManifest": {

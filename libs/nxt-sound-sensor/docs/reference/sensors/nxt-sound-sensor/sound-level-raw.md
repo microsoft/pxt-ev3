@@ -15,7 +15,7 @@ This block is useful for advanced calibration and filtering where the mapped `0-
 
 ## Returns
 
-* a [number](types/number) between `0` (very loud) and `4095` (silence).
+* a [number](/types/number) between `0` (very loud) and `4095` (silence).
 
 ## Example
 
@@ -33,3 +33,7 @@ forever(function () {
 [sound level](/reference/sensors/nxt-sound-sensor/sound-level),
 [set dB range](/reference/sensors/nxt-sound-sensor/set-db-range),
 [set dBA range](/reference/sensors/nxt-sound-sensor/set-dba-range)
+
+```package
+nxt-sound-sensor
+```
