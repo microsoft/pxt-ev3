@@ -2,9 +2,11 @@
 
 Design car features that will improve nighttime driving safety.
 
+**Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
+
 [![Blinding headlights at night — click to watch Connect video](/static/coding/automatic-headlights/headlights-blinding.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=47ba7beab1c92632ae678d80b5a7ef99&source=embed&photo%5fid=19837729)
 
-## Connect
+## Connect *(5 min.)*
 
 Click the image above (or open the [Connect video](https://legoeducation.23video.com/v.ihtml/player.html?token=47ba7beab1c92632ae678d80b5a7ef99&source=embed&photo%5fid=19837729)) to watch the intro video.
 
@@ -16,7 +18,7 @@ Click the image above (or open the [Connect video](https://legoeducation.23video
 
 During this lesson you will explore how changes in ambient light can trigger reactions in programs, and how controlling a program through a decision uses Boolean logic.
 
-## Construct
+## Construct *(15–30 min.)*
 
 ### Build
 
@@ -84,7 +86,7 @@ brick.clearScreen()
 
 Click **Download** and follow the instructions to get your code onto your EV3 Brick. Test covering the Color Sensor or dimming the lights, and observe how the display responds.
 
-## Contemplate
+## Contemplate *(35 min.)*
 
 Create a program that reacts continuously to changes in ambient light intensity so the headlights turn on when it becomes dark and turn off again when it becomes bright. Remember to monitor and tune your threshold value (`15`) for the lighting conditions in your room.
 
@@ -141,7 +143,7 @@ forever(function () {
 * Ask another group to test your program and compare what you expected to happen versus what actually happened.
 * Did anything about how the ambient light sensor behaved surprise you? How could you calibrate or adjust the threshold for different rooms?
 
-## Continue
+## Continue *(45 min.)*
 
 * Click on the **JavaScript** tab and experiment with changing the threshold (`15`) or adding Brick Status Light feedback (`Brick Status Light`).
 * Read the live ambient light value on the EV3 Brick screen using ``||brick:show value||`` while testing with a flashlight.

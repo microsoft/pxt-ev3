@@ -34,5 +34,11 @@
   "url":"/coding-activities/object-detection",
   "imageUrl": "/static/lessons/object-detection.jpg",
   "cardType": "side"
+}, {
+  "name": "Unlocking a Car",
+  "description": "Design a way to use passcodes to protect cars from thieves.",
+  "url":"/coding-activities/unlocking-a-car",
+  "imageUrl": "/static/coding/unlocking-a-car/unlock-car-key.jpg",
+  "cardType": "side"
 }]
 ```

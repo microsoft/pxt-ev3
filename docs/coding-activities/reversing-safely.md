@@ -2,9 +2,11 @@
 
 Design features for a car that will improve safety as it reverses.
 
+**Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
+
 [![Car gearshift in reverse — click to watch Connect video](/static/coding/reversing-safely/gear-reverse-car.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=25617f1f4975ab6f4d0113bd495a23d1&source=embed&photo%5fid=19282070)
 
-## Connect
+## Connect *(5 min.)*
 
 Click the image above (or open the [Connect video](https://legoeducation.23video.com/v.ihtml/player.html?token=25617f1f4975ab6f4d0113bd495a23d1&source=embed&photo%5fid=19282070)) to watch the intro video.
 
@@ -15,19 +17,19 @@ Click the image above (or open the [Connect video](https://legoeducation.23video
 * How can a vehicle reverse more safely?
 * What happens on the outside of vehicles when they are reversing to let pedestrians and other drivers know what they are doing?
 
-## Construct
+## Construct *(15–30 min.)*
 
 ### Build
 
 Construct the Robot Educator Driving Base model, and then add the Touch Sensor to simulate forward and reverse gears or a rear bumper.
 
-[![EV3 Robot Driving Base](/static/coding/autonomous-parking/ev3-robot-driving-base.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt90339126a4318f05/5ebea6e74f8f8f50c7a8b1da/ev3-touch-sensor-driving-base.pdf?locale=en-us)
+[![EV3 Robot Driving Base](/static/coding/autonomous-parking/ev3-robot-driving-base.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt951b6546a40a3a6e/5ebea74a6b79b57b4bea0b82/ev3-rem-driving-base.pdf?locale=en-us)
 
-[![Touch Sensor](/static/lessons/make-it-smarter/ev3-parts-touch-sensor.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt951b6546a40a3a6e/5ebea74a6b79b57b4bea0b82/ev3-rem-driving-base.pdf?locale=en-us)
+[![Touch Sensor Driving Base](/static/lessons/make-it-smarter/ev3-parts-touch-sensor.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt90339126a4318f05/5ebea6e74f8f8f50c7a8b1da/ev3-touch-sensor-driving-base.pdf?locale=en-us)
 
 ### ~hint
 
-If clicking the above images doesn't open the instructions, right-click on the image and choose "Save link as..." to download the PDF (first image: Touch Sensor Driving Base; second image: EV3 Base Model).
+If clicking the above images doesn't open the instructions, right-click on the image and choose "Save link as..." to download the PDF (first image: EV3 Base Model; second image: Touch Sensor Driving Base).
 
 ### ~
 
@@ -86,7 +88,7 @@ brick.setStatusLight(StatusLight.Off)
 
 Click **Download** and follow the instructions to get your code onto your EV3 Brick. Test how the robot stops when Touch Sensor ``1`` is bumped, turns on the warning lights, and reverses.
 
-## Contemplate
+## Contemplate *(35 min.)*
 
 Build on your previous program so that it simulates forward and reverse gears:
 
@@ -164,7 +166,7 @@ brick.clearScreen()
 * How does adding both external warning lights and dashboard screen indicators make reversing safer?
 * Compare your solution with your classmates' programs — how else could forward and reverse gears or turn signals be controlled?
 
-## Continue
+## Continue *(45 min.)*
 
 * Click on the **JavaScript** tab and experiment with changing motor speeds, wait times, and dashboard images.
 * Try replacing the Brick Button gear shift with a loop that checks Touch Sensor ``1``, a second Touch Sensor on port ``2``, or the Ultrasonic Sensor on port ``4``.

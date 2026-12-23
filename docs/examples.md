@@ -161,6 +161,12 @@ Here are some fun programs for your @boardname@!
 
 ```codecard
 [{
+  "name": "Unlocking a Car",
+  "description": "Design a way to use passcodes to protect cars from thieves",
+  "url":"/coding-activities/unlocking-a-car",
+  "imageUrl": "/static/coding/unlocking-a-car/unlock-car-key.jpg",
+  "cardType": "side"
+}, {
   "name": "Ignition",
   "description": "Explore sensor events and sensor status (Activities 1–3)",
   "url":"/coding-activities/ignition",
