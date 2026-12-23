@@ -2,27 +2,6 @@
 
 Here are some fun programs for your @boardname@!
 
-## Maker
-
-```codecard
-[
-{
-  "name": "Security Gadget",
-  "description": "Raise the alarm when your brick is lifted!",
-  "url":"/maker/security-gadget",
-  "cardType": "example",
-  "imageUrl": "/static/lessons/maker/make-a-security-gadget/security-gadget.png"
-},
-{
-  "name": "Puppet",
-  "description": "Build an automated puppet",
-  "url":"/maker/puppet",
-  "cardType": "example",
-  "imageUrl": "/static/lessons/maker/make-a-puppet/puppet.png"
-}
-]
-```
-
 ## Three Point Turn
 
 ```codecard
