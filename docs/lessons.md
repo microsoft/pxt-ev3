@@ -19,7 +19,7 @@ Learning activities for @boardname@ with MakeCode.
     "description": "Make a robot that moves itself without wheels."
 }, {
     "name": "Line Detection",
-    "imageUrl":"/static/lessons/line-detection.jpg",
+    "imageUrl":"/static/lessons/coding-activities/line-detection/car-road-line.jpg",
     "url": "/lessons/line-detection",
     "cardType": "project",
     "description": "Make your robot drive itself by following lines."

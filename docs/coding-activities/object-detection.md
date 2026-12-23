@@ -4,7 +4,7 @@ Design ways to avoid accidents between vehicles and objects in the road.
 
 **Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![Deer in the road](/static/coding-activities/object-detection/road-deer.jpg)
+![Deer in the road](/static/lessons/coding-activities/object-detection/road-deer.jpg)
 
 ## Connect *(5 min.)*
 
@@ -24,7 +24,7 @@ Build a @boardname@ vehicle that can avoid accidents between vehicles and object
 
 Build an obstacle for your robot to detect. You can build the **cuboid model** out of LEGO bricks or an obstacle of your choice.
 
-[![Cuboid block](/static/coding-activities/object-detection/ev3-cuboid.jpg)](https://le-www-live-s.legocdn.com/sc/media/lessons/mindstorms-ev3/building-instructions/ev3-cuboid-dc93b2e60bed2981e76b3bac9ea04558.pdf)
+[![Cuboid block](/static/lessons/coding-activities/object-detection/ev3-cuboid.jpg)](https://le-www-live-s.legocdn.com/sc/media/lessons/mindstorms-ev3/building-instructions/ev3-cuboid-dc93b2e60bed2981e76b3bac9ea04558.pdf)
 
 ### ~hint
 

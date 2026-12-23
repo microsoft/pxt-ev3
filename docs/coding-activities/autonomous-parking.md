@@ -4,7 +4,7 @@ Design cars that can park themselves safely without driver intervention.
 
 **Duration:** 45–90 min. · **Level:** Beginner · **Grades:** 6–8 (ages 11–14)
 
-[![Autonomous parking — click to watch Connect video](/static/coding-activities/autonomous-parking/auto-parking-connect.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=2a6bac3258214b3af3ba77d2c1dfe44b&source=embed&photo%5fid=19280101)
+[![Autonomous parking — click to watch Connect video](/static/lessons/coding-activities/autonomous-parking/auto-parking-connect.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=2a6bac3258214b3af3ba77d2c1dfe44b&source=embed&photo%5fid=19280101)
 
 ## Connect *(5 min.)*
 
@@ -22,7 +22,7 @@ Click the image above (or open the [Connect video](https://legoeducation.23video
 
 Build a @boardname@ vehicle that can park itself safely without driver intervention. Start by constructing this model:
 
-[![EV3 Robot Driving Base](/static/coding-activities/autonomous-parking/ev3-robot-driving-base.jpg)](https://le-www-live-s.legocdn.com/sc/media/lessons/mindstorms-ev3/building-instructions/ev3-rem-driving-base-79bebfc16bd491186ea9c9069842155e.pdf)
+[![EV3 Robot Driving Base](/static/lessons/coding-activities/autonomous-parking/ev3-robot-driving-base.jpg)](https://le-www-live-s.legocdn.com/sc/media/lessons/mindstorms-ev3/building-instructions/ev3-rem-driving-base-79bebfc16bd491186ea9c9069842155e.pdf)
 
 ### ~hint
 

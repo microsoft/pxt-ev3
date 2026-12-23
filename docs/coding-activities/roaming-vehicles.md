@@ -4,7 +4,7 @@ Design an autonomous car that is safe enough to drive on the streets.
 
 **Duration:** 45–90 min. · **Level:** Advanced · **Grades:** 6–8 (ages 11–14)
 
-![GPS navigator in a car](/static/coding-activities/roaming-vehicles/roaming-vehicles-gps.jpg)
+![GPS navigator in a car](/static/lessons/coding-activities/roaming-vehicles/roaming-vehicles-gps.jpg)
 
 ## Connect *(5 min.)*
 
@@ -23,7 +23,7 @@ This lesson focuses on **arrays** and how you can use them to control the sequen
 
 Construct the Robot Educator Driving Base model.
 
-[![EV3 Robot Driving Base](/static/coding-activities/autonomous-parking/ev3-robot-driving-base.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blte73f21ed45123cda/5ebeaa49857d582712bcd27f/ev3-rem-driving-base.pdf?locale=en-us)
+[![EV3 Robot Driving Base](/static/lessons/coding-activities/autonomous-parking/ev3-robot-driving-base.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blte73f21ed45123cda/5ebeaa49857d582712bcd27f/ev3-rem-driving-base.pdf?locale=en-us)
 
 ### ~hint
 

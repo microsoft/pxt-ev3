@@ -4,7 +4,7 @@ Design car features that will improve nighttime driving safety.
 
 **Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-[![Blinding headlights at night — click to watch Connect video](/static/coding-activities/automatic-headlights/headlights-blinding.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=47ba7beab1c92632ae678d80b5a7ef99&source=embed&photo%5fid=19837729)
+[![Blinding headlights at night — click to watch Connect video](/static/lessons/coding-activities/automatic-headlights/headlights-blinding.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=47ba7beab1c92632ae678d80b5a7ef99&source=embed&photo%5fid=19837729)
 
 ## Connect *(5 min.)*
 
@@ -24,7 +24,7 @@ During this lesson you will explore how changes in ambient light can trigger rea
 
 Construct the Robot Educator Driving Base model, and add the Color Sensor pointing forward so it can measure ambient light. (You can also add a Touch Sensor if you build the manual override in the Differentiation task.)
 
-[![EV3 Robot Driving Base](/static/coding-activities/autonomous-parking/ev3-robot-driving-base.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltdd974fa1f435a9b7/5ebea8084f8f8f50c7a8b1ff/ev3-rem-driving-base.pdf?locale=en-us)
+[![EV3 Robot Driving Base](/static/lessons/coding-activities/autonomous-parking/ev3-robot-driving-base.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltdd974fa1f435a9b7/5ebea8084f8f8f50c7a8b1ff/ev3-rem-driving-base.pdf?locale=en-us)
 
 [![Color Sensor](/static/lessons/make-it-smarter/ev3-parts-color-sensor-1.jpg)](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/color%20sensor_v1-16a7231bdc187cd88a8da120c68f58d5.pdf)
 

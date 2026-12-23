@@ -4,7 +4,7 @@ Design a cruise control program to assist drivers by making their driving experi
 
 **Duration:** 45–90 min. · **Level:** Advanced · **Grades:** 6–8 (ages 11–14)
 
-![Cruise control buttons on a steering wheel](/static/coding-activities/cruise-control/cruise-control.jpg)
+![Cruise control buttons on a steering wheel](/static/lessons/coding-activities/cruise-control/cruise-control.jpg)
 
 ## Connect *(5 min.)*
 
@@ -22,7 +22,7 @@ During this lesson you will use **variables** to store and update a motor speed 
 
 Construct the Robot Educator [EV3 Base Model](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltebbc94a14e875bc6/5ebea9d25a704c3e9ae051be/ev3-rem-driving-base.pdf?locale=en-us), and attach two Touch Sensors (ports ``1`` and ``2``) to act as the accelerate (**+**) and decelerate (**-**) buttons.
 
-[![Touch Sensor Driving Base](/static/coding-activities/cruise-control/ev3-robot-touch-sensor.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt3ba29aaff0beb3bf/5ebea9795a704c3e9ae051ad/ev3-touch-sensor-driving-base.pdf?locale=en-us)
+[![Touch Sensor Driving Base](/static/lessons/coding-activities/cruise-control/ev3-robot-touch-sensor.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt3ba29aaff0beb3bf/5ebea9795a704c3e9ae051ad/ev3-touch-sensor-driving-base.pdf?locale=en-us)
 
 ### ~hint
 

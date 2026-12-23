@@ -55,7 +55,7 @@
     {
         "name": "Coding Activities",
         "url": "/coding-activities",
-        "imageUrl": "/static/lessons/autonomous-parking.png"
+        "imageUrl": "/static/lessons/coding-activities/autonomous-parking/auto-parking-connect.jpg"
     },
     {
         "name": "Maker",
