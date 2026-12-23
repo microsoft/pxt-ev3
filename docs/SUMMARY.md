@@ -41,6 +41,7 @@
     * [Object Detection](/coding-activities/object-detection)
     * [Unlocking a Car](/coding-activities/unlocking-a-car)
     * [Cruise Control](/coding-activities/cruise-control)
+    * [Roaming Vehicles](/coding-activities/roaming-vehicles)
         
 * [Design Engineering](/design-engineering)
     * [Make It Move Without Wheels](/design-engineering/make-it-move)

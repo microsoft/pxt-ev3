@@ -46,5 +46,11 @@
   "url":"/coding-activities/cruise-control",
   "imageUrl": "/static/coding/cruise-control/cruise-control.jpg",
   "cardType": "side"
+}, {
+  "name": "Roaming Vehicles",
+  "description": "Design an autonomous car that is safe enough to drive on the streets.",
+  "url":"/coding-activities/roaming-vehicles",
+  "imageUrl": "/static/coding/roaming-vehicles/roaming-vehicles-gps.jpg",
+  "cardType": "side"
 }]
 ```

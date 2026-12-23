@@ -190,6 +190,12 @@ Here are some fun programs for your @boardname@!
 
 ```codecard
 [{
+  "name": "Roaming Vehicles",
+  "description": "Design an autonomous car using arrays to record and replay turns",
+  "url":"/coding-activities/roaming-vehicles",
+  "imageUrl": "/static/coding/roaming-vehicles/roaming-vehicles-gps.jpg",
+  "cardType": "side"
+}, {
   "name": "Roaming 1",
   "description": "Activity 1",
   "url":"/coding-activities/roaming-1",
