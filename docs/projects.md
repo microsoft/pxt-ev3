@@ -58,8 +58,8 @@
         "imageUrl": "/static/lessons/autonomous-parking.png"
     },
     {
-        "name": "Maker",
-        "url": "/maker",
+        "name": "Maker Activities",
+        "url": "/maker-activities",
         "imageUrl": "/static/lessons/make-a-sound-machine.png"
     }
 ]
@@ -78,5 +78,5 @@
 [Infrared Sensor Tutorials](/tutorials/infrared-sensor),
 [Design Engineering](/design-engineering),
 [Coding Activities](/coding-activities),
-[Maker](/maker)
+[Maker Activities](/maker-activities)
 

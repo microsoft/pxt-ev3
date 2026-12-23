@@ -9,28 +9,28 @@ Here are some fun programs for your @boardname@!
 {
   "name": "Sound Of Color",
   "description": "Play different sounds based on the color",
-  "url":"/maker/sound-of-color",
+  "url":"/maker-activities/sound-of-color",
   "cardType": "example",
   "imageUrl": "/static/maker/sound-of-color.png"
 },
 {
   "name": "Security Gadget",
   "description": "Raise the alarm when your brick is lifted!",
-  "url":"/maker/security-gadget",
+  "url":"/maker-activities/security-gadget",
   "cardType": "example",
   "imageUrl": "/static/maker/security-gadget.png"
 },
 {
   "name": "Movement Detector",
   "description": "Raise the alarm when an movement sneaks in",
-  "url":"/maker/movement-detector",
+  "url":"/maker-activities/movement-detector",
   "cardType": "example",
   "imageUrl": "/static/maker/movement-detector.png"
 },
 {
   "name": "Puppet",
   "description": "Build an automated puppet",
-  "url":"/maker/puppet",
+  "url":"/maker-activities/puppet",
   "cardType": "example",
   "imageUrl": "/static/maker/puppet.png"
 }

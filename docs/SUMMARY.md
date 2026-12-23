@@ -44,9 +44,9 @@
     * [Make It Smarter and Faster](/design-engineering/make-it-smarter)
     * [Make a System that Communicates](/design-engineering/make-it-communicate)
 
-* [Maker](/maker)
-    * [Make a Sound Machine](/maker/sound-machine)
-    * [Make a Security Gadget](/maker/security-gadget)
+* [Maker Activities](/maker-activities)
+    * [Make a Sound Machine](/maker-activities/sound-machine)
+    * [Make a Security Gadget](/maker-activities/security-gadget)
 
 * [FLL / City Shaper](/tutorials/city-shaper)
     * [Crane Mission / Robot 1](/tutorials/city-shaper/robot-1)
