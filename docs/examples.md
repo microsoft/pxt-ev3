@@ -149,20 +149,10 @@ Here are some fun programs for your @boardname@!
 
 ```codecard
 [{
-  "name": "Ignition 1",
-  "description": "Activity 1",
-  "url":"/coding/ingition-1",
-  "cardType": "example"
-}, {
-  "name": "Ignition 2",
-  "description": "Activity 2",
-  "url":"/coding/ignition-2",
-  "cardType": "example"
-}, {
-  "name": "Ignition 3",
-  "description": "Activity 3",
-  "url":"/coding/ignition-3",
-  "cardType": "example"
+  "name": "Ignition",
+  "description": "Explore sensor events and sensor status (Activities 1–3)",
+  "url":"/coding/ignition",
+  "cardType": "link"
 }]
 ```
 
@@ -170,20 +160,10 @@ Here are some fun programs for your @boardname@!
 
 ```codecard
 [{
-  "name": "Cruise Control 1",
-  "description": "Activity 1",
-  "url":"/coding/cruise-control-1",
-  "cardType": "example"
-}, {
-  "name": "Cruise Control 2",
-  "description": "Activity 2",
-  "url":"/coding/cruise-control-2",
-  "cardType": "example"
-}, {
-  "name": "Cruise Control 3",
-  "description": "Activity 3",
-  "url":"/coding/cruise-control-3",
-  "cardType": "example"
+  "name": "Cruise Control",
+  "description": "Learn how to set and adjust motor speeds (Activities 1–3)",
+  "url":"/coding/cruise-control",
+  "cardType": "link"
 }]
 ```
 
@@ -215,7 +195,7 @@ Here are some fun programs for your @boardname@!
 }, {
   "name": "Turtle",
   "description": "Encode moves and run them on a driving base",
-  "url":"/examples/turtle",
+  "url":"/tutorials/turtle",
   "cardType": "example"
 }, {
   "name": "Distance Measurer",
