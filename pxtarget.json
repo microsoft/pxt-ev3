@@ -139,13 +139,13 @@
     "appTheme": {
         "accentColor": "#0089BF",
         "logoWide": true,
-        "cardLogo": "./static/icons/android-chrome-192x192.png",
-        "appLogo": "./static/icons/android-chrome-192x192.png",
+        "cardLogo": "/static/icons/android-chrome-192x192.png",
+        "appLogo": "/static/icons/android-chrome-192x192.png",
         "organization": "pxt-ev3-community",
         "organizationText": "BrickCode EV3",
         "organizationUrl": "https://github.com/pxt-ev3-community",
-        "organizationLogo": "./static/icons/android-chrome-192x192.png",
-        "organizationWideLogo": "./static/icons/android-chrome-192x192.png",
+        "organizationLogo": "/static/icons/android-chrome-192x192.png",
+        "organizationWideLogo": "/static/icons/android-chrome-192x192.png",
         "homeUrl": "https://brickcode.org/",
         "embedUrl": "https://brickcode.org/",
         "privacyUrl": "https://github.com/pxt-ev3-community/",
@@ -193,7 +193,7 @@
         "showHomeScreen": true,
         "useTextLogo": true,
         "homeScreenHero": {
-            "imageUrl": "./static/hero.png",
+            "imageUrl": "/static/hero.png",
             "description": "BrickCode EV3 – A community fork of Microsoft® MakeCode® for LEGO® MINDSTORMS® EV3"
         },
         "invertedMenu": true,
