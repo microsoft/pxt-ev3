@@ -13,6 +13,13 @@
     }
     basePrefix = basePrefix.replace(/\/+$/, "");
 
+    function isStaticContext() {
+        if (typeof window !== "undefined" && window.pxt && window.pxt.webConfig && window.pxt.webConfig.isStatic) {
+            return true;
+        }
+        return /\/docs\/.+/.test(window.location.pathname);
+    }
+
     function isStaticAssetOrSpecial(path) {
         return path.indexOf("/static/") === 0
             || path.indexOf("/docfiles/") === 0
@@ -71,10 +78,14 @@
         }
     }
 
+    var initialized = false;
     function init() {
+        if (!isStaticContext()) return;
         var container = document.querySelector(".mainbody") || document.body;
         if (!container) return;
         fixLinks(container);
+        if (initialized) return;
+        initialized = true;
 
         if (typeof MutationObserver !== "undefined") {
             var observer = new MutationObserver(function (mutations) {
@@ -106,8 +117,12 @@
     } else {
         init();
     }
+    if (typeof window.ksRunnerReady === "function") {
+        window.ksRunnerReady(init);
+    }
 
     document.addEventListener("click", function (e) {
+        if (!isStaticContext()) return;
         var target = e.target;
         while (target && target.tagName !== "A") {
             target = target.parentElement;
