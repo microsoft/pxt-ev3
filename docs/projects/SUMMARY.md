@@ -1,7 +1,7 @@
 # Projects
 
 * [Getting Started](/getting-started)
-  * [Prepare](https://makecode.mindstorms.com/troubleshoot)
+  * [Prepare](/troubleshoot)
   * [Try](/getting-started/try)
   * [Use](/getting-started/use)
   * [First LEGO League](/fll)
