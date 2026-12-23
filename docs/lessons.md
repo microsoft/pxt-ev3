@@ -7,13 +7,13 @@ Learning activities for @boardname@ with MakeCode.
 ```codecard
 [{
     "name": "Make it Move",
-    "imageUrl":"/static/lessons/make-it-move.jpg",
+    "imageUrl":"/static/lessons/make-it-move-without-wheels.png",
     "url": "/lessons/make-it-move",
     "cardType": "project",
     "description": "Make a robot that moves itself without wheels."
 }, {
     "name": "Make it Move TUTORIAL",
-    "imageUrl":"/static/lessons/make-it-move.jpg",
+    "imageUrl":"/static/lessons/make-it-move-without-wheels.png",
     "url": "/lessons/make-it-move-tutorial",
     "cardType": "tutorial",
     "description": "Make a robot that moves itself without wheels."
