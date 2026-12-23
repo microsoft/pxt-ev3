@@ -269,6 +269,7 @@ namespace sensors {
          * @param condition the dark or bright light condition
          * @param value the value threshold
          */
+        //% help=sensors/infrared/set-proximity-threshold
         //% blockId=irSetThreshold block="set **infrared** %this|%condition|to %value"
         //% blockGap=8 weight=49
         //% group="Infrared Sensor"
@@ -287,6 +288,7 @@ namespace sensors {
          * Get a threshold value
          * @param condition the proximity condition
          */
+        //% help=sensors/infrared/proximity-threshold
         //% blockId=irGetThreshold block="**infrared** %this|%condition"
         //% weight=48
         //% group="Infrared Sensor"

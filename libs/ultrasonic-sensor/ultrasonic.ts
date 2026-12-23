@@ -102,6 +102,7 @@ namespace sensors {
          * @param condition the near or detected condition
          * @param value the value threshold
          */
+        //% help=sensors/ultrasonic/set-threshold
         //% blockId=ultrasonicSetThreshold block="set **ultrasonic** %this|%condition|to %value"
         //% weight=89 blockGap=8
         //% group="Ultrasonic Sensor"
@@ -120,6 +121,7 @@ namespace sensors {
          * Gets the threshold value
          * @param condition the proximity condition
          */
+        //% help=sensors/ultrasonic/threshold
         //% blockId=ultrasonicGetThreshold block="**ultrasonic** %this|%condition"
         //% weight=88
         //% group="Ultrasonic Sensor"
