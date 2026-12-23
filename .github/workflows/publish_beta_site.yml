@@ -1,4 +1,4 @@
-name: Publish beta site
+name: Deploy Beta Site
 
 on:
   push:

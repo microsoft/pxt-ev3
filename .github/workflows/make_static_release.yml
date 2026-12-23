@@ -1,4 +1,4 @@
-name: Make static release package
+name: Build Static Release
 
 on:
   release:
