@@ -40,5 +40,11 @@
   "url":"/coding-activities/unlocking-a-car",
   "imageUrl": "/static/coding/unlocking-a-car/unlock-car-key.jpg",
   "cardType": "side"
+}, {
+  "name": "Cruise Control",
+  "description": "Design a cruise control program to assist drivers by making their driving experience less stressful.",
+  "url":"/coding-activities/cruise-control",
+  "imageUrl": "/static/coding/cruise-control/cruise-control.jpg",
+  "cardType": "side"
 }]
 ```

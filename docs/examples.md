@@ -179,9 +179,10 @@ Here are some fun programs for your @boardname@!
 ```codecard
 [{
   "name": "Cruise Control",
-  "description": "Learn how to set and adjust motor speeds (Activities 1–3)",
+  "description": "Design a cruise control program to assist drivers using variables and functions",
   "url":"/coding-activities/cruise-control",
-  "cardType": "link"
+  "imageUrl": "/static/coding/cruise-control/cruise-control.jpg",
+  "cardType": "side"
 }]
 ```
 
