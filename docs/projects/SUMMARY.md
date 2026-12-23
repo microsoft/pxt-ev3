@@ -59,6 +59,7 @@
   * [Unlocking a Car](/coding-activities/unlocking-a-car)
   * [Cruise Control](/coding-activities/cruise-control)
   * [Roaming Vehicles](/coding-activities/roaming-vehicles)
+  * [Autonomous Intersection](/coding-activities/autonomous-intersection)
 * [Maker Activities](/maker-activities)
   * [Make A Sound Machine](/maker-activities/sound-machine)
   * [Make A Security Gadget](/maker-activities/security-gadget)

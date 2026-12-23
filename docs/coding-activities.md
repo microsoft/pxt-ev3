@@ -52,5 +52,11 @@
   "url":"/coding-activities/roaming-vehicles",
   "imageUrl": "/static/coding/roaming-vehicles/roaming-vehicles-gps.jpg",
   "cardType": "side"
+}, {
+  "name": "Autonomous Intersection",
+  "description": "Design an autonomous car that can safely cross an intersection.",
+  "url":"/coding-activities/autonomous-intersection",
+  "imageUrl": "/static/coding/autonomous-intersection/traffic-light-green.jpg",
+  "cardType": "side"
 }]
 ```
