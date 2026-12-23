@@ -79,6 +79,8 @@
         * [run](/reference/motors/motor/run)
         * [stop](/reference/motors/motor/stop)
         * [reset](/reference/motors/motor/reset)
+        * [pause until ready](/reference/motors/motor/pause-until-ready)
+        * [set pause on run](/reference/motors/motor/set-pause-on-run)
         * [set brake](/reference/motors/motor/set-brake)
         * [set inverted](/reference/motors/motor/set-inverted)
         * [set regulated](/reference/motors/motor/set-regulated)

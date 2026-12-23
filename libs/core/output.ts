@@ -227,6 +227,7 @@ namespace motors {
         //% brake.shadow="toggleOnOff"
         //% weight=60 blockGap=8
         //% group="Properties"
+        //% help=motors/motor/set-pause-on-run
         setPauseOnRun(brake: boolean) {
             this.init();
             this._pauseOnRun = brake;
@@ -547,6 +548,7 @@ namespace motors {
         //% weight=90 blockGap=8
         //% group="Move"
         //% expandableArgumentMode="toggle"
+        //% help=motors/motor/pause-until-ready
         pauseUntilReady(timeOut?: number) {
             pauseUntil(() => this.isReady(), timeOut);
         }
