@@ -38,8 +38,8 @@
         "imageUrl": "/static/tutorials/object-near.png"
     },
     {
-        "name": "Gyro Tutorials",
-        "url": "/tutorials/gyro",
+        "name": "Gyroscope Sensor Tutorials",
+        "url": "/tutorials/gyroscope-sensor",
         "imageUrl": "/static/tutorials/calibrate-gyro.png"
     },
     {
@@ -74,7 +74,7 @@
 [Touch Sensor Tutorials](/tutorials/touch-sensor),
 [Color Sensor Tutorials](/tutorials/color-sensor),
 [Ultrasonic Sensor Tutorials](/tutorials/ultrasonic-sensor),
-[Gyro Tutorials](/tutorials/gyro),
+[Gyroscope Sensor Tutorials](/tutorials/gyroscope-sensor),
 [Infrared Sensor Tutorials](/tutorials/infrared-sensor),
 [Design Engineering](/design-engineering),
 [Coding Activities](/coding-activities),

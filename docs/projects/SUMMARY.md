@@ -39,7 +39,7 @@
 * [Ultrasonic Sensor Tutorials](/tutorials/ultrasonic-sensor)
   * [Object Near](/tutorials/object-near)
   * [Wall Follower](/tutorials/wall-follower)
-* [Gyro Tutorials](/tutorials/gyro)
+* [Gyroscope Sensor Tutorials](/tutorials/gyroscope-sensor)
   * [Calibrate](/tutorials/calibrate-gyro)
   * [Turn](/tutorials/turn-with-gyro)
   * [Move Straight](/tutorials/move-straight-with-gyro)

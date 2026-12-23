@@ -26,9 +26,9 @@ Step by step guides to coding your @boardname@.
   "url":"/tutorials/color-sensor",
   "imageUrl":"/static/tutorials/what-color.png"
 }, {
-  "name": "Gyro",
+  "name": "Gyroscope Sensor",
   "description": "Drive straight or turn more precisely with the gyro",
-  "url":"/tutorials/gyro",
+  "url":"/tutorials/gyroscope-sensor",
   "imageUrl":"/static/tutorials/calibrate-gyro.png"
 }, {
   "name": "Ultrasonic Sensor",

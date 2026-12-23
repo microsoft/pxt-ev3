@@ -1,4 +1,4 @@
-# Gyro tutorials
+# Gyroscope Sensor Tutorials
 
 ## Tutorials
 
