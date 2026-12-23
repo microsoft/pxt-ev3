@@ -2,17 +2,21 @@
 
 Design ways to improve driving safety by helping to prevent drivers from falling asleep and causing an accident.
 
-![Car following the line on the road](/static/coding-activities/line-detection/car-road-line.jpg)
+**Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-## Connect
+[![Car following the line on the road — click to watch Connect video](/static/coding-activities/line-detection/car-road-line.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=ee87465314f1ca7eb6a90c973c074756&source=embed&photo%5fid=19837734)
 
-Think about:
+## Connect *(5 min.)*
+
+Click the image above (or open the [Connect video](https://legoeducation.23video.com/v.ihtml/player.html?token=ee87465314f1ca7eb6a90c973c074756&source=embed&photo%5fid=19837734)) to watch the intro video.
+
+**Think about:**
 
 * How can autonomous cars react to different traffic light signals?
 * What can happen if a driver falls asleep while driving?
 * How can we detect when a driver is falling asleep?
 
-## Construct
+## Construct *(15–30 min.)*
 
 ### Build
 
@@ -22,7 +26,7 @@ Build a @boardname@ vehicle that can help prevent drivers from falling asleep an
 
 Build red and green “lights” for your robot to detect. You can use LEGO bricks, colored tape, or marker on white paper. Building instructions:
 
-[![IMAGE: Color Squares](/static/coding-activities/line-detection/ev3-color-squares.jpg)](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/color%20squares-0a88dfd98bb2e64b5b8151fc422bae36.pdf)
+[![Color Squares](/static/coding-activities/line-detection/ev3-color-squares.jpg)](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/color%20squares-0a88dfd98bb2e64b5b8151fc422bae36.pdf)
 
 ### ~hint
 
@@ -34,10 +38,10 @@ If clicking the above images doesn't open the instructions, right-click on the i
 
 Before you program, check:
 
-* Are all the wires correctly connected from the motors to ports B and C?
+* Are all the wires correctly connected from the motors to ports ``B`` and ``C``?
 * Are the wheels correctly installed?
 * Are the wheels rotating freely?
-* Are the wires connected from the Color Sensor to port 3?
+* Are the wires connected from the Color Sensor to port ``3``?
 
 ![EV3 Driving Base](/static/coding-activities/line-detection/ev3-robot-driving-base.jpg)
 
@@ -45,13 +49,13 @@ Before you program, check:
 
 Autonomous cars need to recognize and respond to traffic lights automatically. Create a program that will make your robot stop at red lights. Make sure your robot is only responding to the color red. Once you have succeeded, program your robot to drive forward again when the light changes from red to green.
 
-Before you program, think about:
+**Before you program, think about:**
 
 * How will you program the robot to detect a color?
 * How will you program the robot to stop at a color?
 * Which programming blocks will you use?
 
-### ~ hint
+### ~hint
 
 Consider using these blocks in your solution:
 
@@ -87,7 +91,7 @@ Click **Download** and follow the instructions to get your code onto your EV3 Br
 
 Congratulations! Your robot can stop at a red light.
 
-Now add to your program and have your robot to drive forward again when the light changes from red to green.
+Now add to your program and have your robot drive forward again when the light changes from red to green.
 
 ### Sample Solution - Red and green light detection in a loop
 
@@ -110,7 +114,7 @@ loops.forever(function () {
 
 Click **Download** and follow the instructions to get your code onto your EV3 Brick.
 
-## Contemplate
+## Contemplate *(35 min.)*
 
 To simulate what could happen if a driver falls asleep while driving, your robot could sound an alarm signal when it crosses the line. This feature is often available in new cars.
 
@@ -147,11 +151,11 @@ loops.forever(function () {
 })
 ```
 
-#### Download and test
+### Download and test
 
 Click **Download** and follow the instructions to get your code onto your EV3 Brick.
 
-#### Differentiation
+### Differentiation
 
 Program your robot to drive on “autopilot” along a given route. You will need to create a program that recognizes and responds to a dark line (or white line). You will create a line-following program and your robot will need to travel along the line without losing contact with it.
 
@@ -221,7 +225,7 @@ Click **Download** and follow the instructions to get your code onto your EV3 Br
 
 ### Share
 
-Think about:
+**Think about:**
 
 * What challenged you?
 * Were there any surprises?
@@ -230,7 +234,7 @@ Think about:
 * Is there a more efficient way to build your program?
 * How can your program be used in real-world scenarios?
 
-Personalize:
+## Continue *(45 min.)*
 
 * Click on the **JavaScript** tab and experiment with changing the values in the code.
 * Add a custom image or sounds from the ``||brick:Brick||`` or ``||music:Music||`` menus.
@@ -238,4 +242,6 @@ Personalize:
 * Include an image of your program with comments.
 * Add a team photograph!
 
-Congratulations! What will you design next?
+## Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Line Detection](https://education.lego.com/en-us/lessons/mindstorms-ev3/line-detection/).
