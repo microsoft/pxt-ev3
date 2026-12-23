@@ -28,12 +28,6 @@ Here are some fun programs for your @boardname@!
 
 ```codecard
 [{
-  "name": "Reversing Safely",
-  "description": "Design features for a car that will improve safety as it reverses",
-  "url":"/coding-activities/reversing-safely",
-  "imageUrl": "/static/coding-activities/reversing-safely/gear-reverse-car.jpg",
-  "cardType": "side"
-}, {
   "name": "Reversing the robot 1",
   "description": "Activity 1",
   "url":"/coding-activities/reversing-the-robot-1",
@@ -55,12 +49,6 @@ Here are some fun programs for your @boardname@!
 
 ```codecard
 [{
-  "name": "Automatic Headlights",
-  "description": "Design car features that will improve nighttime driving safety",
-  "url":"/coding-activities/automatic-headlights",
-  "imageUrl": "/static/coding-activities/automatic-headlights/headlights-blinding.jpg",
-  "cardType": "side"
-}, {
   "name": "Light the way 1",
   "description": "Activity 1",
   "url":"/coding-activities/light-the-way-1",
@@ -126,12 +114,6 @@ Here are some fun programs for your @boardname@!
 
 ```codecard
 [{
-  "name": "Unlocking a Car",
-  "description": "Design a way to use passcodes to protect cars from thieves",
-  "url":"/coding-activities/unlocking-a-car",
-  "imageUrl": "/static/coding-activities/unlocking-a-car/unlock-car-key.jpg",
-  "cardType": "side"
-}, {
   "name": "Ignition",
   "description": "Explore sensor events and sensor status (Activities 1–3)",
   "url":"/coding-activities/ignition",
@@ -139,28 +121,10 @@ Here are some fun programs for your @boardname@!
 }]
 ```
 
-## Cruise Control
-
-```codecard
-[{
-  "name": "Cruise Control",
-  "description": "Design a cruise control program to assist drivers using variables and functions",
-  "url":"/coding-activities/cruise-control",
-  "imageUrl": "/static/coding-activities/cruise-control/cruise-control.jpg",
-  "cardType": "side"
-}]
-```
-
 ## Roaming
 
 ```codecard
 [{
-  "name": "Roaming Vehicles",
-  "description": "Design an autonomous car using arrays to record and replay turns",
-  "url":"/coding-activities/roaming-vehicles",
-  "imageUrl": "/static/coding-activities/roaming-vehicles/roaming-vehicles-gps.jpg",
-  "cardType": "side"
-}, {
   "name": "Roaming 1",
   "description": "Activity 1",
   "url":"/coding-activities/roaming-1",
