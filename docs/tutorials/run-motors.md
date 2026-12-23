@@ -8,21 +8,8 @@ Use the buttons to start and stop the Large Motor and Medium Motor.
 
 ## Step 1
 
-Open the ``||brick:Brick||`` Toolbox drawer. Drag out **2** ``||brick:on button||`` blocks anywhere onto the Workspace.
+Open the ``||brick:Brick||`` Toolbox drawer. Drag out **2** ``||brick:on button||`` blocks anywhere onto the Workspace. In the ``||brick:on button||`` blocks, use the drop-down menu to select the ``up`` and ``down`` buttons.
 
-```blocks
-brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
-
-})
-brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
-
-})
-```
-
-## Step 2
-
-In the ``||brick:on button||`` blocks, use the drop-down menu to select the ``up`` and ``down`` buttons.
- 
 ![Button dropdown selection](/static/tutorials/run-motors/on-button-dropdown.png)
 
 ```blocks
@@ -34,7 +21,7 @@ brick.buttonDown.onEvent(ButtonEvent.Pressed, function () {
 })
 ```
 
-## Step 3
+## Step 2
 
 Open the ``||motors:Motors||`` Toolbox drawer. Drag out **2** ``||motors:run||`` blocks onto the Workspace, and drop one of them each into the ``||brick:on button||`` blocks.
 
@@ -47,7 +34,7 @@ brick.buttonDown.onEvent(ButtonEvent.Pressed, function () {
 })
 ```
 
-## Step 4
+## Step 3
 
 The ``||motors:run||`` blocks specify which type of motor to run (Large Motor or Medium Motor), and which port the motor is attached to (Ports A, B, C, or D). The default setting is to run the Large Motor attached to Port A at 50% speed.
 
@@ -64,7 +51,7 @@ brick.buttonDown.onEvent(ButtonEvent.Pressed, function () {
 })
 ```
 
-## Step 5
+## Step 4
 
 Open the ``||brick:Brick||`` Toolbox drawer and drag out **2** ``||brick:on button||`` blocks. In the ``||brick:on button||`` blocks, use the drop-down menu to select the ``left`` and ``right`` buttons.
 
@@ -83,7 +70,7 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
 })
 ```
 
-## Step 6
+## Step 5
 
 Open the ``||motors:Motors||`` Toolbox drawer. Drag out **2** ``||motors:run||`` blocks onto the Workspace, and drop one of them each into the ``||brick:on button left||`` and ``||brick:on button right||`` blocks.
 
@@ -102,7 +89,7 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
 })
 ```
 
-## Step 7
+## Step 6
 
 For the ``||motors:run||`` blocks that are in the ``||brick:on button left||`` and ``||brick:on button right||`` blocks, use the drop-down menu to select a ``medium motor`` on Port ``D``. 
 
@@ -125,7 +112,7 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
 })
 ```
 
-## Step 8
+## Step 7
 
 In the ``||motors:run medium motor||`` blocks, click on the plus icon **(+)** to expand the blocks. Change the number of rotations from `0` to `5`.
 
@@ -144,7 +131,7 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
 })
 ```
 
-## Step 9
+## Step 8
 
 Let’s also change the speed that our Medium Motor is running at. In the ``||motors:run medium motor||`` block that is in the ``||brick:on button left||`` block, change the speed from ``50%`` to ``10%``.
 
@@ -163,7 +150,7 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
 })
 ```
 
-## Step 10
+## Step 9
 
 In the ``||motors:run medium motor||`` block that is in the ``||brick:on button right||`` block, change the speed from ``50%`` to ``100%``.
 
@@ -182,7 +169,7 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
 })
 ```
 
-## Step 11
+## Step 10
 
 Finally, let’s add a way to stop all our motors from running. Open the ``||brick:Brick||`` Toolbox drawer. Drag out an ``||brick:on button||`` block onto the Workspace.
 
@@ -204,7 +191,7 @@ brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
 })
 ```
 
-## Step 12
+## Step 11
 
 Open the ``||motors:Motors||`` Toolbox drawer. Drag out a ``||motors:stop all motors||`` block onto the Workspace, and drop it into the ``||brick:on button enter||`` block.
 
@@ -226,7 +213,7 @@ brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
 }) 
 ```
 
-## Step 13
+## Step 12
 
 Now, plug your EV3 Brick into the computer with the USB cable, and click the **Download** button at the bottom of your screen. Follow the directions to save your program to the EV3 Brick.
 
