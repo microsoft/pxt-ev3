@@ -11,28 +11,28 @@ Here are some fun programs for your @boardname@!
   "description": "Play different sounds based on the color",
   "url":"/maker-activities/sound-of-color",
   "cardType": "example",
-  "imageUrl": "/static/maker/sound-of-color.png"
+  "imageUrl": "/static/maker-activities/sound-of-color.png"
 },
 {
   "name": "Security Gadget",
   "description": "Raise the alarm when your brick is lifted!",
   "url":"/maker-activities/security-gadget",
   "cardType": "example",
-  "imageUrl": "/static/maker/security-gadget.png"
+  "imageUrl": "/static/maker-activities/security-gadget.png"
 },
 {
   "name": "Movement Detector",
   "description": "Raise the alarm when an movement sneaks in",
   "url":"/maker-activities/movement-detector",
   "cardType": "example",
-  "imageUrl": "/static/maker/movement-detector.png"
+  "imageUrl": "/static/maker-activities/movement-detector.png"
 },
 {
   "name": "Puppet",
   "description": "Build an automated puppet",
   "url":"/maker-activities/puppet",
   "cardType": "example",
-  "imageUrl": "/static/maker/puppet.png"
+  "imageUrl": "/static/maker-activities/puppet.png"
 }
 ]
 ```
@@ -66,7 +66,7 @@ Here are some fun programs for your @boardname@!
   "name": "Reversing Safely",
   "description": "Design features for a car that will improve safety as it reverses",
   "url":"/coding-activities/reversing-safely",
-  "imageUrl": "/static/coding/reversing-safely/gear-reverse-car.jpg",
+  "imageUrl": "/static/coding-activities/reversing-safely/gear-reverse-car.jpg",
   "cardType": "side"
 }, {
   "name": "Reversing the robot 1",
@@ -93,7 +93,7 @@ Here are some fun programs for your @boardname@!
   "name": "Automatic Headlights",
   "description": "Design car features that will improve nighttime driving safety",
   "url":"/coding-activities/automatic-headlights",
-  "imageUrl": "/static/coding/automatic-headlights/headlights-blinding.jpg",
+  "imageUrl": "/static/coding-activities/automatic-headlights/headlights-blinding.jpg",
   "cardType": "side"
 }, {
   "name": "Light the way 1",
@@ -164,7 +164,7 @@ Here are some fun programs for your @boardname@!
   "name": "Unlocking a Car",
   "description": "Design a way to use passcodes to protect cars from thieves",
   "url":"/coding-activities/unlocking-a-car",
-  "imageUrl": "/static/coding/unlocking-a-car/unlock-car-key.jpg",
+  "imageUrl": "/static/coding-activities/unlocking-a-car/unlock-car-key.jpg",
   "cardType": "side"
 }, {
   "name": "Ignition",
@@ -181,7 +181,7 @@ Here are some fun programs for your @boardname@!
   "name": "Cruise Control",
   "description": "Design a cruise control program to assist drivers using variables and functions",
   "url":"/coding-activities/cruise-control",
-  "imageUrl": "/static/coding/cruise-control/cruise-control.jpg",
+  "imageUrl": "/static/coding-activities/cruise-control/cruise-control.jpg",
   "cardType": "side"
 }]
 ```
@@ -193,7 +193,7 @@ Here are some fun programs for your @boardname@!
   "name": "Roaming Vehicles",
   "description": "Design an autonomous car using arrays to record and replay turns",
   "url":"/coding-activities/roaming-vehicles",
-  "imageUrl": "/static/coding/roaming-vehicles/roaming-vehicles-gps.jpg",
+  "imageUrl": "/static/coding-activities/roaming-vehicles/roaming-vehicles-gps.jpg",
   "cardType": "side"
 }, {
   "name": "Roaming 1",

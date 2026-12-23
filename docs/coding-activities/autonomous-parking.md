@@ -2,7 +2,7 @@
 
 Design cars that can park themselves safely without driver intervention.
 
-![Autonomous parking graphic](/static/coding/autonomous-parking/auto-parking-connect.jpg)
+![Autonomous parking graphic](/static/coding-activities/autonomous-parking/auto-parking-connect.jpg)
 
 ## Connect
 
@@ -18,7 +18,7 @@ Design cars that can park themselves safely without driver intervention.
 
 Build a @boardname@ vehicle that can park itself safely without driver intervention. Start by constructing this model:
 
-[![EV3- Robot Driving Base](/static/coding/autonomous-parking/ev3-robot-driving-base.jpg)](https://le-www-live-s.legocdn.com/sc/media/lessons/mindstorms-ev3/building-instructions/ev3-rem-driving-base-79bebfc16bd491186ea9c9069842155e.pdf)
+[![EV3- Robot Driving Base](/static/coding-activities/autonomous-parking/ev3-robot-driving-base.jpg)](https://le-www-live-s.legocdn.com/sc/media/lessons/mindstorms-ev3/building-instructions/ev3-rem-driving-base-79bebfc16bd491186ea9c9069842155e.pdf)
 
 ### ~hint
 

@@ -4,7 +4,7 @@ Design an autonomous car that can safely cross an intersection.
 
 **Duration:** 120+ min. · **Level:** Advanced · **Grades:** 6–8 (ages 11–14)
 
-![Green traffic light at an intersection](/static/coding/autonomous-intersection/traffic-light-green.jpg)
+![Green traffic light at an intersection](/static/coding-activities/autonomous-intersection/traffic-light-green.jpg)
 
 ## Connect
 
@@ -23,7 +23,7 @@ Your challenge is to design an autonomous vehicle that can safely cross an inter
 
 Design your classroom intersection track so it provides real-world context for the challenge. Here is a suggested intersection layout, where **A** marks the traffic light position and **B** marks the stop line:
 
-![Intersection setup diagram](/static/coding/autonomous-intersection/setup-intersection-robot.jpg)
+![Intersection setup diagram](/static/coding-activities/autonomous-intersection/setup-intersection-robot.jpg)
 
 ### Brainstorm
 
@@ -43,7 +43,7 @@ Weigh the pros and cons of each idea with your team and decide on the final desi
 
 Start from the EV3 Driving Base and add the sensors needed for your intersection design (such as a Color Sensor on port ``3`` for stop lines or traffic signals, and an Ultrasonic Sensor on port ``4`` to detect other vehicles).
 
-[![EV3 Robot Driving Base](/static/coding/autonomous-parking/ev3-robot-driving-base.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltdcfff19300486a0e/5ebeac94daab7c7c2a544e23/ev3-rem-driving-base.pdf?locale=en-us)
+[![EV3 Robot Driving Base](/static/coding-activities/autonomous-parking/ev3-robot-driving-base.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltdcfff19300486a0e/5ebeac94daab7c7c2a544e23/ev3-rem-driving-base.pdf?locale=en-us)
 
 ### ~hint
 

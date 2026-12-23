@@ -4,7 +4,7 @@ Design a way to use passcodes to protect cars from thieves.
 
 **Duration:** 45–90 min. · **Level:** Advanced · **Grades:** 6–8 (ages 11–14)
 
-![Unlocking a car with a key fob](/static/coding/unlocking-a-car/unlock-car-key.jpg)
+![Unlocking a car with a key fob](/static/coding-activities/unlocking-a-car/unlock-car-key.jpg)
 
 ## Connect *(5 min.)*
 

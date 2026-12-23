@@ -4,7 +4,7 @@ Design features for a car that will improve safety as it reverses.
 
 **Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-[![Car gearshift in reverse — click to watch Connect video](/static/coding/reversing-safely/gear-reverse-car.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=25617f1f4975ab6f4d0113bd495a23d1&source=embed&photo%5fid=19282070)
+[![Car gearshift in reverse — click to watch Connect video](/static/coding-activities/reversing-safely/gear-reverse-car.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=25617f1f4975ab6f4d0113bd495a23d1&source=embed&photo%5fid=19282070)
 
 ## Connect *(5 min.)*
 
@@ -23,7 +23,7 @@ Click the image above (or open the [Connect video](https://legoeducation.23video
 
 Construct the Robot Educator Driving Base model, and then add the Touch Sensor to simulate forward and reverse gears or a rear bumper.
 
-[![EV3 Robot Driving Base](/static/coding/autonomous-parking/ev3-robot-driving-base.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt951b6546a40a3a6e/5ebea74a6b79b57b4bea0b82/ev3-rem-driving-base.pdf?locale=en-us)
+[![EV3 Robot Driving Base](/static/coding-activities/autonomous-parking/ev3-robot-driving-base.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt951b6546a40a3a6e/5ebea74a6b79b57b4bea0b82/ev3-rem-driving-base.pdf?locale=en-us)
 
 [![Touch Sensor Driving Base](/static/lessons/make-it-smarter/ev3-parts-touch-sensor.jpg)](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt90339126a4318f05/5ebea6e74f8f8f50c7a8b1da/ev3-touch-sensor-driving-base.pdf?locale=en-us)
 

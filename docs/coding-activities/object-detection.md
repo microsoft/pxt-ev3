@@ -2,7 +2,7 @@
 
 Design ways to avoid accidents between vehicles and objects in the road.
 
-![Deer in the road](/static/coding/object-detection/road-deer.jpg)
+![Deer in the road](/static/coding-activities/object-detection/road-deer.jpg)
 
 ## Connect
 
@@ -18,11 +18,11 @@ Think about:
 
 Build a @boardname@ vehicle that can avoid accidents between vehicles and objects in the road. Start by constructing this model:
 
-[![EV3 Robot Driving Base](/static/coding/object-detection/ev3-robot-driving-base.jpg)](https://le-www-live-s.legocdn.com/sc/media/lessons/mindstorms-ev3/building-instructions/ev3-ultrasonic-sensor-driving-base-61ffdfa461aee2470b8ddbeab16e2070.pdf)
+[![EV3 Robot Driving Base](/static/coding-activities/object-detection/ev3-robot-driving-base.jpg)](https://le-www-live-s.legocdn.com/sc/media/lessons/mindstorms-ev3/building-instructions/ev3-ultrasonic-sensor-driving-base-61ffdfa461aee2470b8ddbeab16e2070.pdf)
 
 Build an obstacle for your robot to detect. You can build the **cuboid model** out of LEGO bricks or an obstacle of your choice.
 
-[![Cubiod block](/static/coding/object-detection/ev3-cuboid.jpg)](https://le-www-live-s.legocdn.com/sc/media/lessons/mindstorms-ev3/building-instructions/ev3-cuboid-dc93b2e60bed2981e76b3bac9ea04558.pdf)
+[![Cubiod block](/static/coding-activities/object-detection/ev3-cuboid.jpg)](https://le-www-live-s.legocdn.com/sc/media/lessons/mindstorms-ev3/building-instructions/ev3-cuboid-dc93b2e60bed2981e76b3bac9ea04558.pdf)
 
 ### ~hint
 
